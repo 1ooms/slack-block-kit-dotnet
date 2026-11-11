@@ -129,12 +129,7 @@ public class RawNumberCell : ITableCell, IDataTableCell, IActionCellFallbackObje
         Text = text;
     }
 
-    [JsonPropertyName("value")]
-    public double Value
-    {
-        get;
-        set => field = ThrowIfNull(value);
-    }
+    [JsonPropertyName("value")] public double Value { get; set; }
 
     [JsonPropertyName("text")]
     public string Text

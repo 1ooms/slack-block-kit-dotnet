@@ -39,12 +39,7 @@ public class CitationElement : Element, IRichTextSubElement
         set => field = ThrowIfNullOrEmpty(value);
     }
 
-    [JsonPropertyName("index")]
-    public int Index
-    {
-        get;
-        set => field = ThrowIfNull(value);
-    }
+    [JsonPropertyName("index")] public int Index { get; set; }
 
     [JsonPropertyName("details")]
     public CitationDetails Details

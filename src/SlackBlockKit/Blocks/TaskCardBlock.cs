@@ -48,12 +48,7 @@ public class TaskCardBlock : Block, IMessageBlock
         set => field = ThrowIfNull(value);
     }
 
-    [JsonPropertyName("status")]
-    public TaskCardStatus Status
-    {
-        get;
-        set => field = ThrowIfNull(value);
-    }
+    [JsonPropertyName("status")] public TaskCardStatus Status { get; set; }
 
     [JsonPropertyName("details")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]

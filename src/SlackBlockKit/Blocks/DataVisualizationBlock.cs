@@ -236,12 +236,7 @@ public class ChartDataPoint
         set => field = ThrowIfNullOrEmptyOrExceedsLength(value, MaxLabelLength);
     }
 
-    [JsonPropertyName("value")]
-    public double Value
-    {
-        get;
-        set => field = ThrowIfNull(value);
-    }
+    [JsonPropertyName("value")] public double Value { get; set; }
 }
 
 /// <summary>
