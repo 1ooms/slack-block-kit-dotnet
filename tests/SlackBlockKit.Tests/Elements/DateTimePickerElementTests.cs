@@ -49,12 +49,10 @@ public class DateTimePickerElementTests
     }
 
     [Fact]
-    public void InitialDateTimeSeconds_SetterUpdatesInitialDateTime()
+    public void InitialDateTimeSeconds_NullClearsInitialDateTime()
     {
-        var element = new DateTimePickerElement { InitialDateTimeSeconds = 1767261600 };
-        Assert.Equal(new DateTimeOffset(2026, 1, 1, 10, 0, 0, TimeSpan.Zero), element.InitialDateTime);
+        var element = new DateTimePickerElement(initialDateTime: UtcDateTime) { InitialDateTimeSeconds = null };
 
-        element.InitialDateTimeSeconds = null;
         Assert.Null(element.InitialDateTime);
     }
 
@@ -62,7 +60,7 @@ public class DateTimePickerElementTests
     public void Deserialize_RestoresInitialDateTime()
     {
         var element = SlackSerializer.Deserialize<DateTimePickerElement>(
-            SlackSerializer.Serialize(new DateTimePickerElement("action", UtcDateTime)))!;
+            """{"type":"datetimepicker","action_id":"action","initial_date_time":1704200700}""")!;
 
         Assert.Equal(UtcDateTime, element.InitialDateTime);
         Assert.Equal(1704200700, element.InitialDateTimeSeconds);

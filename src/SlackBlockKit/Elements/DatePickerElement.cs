@@ -15,7 +15,7 @@ public class DatePickerElement : ActionElement, IActionsElement, IInputElement, 
 
     public DatePickerElement(
         string? actionId = null,
-        DateTime? initialDate = null,
+        DateOnly? initialDate = null,
         ConfirmationDialogObject? confirm = null,
         bool? focusOnLoad = null,
         PlainTextObject? placeholder = null)
@@ -29,11 +29,16 @@ public class DatePickerElement : ActionElement, IActionsElement, IInputElement, 
 
     public override string Type => "datepicker";
 
-    [JsonIgnore] public DateTime? InitialDate { get; set; }
+    [JsonIgnore] public DateOnly? InitialDate { get; set; }
 
     [JsonPropertyName("initial_date")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public string? InitialDateString => InitialDate?.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
+    public string? InitialDateString
+    {
+        get => InitialDate?.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
+        set => InitialDate =
+            value != null ? DateOnly.ParseExact(value, "yyyy-MM-dd", CultureInfo.InvariantCulture) : null;
+    }
 
     [JsonPropertyName("confirm")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
