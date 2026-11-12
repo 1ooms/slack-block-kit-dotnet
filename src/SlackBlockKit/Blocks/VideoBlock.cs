@@ -13,6 +13,9 @@ public class VideoBlock : Block, IMessageBlock, IModalBlock, IHomeBlock
     private const int MaxDescriptionLength = 200;
     private const int MaxTitleLength = 200;
 
+    private static readonly string[] SlackDomains =
+        ["slack.com", "slack-edge.com", "slack-files.com", "slack-imgs.com", "slackb.com", "slack-redir.net"];
+
     [JsonConstructor]
     public VideoBlock(
         string altText,
@@ -85,6 +88,9 @@ public class VideoBlock : Block, IMessageBlock, IModalBlock, IHomeBlock
         set => field = ThrowIfExceedsLength(value, MaxDescriptionLength);
     }
 
+    /// <remarks>
+    /// Deliberately not validated as a URL: the Slack API accepts an empty or whitespace-only value.
+    /// </remarks>
     [JsonPropertyName("provider_icon_url")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? ProviderIconUrl { get; set; }
@@ -100,18 +106,23 @@ public class VideoBlock : Block, IMessageBlock, IModalBlock, IHomeBlock
         set => field = ThrowIfNullOrExceedsLength(value, MaxTitleLength);
     }
 
+    /// <remarks>
+    /// Must be the non-embeddable page for the same video as VideoUrl.
+    /// When set, it must be a valid <c>https</c> URL. <c>http</c> URLs,
+    /// empty strings and whitespace are rejected by the Slack API.
+    /// </remarks>
     [JsonPropertyName("title_url")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? TitleUrl
     {
         get;
-        set
-        {
-            ThrowIfExceedsLength(value, MaxTitleLength);
-            field = ThrowIfNotValidHttpsUrl(value);
-        }
+        set => field = ThrowIfNotValidHttpsUrl(value);
     }
 
+    /// <remarks>
+    /// Deliberately not validated as a URL. The Slack API accepts
+    /// a whitespace-only value (but not an empty string).
+    /// </remarks>
     [JsonPropertyName("thumbnail_url")]
     public string ThumbnailUrl
     {
@@ -119,11 +130,40 @@ public class VideoBlock : Block, IMessageBlock, IModalBlock, IHomeBlock
         set => field = ThrowIfNullOrEmpty(value);
     }
 
-    // TODO: Validate all requirements defined in https://docs.slack.dev/reference/block-kit/blocks/video-block
+    /// <remarks>
+    /// <para>
+    /// Must be an absolute <c>http</c> or <c>https</c> URL that doesn't point to a Slack domain.
+    /// </para>
+    /// <para>
+    /// Slack also requires the following, which can't be checked here because they depend on your app's
+    /// configuration or on the server hosting the video:
+    /// - the URL's domain must be one of your app's unfurl domains,
+    /// - the URL must be publicly accessible (or a unique URL only reachable via Slack)
+    /// - it must be embeddable in an iFrame
+    /// - it must return a 2xx status, or a 3xx followed by a 2xx within fewer than 5 redirects.
+    /// </para>
+    /// </remarks>
+    /// <seealso href="https://docs.slack.dev/reference/block-kit/blocks/video-block">Slack Video Block Documentation</seealso>
     [JsonPropertyName("video_url")]
     public string VideoUrl
     {
         get;
-        set => field = ThrowIfNullOrEmpty(value);
+        set
+        {
+            ThrowIfNullOrEmpty(value);
+            ThrowIfNotValidUrl(value);
+
+            if (IsSlackDomain(new Uri(value).Host))
+                throw new ArgumentException("VideoUrl must not point to a Slack domain.", nameof(VideoUrl));
+
+            field = value;
+        }
+    }
+
+    private static bool IsSlackDomain(string host)
+    {
+        return SlackDomains.Any(domain =>
+            host.Equals(domain, StringComparison.OrdinalIgnoreCase)
+            || host.EndsWith("." + domain, StringComparison.OrdinalIgnoreCase));
     }
 }

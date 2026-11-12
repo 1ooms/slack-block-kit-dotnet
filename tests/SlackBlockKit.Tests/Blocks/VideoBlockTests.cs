@@ -79,16 +79,6 @@ public class VideoBlockTests
     }
 
     [Fact]
-    public void TitleUrl_AllowsUpTo200Characters()
-    {
-        const string prefix = "https://example.com/";
-
-        Assert.NotNull(new VideoBlock("alt", "Title", Thumbnail, Video, prefix + Chars(200 - prefix.Length)));
-        Assert.Throws<ArgumentException>(() =>
-            new VideoBlock("alt", "Title", Thumbnail, Video, prefix + Chars(201 - prefix.Length)));
-    }
-
-    [Fact]
     public void AuthorName_AllowsUpTo50Characters()
     {
         var title = new PlainTextObject("Title");
@@ -124,5 +114,83 @@ public class VideoBlockTests
         Assert.Equal("Description", block.Description!.Text);
         Assert.Equal("https://example.com/icon.png", block.ProviderIconUrl);
         Assert.Equal("video_1", block.BlockId);
+    }
+
+    // The Slack API accepts a whitespace-only thumbnail_url, but not an empty one.
+    [Fact]
+    public void ThumbnailUrl_AcceptsWhitespaceButNotEmpty()
+    {
+        Assert.Equal(" ", new VideoBlock("alt", "Title", " ", Video).ThumbnailUrl);
+        Assert.Throws<ArgumentException>(() => new VideoBlock("alt", "Title", "", Video));
+        Assert.Throws<ArgumentNullException>(() => new VideoBlock("alt", "Title", null!, Video));
+    }
+
+    // The Slack API accepts an empty or whitespace-only provider_icon_url.
+    [Theory]
+    [InlineData("")]
+    [InlineData(" ")]
+    [InlineData(null)]
+    public void ProviderIconUrl_AcceptsEmptyWhitespaceOrNull(string? value)
+    {
+        Assert.Equal(value,
+            new VideoBlock("alt", new PlainTextObject("Title"), Thumbnail, Video, providerIconUrl: value)
+                .ProviderIconUrl);
+    }
+
+    [Fact]
+    public void TitleUrl_IsOptional()
+    {
+        Assert.Null(new VideoBlock("alt", "Title", Thumbnail, Video).TitleUrl);
+    }
+
+    [Theory]
+    [InlineData("https://example.com/embed/video")]
+    [InlineData("http://example.com/embed/video")]
+    [InlineData("https://notslack.com/video")]
+    [InlineData("https://slack.com.example.org/video")]
+    public void VideoUrl_AcceptsAbsoluteHttpUrls(string value)
+    {
+        Assert.Equal(value, new VideoBlock("alt", "Title", Thumbnail, value).VideoUrl);
+    }
+
+    [Theory]
+    [InlineData(" ")]
+    [InlineData("not a url")]
+    [InlineData("/embed/video")]
+    [InlineData("ftp://example.com/video")]
+    public void VideoUrl_ThrowsWhenNotAnAbsoluteHttpUrl(string value)
+    {
+        Assert.Throws<ArgumentException>(() => new VideoBlock("alt", "Title", Thumbnail, value));
+    }
+
+    [Fact]
+    public void VideoUrl_ThrowsWhenNullOrEmpty()
+    {
+        Assert.Throws<ArgumentNullException>(() => new VideoBlock("alt", "Title", Thumbnail, null!));
+        Assert.Throws<ArgumentException>(() => new VideoBlock("alt", "Title", Thumbnail, ""));
+    }
+
+    // Slack doesn't allow video_url to point to any Slack-related domain.
+    [Theory]
+    [InlineData("https://slack.com/video")]
+    [InlineData("https://files.slack.com/video.mp4")]
+    [InlineData("https://MyTeam.Slack.com/video")]
+    [InlineData("https://a.slack-edge.com/video")]
+    [InlineData("https://slack-files.com/video")]
+    [InlineData("https://slack-imgs.com/video")]
+    [InlineData("https://slackb.com/video")]
+    [InlineData("https://slack-redir.net/link?url=x")]
+    public void VideoUrl_ThrowsForSlackDomains(string value)
+    {
+        Assert.Throws<ArgumentException>(() => new VideoBlock("alt", "Title", Thumbnail, value));
+    }
+
+    [Fact]
+    public void VideoUrl_SetterValidatesToo()
+    {
+        var block = new VideoBlock("alt", "Title", Thumbnail, Video);
+
+        Assert.Throws<ArgumentException>(() => block.VideoUrl = "https://slack.com/video");
+        Assert.Equal(Video, block.VideoUrl);
     }
 }
