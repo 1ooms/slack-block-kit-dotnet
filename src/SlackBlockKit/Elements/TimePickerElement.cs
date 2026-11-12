@@ -15,7 +15,7 @@ public class TimePickerElement : ActionElement, IActionsElement, IInputElement, 
 
     public TimePickerElement(
         string? actionId = null,
-        DateTime? initialTime = null,
+        TimeOnly? initialTime = null,
         ConfirmationDialogObject? confirm = null,
         bool? focusOnLoad = null,
         PlainTextObject? placeholder = null,
@@ -31,11 +31,15 @@ public class TimePickerElement : ActionElement, IActionsElement, IInputElement, 
 
     public override string Type => "timepicker";
 
-    [JsonIgnore] public DateTime? InitialTime { get; set; }
+    [JsonIgnore] public TimeOnly? InitialTime { get; set; }
 
     [JsonPropertyName("initial_time")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public string? InitialTimeString => InitialTime?.ToString("HH:mm", CultureInfo.InvariantCulture);
+    public string? InitialTimeString
+    {
+        get => InitialTime?.ToString("HH:mm", CultureInfo.InvariantCulture);
+        set => InitialTime = value != null ? TimeOnly.ParseExact(value, "HH:mm", CultureInfo.InvariantCulture) : null;
+    }
 
     [JsonIgnore] public TimeZoneInfo? Timezone { get; set; }
 
@@ -62,6 +66,7 @@ public class TimePickerElement : ActionElement, IActionsElement, IInputElement, 
 
             return Timezone.Id;
         }
+        set => Timezone = value != null ? TimeZoneInfo.FindSystemTimeZoneById(value) : null;
     }
 
     [JsonPropertyName("confirm")]
