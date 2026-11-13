@@ -39,7 +39,11 @@ public class CitationElement : Element, IRichTextSubElement
         set => field = ThrowIfNullOrEmpty(value);
     }
 
-    [JsonPropertyName("index")] public int Index { get; set; }
+    /// <remarks>
+    /// The Slack API accepts all integer values for this field, including negative values.
+    /// </remarks>
+    [JsonPropertyName("index")]
+    public int Index { get; set; }
 
     [JsonPropertyName("details")]
     public CitationDetails Details
