@@ -9,13 +9,13 @@ public class RichTextListElementTests
     {
         var items = new List<RichTextSectionElement> { Item("a") };
 
-        var list = new RichTextListElement(items, RichTextListStyle.Ordered, 1, 2, 1);
+        var list = new RichTextListElement(items, RichTextListStyle.Ordered, 1, 2, true);
 
         Assert.Same(items, list.Elements);
         Assert.Equal(RichTextListStyle.Ordered, list.Style);
         Assert.Equal(1, list.Indent);
         Assert.Equal(2, list.Offset);
-        Assert.Equal(1, list.Border);
+        Assert.True(list.Border);
         Assert.Equal("rich_text_list", list.Type);
     }
 
@@ -40,9 +40,10 @@ public class RichTextListElementTests
     [Fact]
     public void Serialize_WritesAllFields()
     {
-        var json = ToJson(new RichTextListElement([Item("a")], RichTextListStyle.Ordered, 1, 2, 1));
+        var json = ToJson(new RichTextListElement([Item("a")], RichTextListStyle.Ordered, 1, 2, true));
 
         AssertProperties(json, "type", "elements", "style", "indent", "offset", "border");
+        Assert.Equal(1, json.GetProperty("border").GetInt32());
         Assert.Equal("rich_text_list", json.GetProperty("type").GetString());
         Assert.Equal("ordered", json.GetProperty("style").GetString());
         Assert.Equal("rich_text_section", json.GetProperty("elements")[0].GetProperty("type").GetString());
@@ -109,24 +110,6 @@ public class RichTextListElementTests
         Assert.Throws<ArgumentException>(() => new RichTextListElement(Item("a")).Offset = -1);
     }
 
-    [Theory]
-    [InlineData(null)]
-    [InlineData(0)]
-    [InlineData(1)]
-    public void Border_AcceptsNullZeroOrOne(int? value)
-    {
-        Assert.Equal(value, new RichTextListElement([Item("a")], border: value).Border);
-    }
-
-    [Theory]
-    [InlineData(-1)]
-    [InlineData(2)]
-    public void Border_ThrowsWhenNotZeroOrOne(int value)
-    {
-        Assert.Throws<ArgumentException>(() => new RichTextListElement([Item("a")], border: value));
-        Assert.Throws<ArgumentException>(() => new RichTextListElement(Item("a")).Border = value);
-    }
-
     [Fact]
     public void Deserialize_ThrowsForOutOfRangeValues()
     {
@@ -134,7 +117,48 @@ public class RichTextListElementTests
             """{"type":"rich_text_list","style":"bullet","elements":[],"indent":9}"""));
         Assert.Throws<ArgumentException>(() => SlackSerializer.Deserialize<RichTextElement>(
             """{"type":"rich_text_list","style":"bullet","elements":[],"offset":-1}"""));
-        Assert.Throws<ArgumentException>(() => SlackSerializer.Deserialize<RichTextElement>(
-            """{"type":"rich_text_list","style":"bullet","elements":[],"border":2}"""));
+    }
+
+    [Theory]
+    [InlineData(0, false)]
+    [InlineData(1, true)]
+    public void Deserialize_ReadsBorderAsBool(int json, bool expected)
+    {
+        var list = Assert.IsType<RichTextListElement>(SlackSerializer.Deserialize<RichTextElement>(
+            $$"""{"type":"rich_text_list","style":"bullet","elements":[],"border":{{json}}}"""));
+
+        Assert.Equal(expected, list.Border);
+    }
+
+    [Theory]
+    [InlineData(null, null)]
+    [InlineData(false, 0)]
+    [InlineData(true, 1)]
+    public void BorderInt_IsBorderAsZeroOrOne(bool? border, int? expected)
+    {
+        Assert.Equal(expected, new RichTextListElement([Item("a")], border: border).BorderInt);
+    }
+
+    [Theory]
+    [InlineData(null, null)]
+    [InlineData(0, false)]
+    [InlineData(1, true)]
+    public void BorderInt_SetterUpdatesBorder(int? value, bool? expected)
+    {
+        Assert.Equal(expected, new RichTextListElement([Item("a")], border: true) { BorderInt = value }.Border);
+    }
+
+    // Slack only sends 0 or 1, but any other non-zero value is deliberately read as a border rather than rejected.
+    [Theory]
+    [InlineData(2)]
+    [InlineData(-1)]
+    [InlineData(100)]
+    public void Deserialize_ReadsNonZeroBorderAsTrue(int json)
+    {
+        var list = Assert.IsType<RichTextListElement>(SlackSerializer.Deserialize<RichTextElement>(
+            $$"""{"type":"rich_text_list","style":"bullet","elements":[],"border":{{json}}}"""));
+
+        Assert.True(list.Border);
+        Assert.Equal(1, list.BorderInt);
     }
 }

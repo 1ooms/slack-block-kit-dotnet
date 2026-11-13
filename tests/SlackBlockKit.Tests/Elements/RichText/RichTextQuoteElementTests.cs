@@ -7,10 +7,10 @@ public class RichTextQuoteElementTests
     {
         var elements = new List<IRichTextSubElement> { new TextElement("quote") };
 
-        var element = new RichTextQuoteElement(elements, 1);
+        var element = new RichTextQuoteElement(elements, true);
 
         Assert.Same(elements, element.Elements);
-        Assert.Equal(1, element.Border);
+        Assert.True(element.Border);
         Assert.Equal("rich_text_quote", element.Type);
     }
 
@@ -25,9 +25,10 @@ public class RichTextQuoteElementTests
     [Fact]
     public void Serialize_WritesAllFields()
     {
-        var json = ToJson(new RichTextQuoteElement([new TextElement("quote"), new UserElement("U1")], 1));
+        var json = ToJson(new RichTextQuoteElement([new TextElement("quote"), new UserElement("U1")], true));
 
         AssertProperties(json, "type", "elements", "border");
+        Assert.Equal(1, json.GetProperty("border").GetInt32());
         Assert.Equal("rich_text_quote", json.GetProperty("type").GetString());
         Assert.Equal(["text", "user"],
             json.GetProperty("elements").EnumerateArray().Select(e => e.GetProperty("type").GetString()));
@@ -51,5 +52,15 @@ public class RichTextQuoteElementTests
         var json = ToJson(new List<RichTextElement> { new RichTextQuoteElement(new TextElement("q")) })[0];
 
         AssertProperties(json, "type", "elements");
+    }
+
+    [Fact]
+    public void BorderInt_MapsBorderToZeroOrOne()
+    {
+        var element = new RichTextQuoteElement([new TextElement("a")], true);
+        Assert.Equal(1, element.BorderInt);
+
+        element.BorderInt = 0;
+        Assert.False(element.Border);
     }
 }

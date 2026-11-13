@@ -9,7 +9,7 @@ namespace SlackBlockKit.Elements.RichText;
 public class RichTextQuoteElement : RichTextElement
 {
     [JsonConstructor]
-    public RichTextQuoteElement(List<IRichTextSubElement> elements, int? border = null)
+    public RichTextQuoteElement(List<IRichTextSubElement> elements, bool? border = null)
     {
         Elements = elements;
         Border = border;
@@ -27,9 +27,18 @@ public class RichTextQuoteElement : RichTextElement
         set => field = ThrowIfNull(value);
     }
 
+    [JsonIgnore] public bool? Border { get; set; }
+
+    /// <summary>
+    /// <see cref="Border"/> as <c>0</c> or <c>1</c>, which is how Slack represents it.
+    /// </summary>
     [JsonPropertyName("border")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public int? Border { get; set; }
+    public int? BorderInt
+    {
+        get => Border.HasValue ? Convert.ToInt32(Border.Value) : null;
+        set => Border = value.HasValue ? Convert.ToBoolean(value.Value) : null;
+    }
 
     public override string Type => "rich_text_quote";
 }

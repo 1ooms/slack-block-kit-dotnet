@@ -7,10 +7,10 @@ public class RichTextPreformattedElementTests
     {
         var elements = new List<IRichTextPreformattedSubElement> { new TextElement("code") };
 
-        var element = new RichTextPreformattedElement(elements, 1, "csharp");
+        var element = new RichTextPreformattedElement(elements, true, "csharp");
 
         Assert.Same(elements, element.Elements);
-        Assert.Equal(1, element.Border);
+        Assert.True(element.Border);
         Assert.Equal("csharp", element.Language);
         Assert.Equal("rich_text_preformatted", element.Type);
     }
@@ -28,9 +28,10 @@ public class RichTextPreformattedElementTests
     public void Serialize_WritesAllFields()
     {
         var json = ToJson(new RichTextPreformattedElement(
-            [new TextElement("code"), new LinkElement("https://example.com")], 0, "python"));
+            [new TextElement("code"), new LinkElement("https://example.com")], false, "python"));
 
         AssertProperties(json, "type", "elements", "border", "language");
+        Assert.Equal(0, json.GetProperty("border").GetInt32());
         Assert.Equal("rich_text_preformatted", json.GetProperty("type").GetString());
         Assert.Equal(["text", "link"],
             json.GetProperty("elements").EnumerateArray().Select(e => e.GetProperty("type").GetString()));
@@ -58,5 +59,15 @@ public class RichTextPreformattedElementTests
 
         Assert.IsType<TextElement>(element.Elements[0]);
         Assert.IsType<LinkElement>(element.Elements[1]);
+    }
+
+    [Fact]
+    public void BorderInt_MapsBorderToZeroOrOne()
+    {
+        var element = new RichTextPreformattedElement([new TextElement("a")], true);
+        Assert.Equal(1, element.BorderInt);
+
+        element.BorderInt = 0;
+        Assert.False(element.Border);
     }
 }

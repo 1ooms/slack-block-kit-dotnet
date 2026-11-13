@@ -16,8 +16,6 @@ public class RichTextListElement : RichTextElement
 {
     private const int MinIndent = 0;
     private const int MaxIndent = 8;
-    private const int MinBorder = 0;
-    private const int MaxBorder = 1;
 
     [JsonConstructor]
     public RichTextListElement(
@@ -25,7 +23,7 @@ public class RichTextListElement : RichTextElement
         RichTextListStyle style = RichTextListStyle.Bullet,
         int? indent = null,
         int? offset = null,
-        int? border = null)
+        bool? border = null)
     {
         Elements = elements;
         Style = style;
@@ -77,15 +75,17 @@ public class RichTextListElement : RichTextElement
         set => field = ThrowIfNegative(value);
     }
 
-    /// <remarks>
-    /// Must be between 0 and 1. This is not mentioned in the Slack Block Kit documentation.
-    /// </remarks>
+    [JsonIgnore] public bool? Border { get; set; }
+
+    /// <summary>
+    /// <see cref="Border"/> as <c>0</c> or <c>1</c>, which is how Slack represents it.
+    /// </summary>
     [JsonPropertyName("border")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public int? Border
+    public int? BorderInt
     {
-        get;
-        set => field = ThrowIfNotBetween(value, MinBorder, MaxBorder);
+        get => Border.HasValue ? Convert.ToInt32(Border.Value) : null;
+        set => Border = value.HasValue ? Convert.ToBoolean(value.Value) : null;
     }
 
     public override string Type => "rich_text_list";
