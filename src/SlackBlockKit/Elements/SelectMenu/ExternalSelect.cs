@@ -31,5 +31,9 @@ public class ExternalSelect : SelectMenuBase
 
     [JsonPropertyName("min_query_length")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public int? MinQueryLength { get; set; }
+    public int? MinQueryLength
+    {
+        get;
+        set => field = ThrowIfNegative(value);
+    }
 }

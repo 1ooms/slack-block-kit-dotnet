@@ -35,4 +35,20 @@ public class ExternalSelectTests
     {
         AssertProperties(ToJson(new ExternalSelect()), "type");
     }
+
+    [Theory]
+    [InlineData(0)]
+    [InlineData(1)]
+    [InlineData(3)]
+    public void MinQueryLength_AcceptsZeroOrMore(int value)
+    {
+        Assert.Equal(value, new ExternalSelect(minQueryLength: value).MinQueryLength);
+    }
+
+    [Fact]
+    public void MinQueryLength_ThrowsWhenNegative()
+    {
+        Assert.Throws<ArgumentException>(() => new ExternalSelect(minQueryLength: -1));
+        Assert.Throws<ArgumentException>(() => new ExternalSelect().MinQueryLength = -1);
+    }
 }

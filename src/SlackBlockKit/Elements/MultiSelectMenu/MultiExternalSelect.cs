@@ -41,5 +41,9 @@ public class MultiExternalSelect : MultiSelectMenuBase
 
     [JsonPropertyName("min_query_length")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public int? MinQueryLength { get; set; }
+    public int? MinQueryLength
+    {
+        get;
+        set => field = ThrowIfNegative(value);
+    }
 }

@@ -56,4 +56,20 @@ public class MultiExternalSelectTests
         select.MaxSelectedItems = 3;
         Assert.Equal(3, select.MaxSelectedItems);
     }
+
+    [Theory]
+    [InlineData(0)]
+    [InlineData(1)]
+    [InlineData(3)]
+    public void MinQueryLength_AcceptsZeroOrMore(int value)
+    {
+        Assert.Equal(value, new MultiExternalSelect(minQueryLength: value).MinQueryLength);
+    }
+
+    [Fact]
+    public void MinQueryLength_ThrowsWhenNegative()
+    {
+        Assert.Throws<ArgumentException>(() => new MultiExternalSelect(minQueryLength: -1));
+        Assert.Throws<ArgumentException>(() => new MultiExternalSelect().MinQueryLength = -1);
+    }
 }
