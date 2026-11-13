@@ -187,7 +187,19 @@ public class ChartSegment
 
     [JsonPropertyName("label")] public string Label { get; set; }
 
-    [JsonPropertyName("value")] public double Value { get; set; }
+    /// <remarks>
+    /// Must be zero or positive: a pie chart segment can't have a negative size.
+    /// </remarks>
+    [JsonPropertyName("value")]
+    public double Value
+    {
+        get;
+        set
+        {
+            ThrowIfNegative(value);
+            field = value;
+        }
+    }
 }
 
 /// <summary>
