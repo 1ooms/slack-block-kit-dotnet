@@ -27,7 +27,8 @@ public class DateTimePickerElement : ActionElement, IActionsElement, IInputEleme
 
     [JsonPropertyName("initial_date_time")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public long? InitialDateTimeSeconds
+    [JsonInclude]
+    internal long? InitialDateTimeSeconds
     {
         get => InitialDateTime?.ToUnixTimeSeconds();
         set => InitialDateTime = value.HasValue ? DateTimeOffset.FromUnixTimeSeconds(value.Value) : null;

@@ -33,7 +33,8 @@ public class DatePickerElement : ActionElement, IActionsElement, IInputElement, 
 
     [JsonPropertyName("initial_date")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public string? InitialDateString
+    [JsonInclude]
+    internal string? InitialDateString
     {
         get => InitialDate?.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
         set => InitialDate =

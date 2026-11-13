@@ -35,7 +35,8 @@ public class TimePickerElement : ActionElement, IActionsElement, IInputElement, 
 
     [JsonPropertyName("initial_time")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public string? InitialTimeString
+    [JsonInclude]
+    internal string? InitialTimeString
     {
         get => InitialTime?.ToString("HH:mm", CultureInfo.InvariantCulture);
         set => InitialTime = value != null ? TimeOnly.ParseExact(value, "HH:mm", CultureInfo.InvariantCulture) : null;
@@ -45,7 +46,8 @@ public class TimePickerElement : ActionElement, IActionsElement, IInputElement, 
 
     [JsonPropertyName("timezone")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public string? TimezoneString
+    [JsonInclude]
+    internal string? TimezoneString
     {
         get
         {

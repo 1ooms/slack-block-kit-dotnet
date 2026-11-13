@@ -34,7 +34,8 @@ public class RichTextQuoteElement : RichTextElement
     /// </summary>
     [JsonPropertyName("border")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public int? BorderInt
+    [JsonInclude]
+    internal int? BorderInt
     {
         get => Border.HasValue ? Convert.ToInt32(Border.Value) : null;
         set => Border = value.HasValue ? Convert.ToBoolean(value.Value) : null;
