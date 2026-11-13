@@ -11,7 +11,6 @@ namespace SlackBlockKit.Elements.MultiSelectMenu;
 public abstract class MultiSelectMenuBase : ActionElement, IActionsElement, IInputElement, ISectionElement
 {
     private const int MaxPlaceholderLength = 150;
-    private const int MinMaxSelectedItems = 1;
 
     protected MultiSelectMenuBase(
         string? actionId = null,
@@ -40,11 +39,7 @@ public abstract class MultiSelectMenuBase : ActionElement, IActionsElement, IInp
         get;
         set
         {
-            if (value != null && value < MinMaxSelectedItems)
-            {
-                throw new ArgumentException("MaxSelectedItems must be larger than 0", nameof(MaxSelectedItems));
-            }
-
+            ThrowIfNotPositive(value);
             ValidateInitialSelectionCount(InitialSelectionCount, value);
             field = value;
         }
@@ -55,7 +50,7 @@ public abstract class MultiSelectMenuBase : ActionElement, IActionsElement, IInp
     public ConfirmationDialogObject? Confirm { get; set; }
 
     protected virtual int? InitialSelectionCount => null;
-    
+
     protected static void ValidateInitialSelectionCount(int? initialSelectionCount, int? maxSelectedItems)
     {
         if (initialSelectionCount > maxSelectedItems)
