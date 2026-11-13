@@ -65,7 +65,8 @@ public class ValidationTests
         var emptyEx = Assert.Throws<ArgumentException>(() => Validation.ThrowIfEmptyOrExceedsLength("", 10));
         Assert.Contains("cannot be an empty string", emptyEx.Message);
 
-        var lengthEx = Assert.Throws<ArgumentException>(() => Validation.ThrowIfEmptyOrExceedsLength("toolongstring", 5));
+        var lengthEx =
+            Assert.Throws<ArgumentException>(() => Validation.ThrowIfEmptyOrExceedsLength("toolongstring", 5));
         Assert.Contains("cannot exceed 5 characters", lengthEx.Message);
     }
 
@@ -77,7 +78,8 @@ public class ValidationTests
         var emptyEx = Assert.Throws<ArgumentException>(() => Validation.ThrowIfNullOrEmptyOrExceedsLength("", 10));
         Assert.Contains("cannot be an empty string", emptyEx.Message);
 
-        var lengthEx = Assert.Throws<ArgumentException>(() => Validation.ThrowIfNullOrEmptyOrExceedsLength("toolongstring", 5));
+        var lengthEx =
+            Assert.Throws<ArgumentException>(() => Validation.ThrowIfNullOrEmptyOrExceedsLength("toolongstring", 5));
         Assert.Contains("cannot exceed 5 characters", lengthEx.Message);
 
         Assert.Equal("valid", Validation.ThrowIfNullOrEmptyOrExceedsLength("valid", 10));
@@ -194,7 +196,8 @@ public class ValidationTests
         Assert.Contains("cannot be empty", emptyEx.Message);
 
         var tooLongList = new List<int> { 1, 2, 3, 4 };
-        var lengthEx = Assert.Throws<ArgumentException>(() => Validation.ThrowIfNullOrEmptyOrExceedsCount(tooLongList, 3));
+        var lengthEx =
+            Assert.Throws<ArgumentException>(() => Validation.ThrowIfNullOrEmptyOrExceedsCount(tooLongList, 3));
         Assert.Contains("cannot contain more than 3 items", lengthEx.Message);
 
         var validList = new List<int> { 1, 2 };
@@ -243,7 +246,8 @@ public class ValidationTests
     public void Validation_ThrowIfNotValidHttpsUrl_AllowsNullAndValidHttpsUrls()
     {
         Assert.Null(Validation.ThrowIfNotValidHttpsUrl(null));
-        Assert.Equal("https://example.com/path?q=1", Validation.ThrowIfNotValidHttpsUrl("https://example.com/path?q=1"));
+        Assert.Equal("https://example.com/path?q=1",
+            Validation.ThrowIfNotValidHttpsUrl("https://example.com/path?q=1"));
     }
 
     [Theory]
@@ -267,6 +271,30 @@ public class ValidationTests
 
         var ex = Assert.Throws<ArgumentException>(() => Validation.ThrowIfLessThan(4, 5));
         Assert.Contains("cannot be less than 5", ex.Message);
+    }
+
+    [Fact]
+    public void Validation_ThrowIfNotPositive_WorksCorrectly()
+    {
+        Assert.Null(Validation.ThrowIfNotPositive(null));
+        Assert.Equal(1, Validation.ThrowIfNotPositive(1));
+
+        var ex = Assert.Throws<ArgumentException>(() => Validation.ThrowIfNotPositive(0, "Count"));
+        Assert.Contains("Count must be greater than 0", ex.Message);
+        Assert.Equal("Count", ex.ParamName);
+        Assert.Throws<ArgumentException>(() => Validation.ThrowIfNotPositive(-1));
+    }
+
+    [Fact]
+    public void Validation_ThrowIfNegative_WorksCorrectly()
+    {
+        Assert.Null(Validation.ThrowIfNegative(null));
+        Assert.Equal(0, Validation.ThrowIfNegative(0));
+        Assert.Equal(1, Validation.ThrowIfNegative(1));
+
+        var ex = Assert.Throws<ArgumentException>(() => Validation.ThrowIfNegative(-1, "Count"));
+        Assert.Contains("Count cannot be negative", ex.Message);
+        Assert.Equal("Count", ex.ParamName);
     }
 
     [Fact]

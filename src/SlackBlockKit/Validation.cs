@@ -387,6 +387,38 @@ internal static class Validation
     }
 
     /// <summary>
+    /// Throws an <see cref="ArgumentException"/> if <paramref name="value"/> is zero or negative.
+    /// Does not throw if <paramref name="value"/> is <c>null</c>.
+    /// </summary>
+    /// <param name="value">The integer value to check.</param>
+    /// <param name="propertyName">The name of the property being validated, automatically captured.</param>
+    /// <returns>The validated integer.</returns>
+    /// <exception cref="ArgumentException">Thrown when <paramref name="value"/> is zero or negative.</exception>
+    public static int? ThrowIfNotPositive(int? value, [CallerMemberName] string? propertyName = null)
+    {
+        if (value != null && value <= 0)
+            throw new ArgumentException($"{propertyName} must be greater than 0.", propertyName);
+
+        return value;
+    }
+
+    /// <summary>
+    /// Throws an <see cref="ArgumentException"/> if <paramref name="value"/> is negative.
+    /// Does not throw if <paramref name="value"/> is <c>null</c> or zero.
+    /// </summary>
+    /// <param name="value">The integer value to check.</param>
+    /// <param name="propertyName">The name of the property being validated, automatically captured.</param>
+    /// <returns>The validated integer.</returns>
+    /// <exception cref="ArgumentException">Thrown when <paramref name="value"/> is negative.</exception>
+    public static int? ThrowIfNegative(int? value, [CallerMemberName] string? propertyName = null)
+    {
+        if (value != null && value < 0)
+            throw new ArgumentException($"{propertyName} cannot be negative.", propertyName);
+
+        return value;
+    }
+
+    /// <summary>
     /// Throws an <see cref="ArgumentException"/> if <paramref name="value"/> is greater than <paramref name="max"/>.
     /// </summary>
     /// <param name="value">The integer value to check.</param>
