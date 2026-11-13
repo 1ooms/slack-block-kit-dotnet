@@ -298,6 +298,19 @@ public class ValidationTests
     }
 
     [Fact]
+    public void Validation_ThrowIfNegative_Double_WorksCorrectly()
+    {
+        Assert.Null(Validation.ThrowIfNegative((double?)null));
+        Assert.Equal(0d, Validation.ThrowIfNegative(0d));
+        Assert.Equal(1.5, Validation.ThrowIfNegative(1.5));
+
+        var ex = Assert.Throws<ArgumentException>(() => Validation.ThrowIfNegative(-0.5, "Value"));
+        Assert.Contains("Value cannot be negative", ex.Message);
+        Assert.Equal("Value", ex.ParamName);
+        Assert.Throws<ArgumentException>(() => Validation.ThrowIfNegative(double.NaN));
+    }
+
+    [Fact]
     public void Validation_ThrowIfGreaterThan_WorksCorrectly()
     {
         Assert.Null(Validation.ThrowIfGreaterThan(null, 10));

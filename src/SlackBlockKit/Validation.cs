@@ -403,6 +403,23 @@ internal static class Validation
     }
 
     /// <summary>
+    /// Throws an <see cref="ArgumentException"/> if <paramref name="value"/> is negative or not a number.
+    /// Does not throw if <paramref name="value"/> is <c>null</c> or zero.
+    /// </summary>
+    /// <param name="value">The number to check.</param>
+    /// <param name="propertyName">The name of the property being validated, automatically captured.</param>
+    /// <returns>The validated number.</returns>
+    /// <exception cref="ArgumentException">Thrown when <paramref name="value"/> is negative or <see cref="double.NaN"/>.</exception>
+    public static double? ThrowIfNegative(double? value, [CallerMemberName] string? propertyName = null)
+    {
+        // Written as "not >= 0" so NaN, which isn't zero or positive either, is rejected too.
+        if (value != null && !(value >= 0))
+            throw new ArgumentException($"{propertyName} cannot be negative.", propertyName);
+
+        return value;
+    }
+
+    /// <summary>
     /// Throws an <see cref="ArgumentException"/> if <paramref name="value"/> is negative.
     /// Does not throw if <paramref name="value"/> is <c>null</c> or zero.
     /// </summary>
