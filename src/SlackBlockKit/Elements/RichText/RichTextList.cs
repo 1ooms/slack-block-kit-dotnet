@@ -14,6 +14,11 @@ public enum RichTextListStyle
 /// <seealso href="https://docs.slack.dev/reference/block-kit/block-elements/rich-text-list-element">Slack Rich Text List Element Documentation</seealso>
 public class RichTextListElement : RichTextElement
 {
+    private const int MinIndent = 0;
+    private const int MaxIndent = 8;
+    private const int MinBorder = 0;
+    private const int MaxBorder = 1;
+
     [JsonConstructor]
     public RichTextListElement(
         List<RichTextSectionElement> elements,
@@ -49,17 +54,39 @@ public class RichTextListElement : RichTextElement
         set => field = ThrowIfNull(value);
     }
 
+    /// <remarks>
+    /// Must be between 0 and 8. This is not mentioned in the Slack Block Kit documentation.
+    /// </remarks>
     [JsonPropertyName("indent")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public int? Indent { get; set; }
+    public int? Indent
+    {
+        get;
+        set => field = ThrowIfNotBetween(value, MinIndent, MaxIndent);
+    }
 
+    /// <remarks>
+    /// Must be positive.
+    /// This property doesn't seem to work correctly in the Slack API (13/11/2026).
+    /// </remarks>
     [JsonPropertyName("offset")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public int? Offset { get; set; }
+    public int? Offset
+    {
+        get;
+        set => field = ThrowIfNegative(value);
+    }
 
+    /// <remarks>
+    /// Must be between 0 and 1. This is not mentioned in the Slack Block Kit documentation.
+    /// </remarks>
     [JsonPropertyName("border")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public int? Border { get; set; }
+    public int? Border
+    {
+        get;
+        set => field = ThrowIfNotBetween(value, MinBorder, MaxBorder);
+    }
 
     public override string Type => "rich_text_list";
 }
