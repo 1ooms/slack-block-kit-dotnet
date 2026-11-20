@@ -27,7 +27,7 @@ public class BarChartTests
         AssertProperties(json, "type", "series", "axis_config");
         Assert.Equal("bar", json.GetProperty("type").GetString());
         Assert.Equal("2024", json.GetProperty("series")[0].GetProperty("name").GetString());
-        Assert.Equal("Quarter", json.GetProperty("axis_config").GetProperty("x_title").GetString());
+        Assert.Equal("Quarter", json.GetProperty("axis_config").GetProperty("x_label").GetString());
     }
 
     [Fact]
@@ -74,6 +74,68 @@ public class BarChartTests
         };
 
         Assert.NotNull(new BarChart(series, new ChartAxisConfig(["Q1", "Q2"])));
+    }
+
+    [Fact]
+    public void Series_ThrowsOnDuplicateNames()
+    {
+        var series = new List<ChartDataSeries>
+        {
+            new("A", [new ChartDataPoint("Q1", 1)]), new("A", [new ChartDataPoint("Q1", 2)])
+        };
+
+        Assert.Throws<ArgumentException>(() => new BarChart(series, new ChartAxisConfig(["Q1"])));
+    }
+
+    [Fact]
+    public void Series_ThrowsWhenSameSeriesIsAddedTwice()
+    {
+        var a = new ChartDataSeries("A", [new ChartDataPoint("Q1", 1)]);
+
+        Assert.Throws<ArgumentException>(() => new BarChart([a, a], new ChartAxisConfig(["Q1"])));
+    }
+
+    [Fact]
+    public void Series_NamesAreCaseSensitive()
+    {
+        var series = new List<ChartDataSeries>
+        {
+            new("a", [new ChartDataPoint("Q1", 1)]), new("A", [new ChartDataPoint("Q1", 2)])
+        };
+
+        Assert.Equal(2, new BarChart(series, new ChartAxisConfig(["Q1"])).Series.Count);
+    }
+
+    [Fact]
+    public void Series_ThrowsOnNullSeries()
+    {
+        Assert.Throws<ArgumentNullException>(() => new BarChart([null!], new ChartAxisConfig(["Q1"])));
+    }
+
+    [Fact]
+    public void Series_AllowsBetween1And12Series()
+    {
+        var series = Enumerable.Range(0, 12)
+            .Select(i => new ChartDataSeries($"S{i}", [new ChartDataPoint("Q1", i)]))
+            .ToList();
+
+        Assert.Equal(12, new BarChart(series, new ChartAxisConfig(["Q1"])).Series.Count);
+
+        series.Add(new ChartDataSeries("S12", [new ChartDataPoint("Q1", 12)]));
+        Assert.Throws<ArgumentException>(() => new BarChart(series, new ChartAxisConfig(["Q1"])));
+        Assert.Throws<ArgumentException>(() => new BarChart([], new ChartAxisConfig(["Q1"])));
+    }
+
+    [Fact]
+    public void Constructor_AcceptsMaximumOf20Categories()
+    {
+        var categories = Enumerable.Range(0, 20).Select(i => $"C{i}").ToList();
+        var series = new List<ChartDataSeries>
+        {
+            new("A", categories.Select(c => new ChartDataPoint(c, 1)).ToList())
+        };
+
+        Assert.Equal(20, new BarChart(series, new ChartAxisConfig(categories)).AxisConfig.Categories.Count);
     }
 
     [Fact]

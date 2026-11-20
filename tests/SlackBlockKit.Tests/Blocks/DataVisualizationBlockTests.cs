@@ -58,7 +58,7 @@ public class DataVisualizationBlockTests
 
         var bar = Assert.IsType<BarChart>(block.Chart);
         Assert.Equal("Q1", bar.Series[0].Data[0].Label);
-        Assert.Equal("Quarter", bar.AxisConfig.XTitle);
+        Assert.Equal("Quarter", bar.AxisConfig.XLabel);
         Assert.Equal("Sales", block.Title);
         Assert.Equal("viz_1", block.BlockId);
     }

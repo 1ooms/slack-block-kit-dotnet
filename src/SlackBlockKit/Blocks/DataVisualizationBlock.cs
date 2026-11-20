@@ -54,6 +54,8 @@ public abstract class Chart
 /// <seealso href="https://docs.slack.dev/reference/block-kit/blocks/data-visualization-block#pie">Slack Data Visualization Block Documentation</seealso>
 public class PieChart : Chart
 {
+    private const int MaxSegments = 12;
+
     public PieChart(IReadOnlyList<ChartSegment> segments)
     {
         Segments = segments;
@@ -63,7 +65,7 @@ public class PieChart : Chart
     public IReadOnlyList<ChartSegment> Segments
     {
         get;
-        init => field = Freeze(value);
+        init => field = ThrowIfNullOrEmptyOrExceedsCount(Freeze(value), MaxSegments);
     }
 
     public override string Type => "pie";
@@ -75,6 +77,8 @@ public class PieChart : Chart
 /// <seealso href="https://docs.slack.dev/reference/block-kit/blocks/data-visualization-block">Slack Data Visualization Block Documentation</seealso>
 public abstract class SeriesChart : Chart
 {
+    private const int MaxSeries = 12;
+
     protected SeriesChart(IReadOnlyList<ChartDataSeries> series, ChartAxisConfig axisConfig)
     {
         Series = series;
@@ -88,7 +92,17 @@ public abstract class SeriesChart : Chart
         init
         {
             value = Freeze(value);
-            ThrowIfNull(value);
+            ThrowIfNullOrEmptyOrExceedsCount(value, MaxSeries);
+
+            var names = new HashSet<string>();
+            foreach (var series in value)
+            {
+                ThrowIfNull(series);
+                if (!names.Add(series.Name))
+                    throw new ArgumentException($"Series cannot contain series with duplicate name '{series.Name}'.",
+                        nameof(Series));
+            }
+
             ValidateCategories(value, AxisConfig);
             field = value;
         }
@@ -185,16 +199,23 @@ public class LineChart : SeriesChart
 /// <seealso href="https://docs.slack.dev/reference/block-kit/blocks/data-visualization-block#segment">Slack Data Visualization Block Documentation</seealso>
 public class ChartSegment
 {
+    private const int MaxLabelLength = 20;
+
     public ChartSegment(string label, double value)
     {
         Label = label;
         Value = value;
     }
 
-    [JsonPropertyName("label")] public string Label { get; init; }
+    [JsonPropertyName("label")]
+    public string Label
+    {
+        get;
+        init => field = ThrowIfNullOrEmptyOrExceedsLength(value, MaxLabelLength);
+    }
 
     /// <remarks>
-    /// Must be zero or positive: a pie chart segment can't have a negative size.
+    /// Must be zero or positive: a pie chart segment can't have a negative size (zero is allowed).
     /// </remarks>
     [JsonPropertyName("value")]
     public double Value
@@ -214,6 +235,7 @@ public class ChartSegment
 /// <seealso href="https://docs.slack.dev/reference/block-kit/blocks/data-visualization-block#data-series">Slack Data Visualization Block Documentation</seealso>
 public class ChartDataSeries
 {
+    private const int MaxNameLength = 20;
     private const int MaxDataPoints = 20;
 
     public ChartDataSeries(string name, IReadOnlyList<ChartDataPoint> data)
@@ -226,7 +248,7 @@ public class ChartDataSeries
     public string Name
     {
         get;
-        init => field = ThrowIfNull(value);
+        init => field = ThrowIfNullOrEmptyOrExceedsLength(value, MaxNameLength);
     }
 
     [JsonPropertyName("data")]
@@ -264,12 +286,14 @@ public class ChartDataPoint
 public class ChartAxisConfig
 {
     private const int MaxLabelLength = 50;
+    private const int MaxCategoryLength = 20;
+    private const int MaxCategories = 20;
 
-    public ChartAxisConfig(IReadOnlyList<string> categories, string? xTitle = null, string? yTitle = null)
+    public ChartAxisConfig(IReadOnlyList<string> categories, string? xLabel = null, string? yLabel = null)
     {
         Categories = categories;
-        XTitle = xTitle;
-        YTitle = yTitle;
+        XLabel = xLabel;
+        YLabel = yLabel;
     }
 
     [JsonPropertyName("categories")]
@@ -279,29 +303,32 @@ public class ChartAxisConfig
         init
         {
             value = Freeze(value);
-            ThrowIfNullOrEmpty(value);
+            ThrowIfNullOrEmptyOrExceedsCount(value, MaxCategories);
 
             var seen = new HashSet<string>();
             foreach (var category in value)
+            {
+                ThrowIfNullOrEmptyOrExceedsLength(category, MaxCategoryLength);
                 if (!seen.Add(category))
                     throw new ArgumentException($"Categories cannot contain duplicate value '{category}'.",
                         nameof(Categories));
+            }
 
             field = value;
         }
     }
 
-    [JsonPropertyName("x_title")]
+    [JsonPropertyName("x_label")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public string? XTitle
+    public string? XLabel
     {
         get;
         init => field = ThrowIfExceedsLength(value, MaxLabelLength);
     }
 
-    [JsonPropertyName("y_title")]
+    [JsonPropertyName("y_label")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public string? YTitle
+    public string? YLabel
     {
         get;
         init => field = ThrowIfExceedsLength(value, MaxLabelLength);
