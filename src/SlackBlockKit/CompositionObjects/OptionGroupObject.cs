@@ -6,7 +6,7 @@ namespace SlackBlockKit.CompositionObjects;
 /// <summary>
 /// Provides a way to group options in a select menu or multi-select menu.
 /// </summary>
-/// <seealso href="https://docs.slack.dev/reference/block-kit/composition-objects/option-group">Slack Option Group Documentation</seealso>
+/// <seealso href="https://docs.slack.dev/reference/block-kit/composition-objects/option-group-object">Slack Option Group Documentation</seealso>
 public class OptionGroupObject : CompositionObject
 {
     private const int MaxLabelLength = 75;

@@ -5,7 +5,7 @@ namespace SlackBlockKit.CompositionObjects.TextObjects;
 /// <summary>
 /// Represents a plain text object in Slack Block Kit (<c>type: "plain_text"</c>).
 /// </summary>
-/// <seealso href="https://docs.slack.dev/reference/block-kit/composition-objects/text#plain_text">Slack plain_text Object Documentation</seealso>
+/// <seealso href="https://docs.slack.dev/reference/block-kit/composition-objects/text-object">Slack plain_text Object Documentation</seealso>
 public class PlainTextObject(string text, bool? emoji = null) : TextObject(text)
 {
     public override string Type => "plain_text";

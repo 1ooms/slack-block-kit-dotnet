@@ -14,7 +14,7 @@ public enum TriggerActions
 /// <summary>
 /// Determines when a plain text input element returns its value to your app backend.
 /// </summary>
-/// <seealso href="https://docs.slack.dev/reference/block-kit/composition-objects/dispatch-action-configuration">Slack Dispatch Action Configuration Documentation</seealso>
+/// <seealso href="https://docs.slack.dev/reference/block-kit/composition-objects/dispatch-action-configuration-object">Slack Dispatch Action Configuration Documentation</seealso>
 public class DispatchActionConfigurationObject : CompositionObject
 {
     public DispatchActionConfigurationObject(IReadOnlyList<TriggerActions> triggerActionsOn)

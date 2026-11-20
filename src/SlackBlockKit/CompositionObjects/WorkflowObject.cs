@@ -5,7 +5,7 @@ namespace SlackBlockKit.CompositionObjects;
 /// <summary>
 /// Defines an object containing workflow information for a workflow button.
 /// </summary>
-/// <seealso href="https://docs.slack.dev/reference/block-kit/composition-objects/workflow">Slack Workflow Object Documentation</seealso>
+/// <seealso href="https://docs.slack.dev/reference/block-kit/composition-objects/workflow-object">Slack Workflow Object Documentation</seealso>
 public class WorkflowObject : CompositionObject
 {
     [JsonConstructor]

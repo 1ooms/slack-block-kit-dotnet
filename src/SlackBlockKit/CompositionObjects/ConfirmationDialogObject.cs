@@ -15,7 +15,7 @@ public enum ConfirmationDialogStyle
 /// <summary>
 /// Represents a confirmation dialog composition object that defines an alert dialog displayed before an action is taken.
 /// </summary>
-/// <seealso href="https://docs.slack.dev/reference/block-kit/composition-objects/confirmation-dialog">Slack Confirmation Dialog Documentation</seealso>
+/// <seealso href="https://docs.slack.dev/reference/block-kit/composition-objects/confirmation-dialog-object">Slack Confirmation Dialog Documentation</seealso>
 public class ConfirmationDialogObject : CompositionObject
 {
     private const int MaxTitleLength = 100;

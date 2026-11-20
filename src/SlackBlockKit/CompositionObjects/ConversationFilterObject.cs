@@ -17,7 +17,7 @@ public enum ConversationType
 /// Provides a filter for conversation lists in a conversations select menu.
 /// <para>At least one filter property must be supplied.</para>
 /// </summary>
-/// <seealso href="https://docs.slack.dev/reference/block-kit/composition-objects/conversation-filter">Slack Conversation Filter Documentation</seealso>
+/// <seealso href="https://docs.slack.dev/reference/block-kit/composition-objects/conversation-filter-object">Slack Conversation Filter Documentation</seealso>
 public class ConversationFilterObject : CompositionObject
 {
     public ConversationFilterObject(

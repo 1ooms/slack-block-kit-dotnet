@@ -39,7 +39,7 @@ public class AlertBlock : Block, IModalBlock, IHomeBlock
 /// <summary>
 /// Specifies the severity level of an alert block.
 /// </summary>
-/// <seealso href="https://docs.slack.dev/reference/block-kit/blocks/alert-block#levels">Slack Alert Block Documentation</seealso>
+/// <seealso href="https://docs.slack.dev/reference/block-kit/blocks/alert-block#fields">Slack Alert Block Documentation</seealso>
 public enum AlertLevel
 {
     Default,

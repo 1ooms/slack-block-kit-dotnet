@@ -6,7 +6,7 @@ namespace SlackBlockKit.CompositionObjects.TextObjects;
 /// <summary>
 /// Base class representing a Slack Text composition object (<c>plain_text</c> or <c>mrkdwn</c>).
 /// </summary>
-/// <seealso href="https://docs.slack.dev/reference/block-kit/composition-objects/text">Slack Text Object Documentation</seealso>
+/// <seealso href="https://docs.slack.dev/reference/block-kit/composition-objects/text-object">Slack Text Object Documentation</seealso>
 [JsonPolymorphic(TypeDiscriminatorPropertyName = "type")]
 [JsonDerivedType(typeof(PlainTextObject), "plain_text")]
 [JsonDerivedType(typeof(MarkdownTextObject), "mrkdwn")]

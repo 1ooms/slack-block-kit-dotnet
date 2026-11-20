@@ -5,7 +5,7 @@ namespace SlackBlockKit.CompositionObjects;
 /// <summary>
 /// Defines a trigger object used in workflow buttons to invoke Slack workflows.
 /// </summary>
-/// <seealso href="https://docs.slack.dev/reference/block-kit/composition-objects/trigger">Slack Trigger Object Documentation</seealso>
+/// <seealso href="https://docs.slack.dev/reference/block-kit/composition-objects/trigger-object">Slack Trigger Object Documentation</seealso>
 public class TriggerObject : CompositionObject
 {
     private const int MaxParameters = 10;

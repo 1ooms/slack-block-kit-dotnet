@@ -5,7 +5,7 @@ namespace SlackBlockKit.CompositionObjects.TextObjects;
 /// <summary>
 /// Represents a markdown text object in Slack Block Kit (<c>type: "mrkdwn"</c>).
 /// </summary>
-/// <seealso href="https://docs.slack.dev/reference/block-kit/composition-objects/text#mrkdwn">Slack mrkdwn Object Documentation</seealso>
+/// <seealso href="https://docs.slack.dev/reference/block-kit/composition-objects/text-object">Slack mrkdwn Object Documentation</seealso>
 public class MarkdownTextObject(string text, bool? verbatim = null) : TextObject(text)
 {
     public override string Type => "mrkdwn";
