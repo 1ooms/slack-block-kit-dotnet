@@ -1,4 +1,6 @@
 using SlackBlockKit.Blocks;
+using SlackBlockKit.Blocks.Cells;
+using SlackBlockKit.Blocks.Charts;
 using SlackBlockKit.CompositionObjects;
 using SlackBlockKit.CompositionObjects.TextObjects;
 using SlackBlockKit.Elements;

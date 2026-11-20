@@ -1,4 +1,5 @@
 using System.Text.Json.Serialization;
+using SlackBlockKit.Blocks.Cells;
 using SlackBlockKit.Elements.RichText;
 
 namespace SlackBlockKit.Blocks;

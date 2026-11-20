@@ -1,0 +1,30 @@
+using System.Text.Json.Serialization;
+using SlackBlockKit.Elements;
+
+namespace SlackBlockKit.Blocks.Cells;
+
+/// <summary>
+/// Represents an action cell within a data table block containing an interactive element.
+/// </summary>
+/// <seealso href="https://docs.slack.dev/reference/block-kit/blocks/data-table-block#schema-action-cell">Slack Action Cell Documentation</seealso>
+public class ActionCell : IDataTableCell
+{
+    public ActionCell(ButtonElement element, IActionCellFallbackObject? fallback = null)
+    {
+        Element = element;
+        Fallback = fallback;
+    }
+
+    [JsonPropertyName("element")]
+    public ButtonElement Element
+    {
+        get;
+        init => field = ThrowIfNull(value);
+    }
+
+    [JsonPropertyName("fallback")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public IActionCellFallbackObject? Fallback { get; init; }
+
+    [JsonIgnore] public string Type => "action_cell";
+}

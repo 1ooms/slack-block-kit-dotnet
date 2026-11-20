@@ -1,0 +1,23 @@
+using System.Text.Json.Serialization;
+
+namespace SlackBlockKit.Blocks.Charts;
+
+public class ChartDataPoint
+{
+    private const int MaxLabelLength = 20;
+
+    public ChartDataPoint(string label, double value)
+    {
+        Label = label;
+        Value = value;
+    }
+
+    [JsonPropertyName("label")]
+    public string Label
+    {
+        get;
+        init => field = ThrowIfNullOrEmptyOrExceedsLength(value, MaxLabelLength);
+    }
+
+    [JsonPropertyName("value")] public double Value { get; init; }
+}

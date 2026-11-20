@@ -1,4 +1,5 @@
 using System.Text.Json.Serialization;
+using SlackBlockKit.Blocks.Cells;
 
 namespace SlackBlockKit.Blocks;
 
@@ -80,65 +81,4 @@ public enum ColumnAlignment
     Left,
     Center,
     Right
-}
-
-/// <summary>
-/// Represents a cell in a Slack Table block.
-/// </summary>
-/// <seealso href="https://docs.slack.dev/reference/block-kit/blocks/table-block">Slack Table Block Reference</seealso>
-[JsonPolymorphic(TypeDiscriminatorPropertyName = "type")]
-[JsonDerivedType(typeof(RawTextCell), "raw_text")]
-[JsonDerivedType(typeof(RawNumberCell), "raw_number")]
-[JsonDerivedType(typeof(RichTextBlock), "rich_text")]
-public interface ITableCell
-{
-    [JsonIgnore] string Type { get; }
-}
-
-/// <summary>
-/// Represents a raw text cell in a Slack Table block (<c>type: "raw_text"</c>).
-/// </summary>
-/// <seealso href="https://docs.slack.dev/reference/block-kit/blocks/data-table-block/#schema-raw-text">Slack Raw Text Cell Reference</seealso>
-public class RawTextCell : ITableCell, IDataTableCell, IActionCellFallbackObject
-{
-    public RawTextCell(string text)
-    {
-        Text = text;
-    }
-
-    [JsonPropertyName("text")]
-    public string Text
-    {
-        get;
-        init => field = ThrowIfNullOrEmpty(value);
-    }
-
-    [JsonIgnore] public string Type => "raw_text";
-
-    public static implicit operator RawTextCell(string text) => new(text);
-}
-
-/// <summary>
-/// Represents a raw numeric cell in a Slack Table block (<c>type: "raw_number"</c>).
-/// </summary>
-/// <seealso href="https://docs.slack.dev/reference/block-kit/blocks/data-table-block/#schema-raw-number">Slack Raw Number Cell Reference</seealso>
-/// <remarks>This type of cell seems to be currently broken in the Slack API (29/10/2026).</remarks>
-public class RawNumberCell : ITableCell, IDataTableCell, IActionCellFallbackObject
-{
-    public RawNumberCell(double value, string text)
-    {
-        Value = value;
-        Text = text;
-    }
-
-    [JsonPropertyName("value")] public double Value { get; init; }
-
-    [JsonPropertyName("text")]
-    public string Text
-    {
-        get;
-        init => field = ThrowIfNullOrEmpty(value);
-    }
-
-    [JsonIgnore] public string Type => "raw_number";
 }
