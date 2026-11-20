@@ -10,7 +10,7 @@ public class ChartDataSeriesTests
         var series = new ChartDataSeries("2024", data);
 
         Assert.Equal("2024", series.Name);
-        Assert.Same(data, series.Data);
+        Assert.Equal(data, series.Data);
     }
 
     [Fact]

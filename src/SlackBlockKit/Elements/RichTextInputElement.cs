@@ -40,20 +40,20 @@ public class RichTextInputElement : ActionElement, IActionsElement, IInputElemen
     public PlainTextObject? Placeholder
     {
         get;
-        set => field = ThrowIfExceedsLength(value, MaxPlaceholderLength);
+        init => field = ThrowIfExceedsLength(value, MaxPlaceholderLength);
     }
 
     [JsonPropertyName("initial_value")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public RichTextBlock? InitialValue { get; set; }
+    public RichTextBlock? InitialValue { get; init; }
 
     [JsonPropertyName("dispatch_action_config")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public DispatchActionConfigurationObject? DispatchActionConfig { get; set; }
+    public DispatchActionConfigurationObject? DispatchActionConfig { get; init; }
 
     [JsonPropertyName("focus_on_load")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public bool? FocusOnLoad { get; set; }
+    public bool? FocusOnLoad { get; init; }
 
     /// <remarks>
     /// Deliberately not validated against <see cref="MaxLines"/>:
@@ -64,7 +64,7 @@ public class RichTextInputElement : ActionElement, IActionsElement, IInputElemen
     public int? MinLines
     {
         get;
-        set
+        init
         {
             if (value < MinMinAndMaxLines || value > MaxMinAndMaxLines)
                 throw new ArgumentException(
@@ -82,7 +82,7 @@ public class RichTextInputElement : ActionElement, IActionsElement, IInputElemen
     public int? MaxLines
     {
         get;
-        set
+        init
         {
             if (value < MinMinAndMaxLines || value > MaxMinAndMaxLines)
                 throw new ArgumentException(

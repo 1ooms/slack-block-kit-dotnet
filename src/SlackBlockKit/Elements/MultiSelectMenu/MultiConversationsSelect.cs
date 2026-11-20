@@ -12,7 +12,7 @@ public class MultiConversationsSelect : MultiSelectMenuBase
 {
     public MultiConversationsSelect(
         string? actionId = null,
-        List<string>? initialConversations = null,
+        IReadOnlyList<string>? initialConversations = null,
         bool? defaultToCurrentConversation = null,
         ConfirmationDialogObject? confirm = null,
         int? maxSelectedItems = null,
@@ -31,11 +31,12 @@ public class MultiConversationsSelect : MultiSelectMenuBase
 
     [JsonPropertyName("initial_conversations")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public List<string>? InitialConversations
+    public IReadOnlyList<string>? InitialConversations
     {
         get;
-        set
+        init
         {
+            value = Freeze(value);
             ValidateInitialSelectionCount(value?.Count, MaxSelectedItems);
             field = value;
         }
@@ -45,13 +46,13 @@ public class MultiConversationsSelect : MultiSelectMenuBase
 
     [JsonPropertyName("default_to_current_conversation")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public bool? DefaultToCurrentConversation { get; set; }
+    public bool? DefaultToCurrentConversation { get; init; }
 
     [JsonPropertyName("filter")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public ConversationFilterObject? Filter { get; set; }
+    public ConversationFilterObject? Filter { get; init; }
 
     [JsonPropertyName("focus_on_load")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public bool? FocusOnLoad { get; set; }
+    public bool? FocusOnLoad { get; init; }
 }

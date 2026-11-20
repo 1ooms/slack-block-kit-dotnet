@@ -16,7 +16,7 @@ public class HomeSurface
 
     [JsonConstructor]
     public HomeSurface(
-        List<IHomeBlock> blocks,
+        IReadOnlyList<IHomeBlock> blocks,
         string? privateMetadata = null,
         string? callbackId = null,
         string? externalId = null)
@@ -40,10 +40,10 @@ public class HomeSurface
     public string Type => "home";
 
     [JsonPropertyName("blocks")]
-    public List<IHomeBlock> Blocks
+    public IReadOnlyList<IHomeBlock> Blocks
     {
         get;
-        set => field = ThrowIfNullOrExceedsCount(value, MaxBlocks);
+        init => field = ThrowIfNullOrExceedsCount(Freeze(value), MaxBlocks);
     }
 
     [JsonPropertyName("private_metadata")]
@@ -51,7 +51,7 @@ public class HomeSurface
     public string? PrivateMetadata
     {
         get;
-        set => field = ThrowIfExceedsLength(value, MaxPrivateMetadataLength);
+        init => field = ThrowIfExceedsLength(value, MaxPrivateMetadataLength);
     }
 
     [JsonPropertyName("callback_id")]
@@ -59,10 +59,10 @@ public class HomeSurface
     public string? CallbackId
     {
         get;
-        set => field = ThrowIfExceedsLength(value, MaxCallbackIdLength);
+        init => field = ThrowIfExceedsLength(value, MaxCallbackIdLength);
     }
 
     [JsonPropertyName("external_id")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public string? ExternalId { get; set; }
+    public string? ExternalId { get; init; }
 }

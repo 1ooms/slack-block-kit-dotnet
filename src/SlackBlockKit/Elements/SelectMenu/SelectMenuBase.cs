@@ -29,14 +29,14 @@ public abstract class SelectMenuBase : ActionElement, IActionsElement, IInputEle
     public PlainTextObject? Placeholder
     {
         get;
-        set => field = ThrowIfExceedsLength(value, MaxPlaceholderLength);
+        init => field = ThrowIfExceedsLength(value, MaxPlaceholderLength);
     }
 
     [JsonPropertyName("confirm")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public ConfirmationDialogObject? Confirm { get; set; }
+    public ConfirmationDialogObject? Confirm { get; init; }
 
     [JsonPropertyName("focus_on_load")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public bool? FocusOnLoad { get; set; }
+    public bool? FocusOnLoad { get; init; }
 }

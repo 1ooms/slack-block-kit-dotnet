@@ -12,7 +12,7 @@ public class PlanBlockTests
         var block = new PlanBlock("Plan", tasks, "plan_1");
 
         Assert.Equal("Plan", block.Title);
-        Assert.Same(tasks, block.Tasks);
+        Assert.Equal(tasks, block.Tasks);
         Assert.Equal("plan_1", block.BlockId);
         Assert.Equal("plan", block.Type);
     }

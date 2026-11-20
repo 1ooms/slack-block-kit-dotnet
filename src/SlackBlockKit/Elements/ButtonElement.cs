@@ -45,7 +45,7 @@ public class ButtonElement : ActionElement, IActionsElement, ISectionElement
     public PlainTextObject Text
     {
         get;
-        set => field = ThrowIfNullOrExceedsLength(value, MaxTextLength);
+        init => field = ThrowIfNullOrExceedsLength(value, MaxTextLength);
     }
 
     [JsonPropertyName("url")]
@@ -53,7 +53,7 @@ public class ButtonElement : ActionElement, IActionsElement, ISectionElement
     public string? Url
     {
         get;
-        set => field = ThrowIfEmptyOrExceedsLength(value, MaxUrlLength);
+        init => field = ThrowIfEmptyOrExceedsLength(value, MaxUrlLength);
     }
 
     [JsonPropertyName("value")]
@@ -61,23 +61,23 @@ public class ButtonElement : ActionElement, IActionsElement, ISectionElement
     public string? Value
     {
         get;
-        set => field = ThrowIfEmptyOrExceedsLength(value, MaxValueLength);
+        init => field = ThrowIfEmptyOrExceedsLength(value, MaxValueLength);
     }
 
     [JsonPropertyName("style")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public ButtonStyle? Style { get; set; }
+    public ButtonStyle? Style { get; init; }
 
     [JsonPropertyName("confirm")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public ConfirmationDialogObject? Confirm { get; set; }
+    public ConfirmationDialogObject? Confirm { get; init; }
 
     [JsonPropertyName("accessibility_label")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? AccessibilityLabel
     {
         get;
-        set => field = ThrowIfExceedsLength(value, MaxAccessibilityLabelLength);
+        init => field = ThrowIfExceedsLength(value, MaxAccessibilityLabelLength);
     }
 }
 

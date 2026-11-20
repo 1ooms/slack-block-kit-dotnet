@@ -34,12 +34,12 @@ public class FileCitationDetails : CitationDetails
     public string FileId
     {
         get;
-        set => field = ThrowIfNull(value);
+        init => field = ThrowIfNull(value);
     }
 
     [JsonPropertyName("descriptor")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public string? Descriptor { get; set; }
+    public string? Descriptor { get; init; }
 }
 
 /// <summary>
@@ -59,14 +59,14 @@ public class ExternalCitationDetails : CitationDetails
     public string AppName
     {
         get;
-        set => field = ThrowIfNull(value);
+        init => field = ThrowIfNull(value);
     }
 
     [JsonPropertyName("app_icon_url")]
     public string AppIconUrl
     {
         get;
-        set
+        init
         {
             ArgumentNullException.ThrowIfNull(value);
             field = value;
@@ -92,16 +92,16 @@ public class WebCitationDetails : CitationDetails
     public string DisplayName
     {
         get;
-        set => field = ThrowIfNull(value);
+        init => field = ThrowIfNull(value);
     }
 
     [JsonPropertyName("title")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public string? Title { get; set; }
+    public string? Title { get; init; }
 
     [JsonPropertyName("snippet")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public string? Snippet { get; set; }
+    public string? Snippet { get; init; }
 }
 
 /// <summary>
@@ -121,14 +121,14 @@ public class MessageCitationDetails : CitationDetails
     public string Channel
     {
         get;
-        set => field = ThrowIfNull(value);
+        init => field = ThrowIfNull(value);
     }
 
     [JsonPropertyName("message_ts")]
     public string MessageTs
     {
         get;
-        set => field = ThrowIfNull(value);
+        init => field = ThrowIfNull(value);
     }
 }
 
@@ -148,6 +148,6 @@ public class MemoryCitationDetails : CitationDetails
     public string MemoryId
     {
         get;
-        set => field = ThrowIfNull(value);
+        init => field = ThrowIfNull(value);
     }
 }

@@ -12,7 +12,7 @@ public class MultiUsersSelect : MultiSelectMenuBase
 {
     public MultiUsersSelect(
         string? actionId = null,
-        List<string>? initialUsers = null,
+        IReadOnlyList<string>? initialUsers = null,
         ConfirmationDialogObject? confirm = null,
         int? maxSelectedItems = null,
         bool? focusOnLoad = null,
@@ -27,11 +27,12 @@ public class MultiUsersSelect : MultiSelectMenuBase
 
     [JsonPropertyName("initial_users")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public List<string>? InitialUsers
+    public IReadOnlyList<string>? InitialUsers
     {
         get;
-        set
+        init
         {
+            value = Freeze(value);
             ValidateInitialSelectionCount(value?.Count, MaxSelectedItems);
             field = value;
         }
@@ -41,5 +42,5 @@ public class MultiUsersSelect : MultiSelectMenuBase
 
     [JsonPropertyName("focus_on_load")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public bool? FocusOnLoad { get; set; }
+    public bool? FocusOnLoad { get; init; }
 }

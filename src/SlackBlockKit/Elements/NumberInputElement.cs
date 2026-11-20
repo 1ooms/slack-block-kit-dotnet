@@ -43,7 +43,7 @@ public partial class NumberInputElement : ActionElement, IInputElement
     public bool IsDecimalAllowed
     {
         get;
-        set
+        init
         {
             Validate(value, InitialValue, MinValue, MaxValue);
             field = value;
@@ -55,7 +55,7 @@ public partial class NumberInputElement : ActionElement, IInputElement
     public string? InitialValue
     {
         get;
-        set
+        init
         {
             Validate(IsDecimalAllowed, value, MinValue, MaxValue);
             field = value;
@@ -67,7 +67,7 @@ public partial class NumberInputElement : ActionElement, IInputElement
     public string? MinValue
     {
         get;
-        set
+        init
         {
             Validate(IsDecimalAllowed, InitialValue, value, MaxValue);
             field = value;
@@ -79,7 +79,7 @@ public partial class NumberInputElement : ActionElement, IInputElement
     public string? MaxValue
     {
         get;
-        set
+        init
         {
             Validate(IsDecimalAllowed, InitialValue, MinValue, value);
             field = value;
@@ -91,16 +91,16 @@ public partial class NumberInputElement : ActionElement, IInputElement
     public PlainTextObject? Placeholder
     {
         get;
-        set => field = ThrowIfExceedsLength(value, MaxPlaceholderLength);
+        init => field = ThrowIfExceedsLength(value, MaxPlaceholderLength);
     }
 
     [JsonPropertyName("dispatch_action_config")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public DispatchActionConfigurationObject? DispatchActionConfig { get; set; }
+    public DispatchActionConfigurationObject? DispatchActionConfig { get; init; }
 
     [JsonPropertyName("focus_on_load")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public bool? FocusOnLoad { get; set; }
+    public bool? FocusOnLoad { get; init; }
 
     [GeneratedRegex(@"^[+-]?\d+$")]
     private static partial Regex IntegerRegex();

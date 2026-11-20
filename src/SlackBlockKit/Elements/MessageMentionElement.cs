@@ -31,14 +31,14 @@ public class MessageMentionElement : Element, IRichTextSubElement
     public string ChannelId
     {
         get;
-        set => field = ThrowIfNull(value);
+        init => field = ThrowIfNull(value);
     }
 
     [JsonPropertyName("message_ts")]
     public string MessageTs
     {
         get;
-        set => field = ThrowIfNull(value);
+        init => field = ThrowIfNull(value);
     }
 
     [JsonPropertyName("author_id")]
@@ -46,19 +46,19 @@ public class MessageMentionElement : Element, IRichTextSubElement
     public string? AuthorId
     {
         get;
-        set => field = ThrowIfEmpty(value);
+        init => field = ThrowIfEmpty(value);
     }
 
     [JsonPropertyName("thread_ts")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public string? ThreadTs { get; set; }
+    public string? ThreadTs { get; init; }
 
     [JsonPropertyName("text")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? Text
     {
         get;
-        set => field = ThrowIfEmpty(value);
+        init => field = ThrowIfEmpty(value);
     }
 
     [JsonPropertyName("url")]
@@ -66,12 +66,12 @@ public class MessageMentionElement : Element, IRichTextSubElement
     public string? Url
     {
         get;
-        set => field = ThrowIfEmpty(value);
+        init => field = ThrowIfEmpty(value);
     }
 
     [JsonPropertyName("style")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public RichTextStyle? Style { get; set; }
+    public RichTextStyle? Style { get; init; }
 
     public override string Type => "message_mention";
 }

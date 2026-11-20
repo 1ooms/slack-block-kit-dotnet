@@ -27,7 +27,7 @@ public class ImageElement : Element, IContextElement, ISectionElement
     public string AltText
     {
         get;
-        set => field = ThrowIfNull(value);
+        init => field = ThrowIfNull(value);
     }
 
     [JsonPropertyName("image_url")]

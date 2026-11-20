@@ -18,33 +18,33 @@ public class RichTextStyle(
 {
     [JsonPropertyName("bold")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public bool? Bold { get; set; } = bold;
+    public bool? Bold { get; init; } = bold;
 
     [JsonPropertyName("italic")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public bool? Italic { get; set; } = italic;
+    public bool? Italic { get; init; } = italic;
 
     [JsonPropertyName("strike")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public bool? Strike { get; set; } = strike;
+    public bool? Strike { get; init; } = strike;
 
     [JsonPropertyName("highlight")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public bool? Highlight { get; set; } = highlight;
+    public bool? Highlight { get; init; } = highlight;
 
     [JsonPropertyName("client_highlight")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public bool? ClientHighlight { get; set; } = clientHighlight;
+    public bool? ClientHighlight { get; init; } = clientHighlight;
 
     [JsonPropertyName("underline")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public bool? Underline { get; set; } = underline;
+    public bool? Underline { get; init; } = underline;
 
     [JsonPropertyName("unlink")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public bool? Unlink { get; set; } = unlink;
+    public bool? Unlink { get; init; } = unlink;
 
     [JsonPropertyName("code")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public bool? Code { get; set; } = code;
+    public bool? Code { get; init; } = code;
 }

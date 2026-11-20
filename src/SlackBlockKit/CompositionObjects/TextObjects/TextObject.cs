@@ -24,7 +24,7 @@ public abstract class TextObject : IContextElement
     public string Text
     {
         get;
-        set => field = ThrowIfNullOrEmptyOrExceedsLength(value, MaxLength);
+        init => field = ThrowIfNullOrEmptyOrExceedsLength(value, MaxLength);
     }
 
     [JsonIgnore] private int MaxLength { get; }

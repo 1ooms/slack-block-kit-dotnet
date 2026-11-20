@@ -19,7 +19,7 @@ public class CardBlockTests
         Assert.Same(hero, block.HeroImage);
         Assert.Null(block.Icon);
         Assert.Equal(SlackIcon.Star, block.SlackIcon!.Name);
-        Assert.Same(actions, block.Actions);
+        Assert.Equal(actions, block.Actions);
         Assert.Equal("card_1", block.BlockId);
         Assert.Equal("card", block.Type);
     }
@@ -80,22 +80,19 @@ public class CardBlockTests
     }
 
     [Fact]
-    public void Setters_EnforceRulesAfterConstruction()
+    public void Initializer_AppliesPropertiesInOrder()
     {
-        var block = new CardBlock(title: new PlainTextObject("T"), icon: Image());
-
-        Assert.Throws<ArgumentException>(() => block.SlackIcon = SlackIcon.Star);
-        Assert.Throws<ArgumentException>(() => block.Title = null);
-
-        block.Icon = null;
-        block.SlackIcon = SlackIcon.Star;
-        block.Body = new PlainTextObject("B");
-        block.Title = null;
+        var block = new CardBlock(title: new PlainTextObject("T"), icon: Image())
+        {
+            Icon = null,
+            SlackIcon = SlackIcon.Star,
+            Body = new PlainTextObject("B"),
+            Title = null
+        };
 
         Assert.Null(block.Icon);
         Assert.Equal(SlackIcon.Star, block.SlackIcon!.Name);
         Assert.Null(block.Title);
-        Assert.Throws<ArgumentException>(() => block.Body = null);
     }
 
     [Fact]

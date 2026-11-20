@@ -33,28 +33,28 @@ public class WorkObjectMentionElement : Element, IRichTextSubElement
     public string EntityId
     {
         get;
-        set => field = ThrowIfNullOrEmpty(value);
+        init => field = ThrowIfNullOrEmpty(value);
     }
 
     [JsonPropertyName("app_id")]
     public string AppId
     {
         get;
-        set => field = ThrowIfNullOrEmpty(value);
+        init => field = ThrowIfNullOrEmpty(value);
     }
 
     [JsonPropertyName("text")]
     public string Text
     {
         get;
-        set => field = ThrowIfNullOrEmpty(value);
+        init => field = ThrowIfNullOrEmpty(value);
     }
 
     [JsonPropertyName("url")]
     public string Url
     {
         get;
-        set
+        init
         {
             ThrowIfNull(value);
             field = ThrowIfNotValidUrl(value)!;
@@ -66,24 +66,24 @@ public class WorkObjectMentionElement : Element, IRichTextSubElement
     public string? IconUrl
     {
         get;
-        set => field = ThrowIfEmpty(value);
+        init => field = ThrowIfEmpty(value);
     }
 
     [JsonPropertyName("full_size_preview_enabled")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public bool? FullSizePreviewEnabled { get; set; }
+    public bool? FullSizePreviewEnabled { get; init; }
 
     [JsonPropertyName("product_name")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? ProductName
     {
         get;
-        set => field = ThrowIfEmpty(value);
+        init => field = ThrowIfEmpty(value);
     }
 
     [JsonPropertyName("style")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public RichTextStyle? Style { get; set; }
+    public RichTextStyle? Style { get; init; }
 
     public override string Type => "work_object_mention";
 }

@@ -10,7 +10,7 @@ public class MessageSurfaceTests
         var message = new MessageSurface("Text", blocks, "123.456", true);
 
         Assert.Equal("Text", message.Text);
-        Assert.Same(blocks, message.Blocks);
+        Assert.Equal(blocks, message.Blocks);
         Assert.Equal("123.456", message.ThreadTs);
         Assert.True(message.Mrkdwn);
     }
@@ -47,9 +47,11 @@ public class MessageSurfaceTests
     {
         Assert.NotNull(new MessageSurface(blocks: (List<IMessageBlock>?)null));
         Assert.NotNull(
-            new MessageSurface(blocks: Enumerable.Range(0, 50).Select(_ => (IMessageBlock)new DividerBlock()).ToList()));
+            new MessageSurface(blocks: Enumerable.Range(0, 50).Select(_ => (IMessageBlock)new DividerBlock())
+                .ToList()));
         Assert.Throws<ArgumentException>(() =>
-            new MessageSurface(blocks: Enumerable.Range(0, 51).Select(_ => (IMessageBlock)new DividerBlock()).ToList()));
+            new MessageSurface(blocks: Enumerable.Range(0, 51).Select(_ => (IMessageBlock)new DividerBlock())
+                .ToList()));
     }
 
     [Fact]

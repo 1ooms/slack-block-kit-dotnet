@@ -15,7 +15,7 @@ internal static class OptionValidation
     /// </summary>
     public static void ValidateOptionsAndOptionGroups(
         IEnumerable<OptionObject>? options,
-        List<OptionGroupObject>? optionGroups,
+        IReadOnlyList<OptionGroupObject>? optionGroups,
         string? targetName = null)
     {
         var target = targetName != null ? $" for {targetName}" : string.Empty;
@@ -32,7 +32,7 @@ internal static class OptionValidation
     /// </summary>
     public static void ValidateInitialOption(
         IEnumerable<OptionObject>? options,
-        List<OptionGroupObject>? optionGroups,
+        IReadOnlyList<OptionGroupObject>? optionGroups,
         OptionObject? initialOption)
     {
         if (initialOption == null)
@@ -51,7 +51,7 @@ internal static class OptionValidation
     /// </summary>
     public static void ValidateInitialOptions(
         IEnumerable<OptionObject>? options,
-        List<OptionGroupObject>? optionGroups,
+        IReadOnlyList<OptionGroupObject>? optionGroups,
         IEnumerable<OptionObject>? initialOptions)
     {
         if (initialOptions == null)
@@ -73,7 +73,7 @@ internal static class OptionValidation
     /// </summary>
     public static bool ContainsOption(
         IEnumerable<OptionObject>? options,
-        List<OptionGroupObject>? optionGroups,
+        IReadOnlyList<OptionGroupObject>? optionGroups,
         OptionObject optionToFind)
     {
         if (options != null)

@@ -41,18 +41,15 @@ public class MultiUsersSelectTests
         Assert.NotNull(new MultiUsersSelect(initialUsers: ["U1", "U2"], maxSelectedItems: 2));
         Assert.Throws<ArgumentException>(() => new MultiUsersSelect(initialUsers: ["U1", "U2"], maxSelectedItems: 1));
 
-        var select = new MultiUsersSelect(maxSelectedItems: 1);
-        Assert.Throws<ArgumentException>(() => select.InitialUsers = ["U1", "U2"]);
-        Assert.Null(select.InitialUsers);
+        Assert.Throws<ArgumentException>(() =>
+            new MultiUsersSelect(maxSelectedItems: 1) { InitialUsers = ["U1", "U2"] });
     }
 
     [Fact]
     public void MaxSelectedItems_CannotBeLoweredBelowInitialUsers()
     {
-        var select = new MultiUsersSelect(initialUsers: ["U1", "U2"]);
-
-        Assert.Throws<ArgumentException>(() => select.MaxSelectedItems = 1);
-        select.MaxSelectedItems = 2;
-        Assert.Equal(2, select.MaxSelectedItems);
+        Assert.Throws<ArgumentException>(() =>
+            new MultiUsersSelect(initialUsers: ["U1", "U2"]) { MaxSelectedItems = 1 });
+        Assert.Equal(2, new MultiUsersSelect(initialUsers: ["U1", "U2"]) { MaxSelectedItems = 2 }.MaxSelectedItems);
     }
 }

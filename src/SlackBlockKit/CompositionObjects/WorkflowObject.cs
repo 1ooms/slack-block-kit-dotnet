@@ -14,7 +14,7 @@ public class WorkflowObject : CompositionObject
         Trigger = trigger;
     }
 
-    public WorkflowObject(string triggerUrl, List<CustomizableInputParameter>? parameters = null)
+    public WorkflowObject(string triggerUrl, IReadOnlyList<CustomizableInputParameter>? parameters = null)
         : this(new TriggerObject(triggerUrl, parameters))
     {
     }
@@ -28,6 +28,6 @@ public class WorkflowObject : CompositionObject
     public TriggerObject Trigger
     {
         get;
-        set => field = ThrowIfNull(value);
+        init => field = ThrowIfNull(value);
     }
 }

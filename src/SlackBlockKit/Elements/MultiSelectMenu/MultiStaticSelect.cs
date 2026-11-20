@@ -12,9 +12,9 @@ public class MultiStaticSelect : MultiSelectMenuBase
 {
     public MultiStaticSelect(
         string? actionId = null,
-        List<PlainTextOptionObject>? options = null,
-        List<OptionGroupObject>? optionGroups = null,
-        List<PlainTextOptionObject>? initialOptions = null,
+        IReadOnlyList<PlainTextOptionObject>? options = null,
+        IReadOnlyList<OptionGroupObject>? optionGroups = null,
+        IReadOnlyList<PlainTextOptionObject>? initialOptions = null,
         ConfirmationDialogObject? confirm = null,
         int? maxSelectedItems = null,
         bool? focusOnLoad = null,
@@ -33,11 +33,12 @@ public class MultiStaticSelect : MultiSelectMenuBase
 
     [JsonPropertyName("options")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public List<PlainTextOptionObject>? Options
+    public IReadOnlyList<PlainTextOptionObject>? Options
     {
         get;
         init
         {
+            value = Freeze(value);
             ThrowIfEmptyOrExceedsCount(value, OptionValidation.MaxOptions);
             OptionValidation.ValidateOptionsAndOptionGroups(value, OptionGroups, nameof(MultiStaticSelect));
             OptionValidation.ValidateInitialOptions(value, OptionGroups, InitialOptions);
@@ -47,11 +48,12 @@ public class MultiStaticSelect : MultiSelectMenuBase
 
     [JsonPropertyName("option_groups")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public List<OptionGroupObject>? OptionGroups
+    public IReadOnlyList<OptionGroupObject>? OptionGroups
     {
         get;
         init
         {
+            value = Freeze(value);
             ThrowIfEmptyOrExceedsCount(value, OptionValidation.MaxOptions);
             OptionValidation.ValidateOptionsAndOptionGroups(Options, value, nameof(MultiStaticSelect));
             OptionValidation.ValidateInitialOptions(Options, value, InitialOptions);
@@ -61,11 +63,12 @@ public class MultiStaticSelect : MultiSelectMenuBase
 
     [JsonPropertyName("initial_options")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public List<PlainTextOptionObject>? InitialOptions
+    public IReadOnlyList<PlainTextOptionObject>? InitialOptions
     {
         get;
         init
         {
+            value = Freeze(value);
             ThrowIfExceedsCount(value, OptionValidation.MaxOptions);
             OptionValidation.ValidateInitialOptions(Options, OptionGroups, value);
             ValidateInitialSelectionCount(value?.Count, MaxSelectedItems);
@@ -77,5 +80,5 @@ public class MultiStaticSelect : MultiSelectMenuBase
 
     [JsonPropertyName("focus_on_load")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public bool? FocusOnLoad { get; set; }
+    public bool? FocusOnLoad { get; init; }
 }

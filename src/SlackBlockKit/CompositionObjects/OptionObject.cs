@@ -27,7 +27,7 @@ public abstract class OptionObject : CompositionObject
     public string Value
     {
         get;
-        set => field = ThrowIfNullOrEmptyOrExceedsLength(value, MaxValueLength);
+        init => field = ThrowIfNullOrEmptyOrExceedsLength(value, MaxValueLength);
     }
 
     /// <summary>The option's text, regardless of which text object type the subclass allows.</summary>

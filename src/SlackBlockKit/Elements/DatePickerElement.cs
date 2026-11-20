@@ -29,7 +29,7 @@ public class DatePickerElement : ActionElement, IActionsElement, IInputElement, 
 
     public override string Type => "datepicker";
 
-    [JsonIgnore] public DateOnly? InitialDate { get; set; }
+    [JsonIgnore] public DateOnly? InitialDate { get; init; }
 
     [JsonPropertyName("initial_date")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
@@ -37,23 +37,23 @@ public class DatePickerElement : ActionElement, IActionsElement, IInputElement, 
     internal string? InitialDateString
     {
         get => InitialDate?.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
-        set => InitialDate =
+        init => InitialDate =
             value != null ? DateOnly.ParseExact(value, "yyyy-MM-dd", CultureInfo.InvariantCulture) : null;
     }
 
     [JsonPropertyName("confirm")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public ConfirmationDialogObject? Confirm { get; set; }
+    public ConfirmationDialogObject? Confirm { get; init; }
 
     [JsonPropertyName("focus_on_load")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public bool? FocusOnLoad { get; set; }
+    public bool? FocusOnLoad { get; init; }
 
     [JsonPropertyName("placeholder")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public PlainTextObject? Placeholder
     {
         get;
-        set => field = ThrowIfExceedsLength(value, MaxPlaceholderLength);
+        init => field = ThrowIfExceedsLength(value, MaxPlaceholderLength);
     }
 }

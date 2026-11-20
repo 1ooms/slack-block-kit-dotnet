@@ -15,7 +15,7 @@ public class ContainerBlock : Block, IMessageBlock, IHomeBlock
     private const int MaxChildBlocks = 10;
 
     public ContainerBlock(
-        List<Block> childBlocks,
+        IReadOnlyList<Block> childBlocks,
         PlainTextObject? title = null,
         RichTextBlock? richTextTitle = null,
         TextObject? subtitle = null,
@@ -51,7 +51,7 @@ public class ContainerBlock : Block, IMessageBlock, IHomeBlock
     public PlainTextObject? Title
     {
         get;
-        set
+        init
         {
             ThrowIfExceedsLength(value, MaxTitleLength);
             ValidateTitle(value, RichTextTitle);
@@ -68,7 +68,7 @@ public class ContainerBlock : Block, IMessageBlock, IHomeBlock
     public RichTextBlock? RichTextTitle
     {
         get;
-        set
+        init
         {
             ValidateTitle(Title, value);
             field = value;
@@ -80,35 +80,35 @@ public class ContainerBlock : Block, IMessageBlock, IHomeBlock
     public TextObject? Subtitle
     {
         get;
-        set => field = ThrowIfExceedsLength(value, MaxSubtitleLength);
+        init => field = ThrowIfExceedsLength(value, MaxSubtitleLength);
     }
 
     [JsonPropertyName("child_blocks")]
-    public List<Block> ChildBlocks
+    public IReadOnlyList<Block> ChildBlocks
     {
         get;
-        set => field = ThrowIfNullOrEmptyOrExceedsCount(value, MaxChildBlocks);
+        init => field = ThrowIfNullOrEmptyOrExceedsCount(Freeze(value), MaxChildBlocks);
     }
 
     [JsonPropertyName("width")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public ContainerWidth? Width { get; set; }
+    public ContainerWidth? Width { get; init; }
 
     [JsonPropertyName("icon")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public ImageElement? Icon { get; set; }
+    public ImageElement? Icon { get; init; }
 
     [JsonPropertyName("is_collapsible")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public bool? IsCollapsible { get; set; }
+    public bool? IsCollapsible { get; init; }
 
     [JsonPropertyName("default_collapsed")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public bool? DefaultCollapsed { get; set; }
+    public bool? DefaultCollapsed { get; init; }
 
     [JsonPropertyName("has_header_divider")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public bool? HasHeaderDivider { get; set; }
+    public bool? HasHeaderDivider { get; init; }
 
     private static void ValidateTitle(PlainTextObject? title, RichTextBlock? richTextTitle)
     {

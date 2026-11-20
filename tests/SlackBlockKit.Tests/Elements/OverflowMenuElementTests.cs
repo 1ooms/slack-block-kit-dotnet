@@ -10,7 +10,7 @@ public class OverflowMenuElementTests
 
         var element = new OverflowMenuElement(options, "action", confirm);
 
-        Assert.Same(options, element.Options);
+        Assert.Equal(options, element.Options);
         Assert.Equal("action", element.ActionId);
         Assert.Same(confirm, element.Confirm);
         Assert.Equal("overflow", element.Type);

@@ -31,32 +31,32 @@ public class LinkElement : Element, IRichTextPreformattedSubElement
     public string Url
     {
         get;
-        set => field = ThrowIfNullOrEmpty(value);
+        init => field = ThrowIfNullOrEmpty(value);
     }
 
     [JsonPropertyName("text")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public string? Text { get; set; }
+    public string? Text { get; init; }
 
     [JsonPropertyName("unsafe")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public bool? Unsafe { get; set; }
+    public bool? Unsafe { get; init; }
 
     [JsonPropertyName("from_llm")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public bool? FromLlm { get; set; }
+    public bool? FromLlm { get; init; }
 
     [JsonPropertyName("is_slack_url")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public bool? IsSlackUrl { get; set; }
+    public bool? IsSlackUrl { get; init; }
 
     [JsonPropertyName("truncated")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public bool? Truncated { get; set; }
+    public bool? Truncated { get; init; }
 
     [JsonPropertyName("style")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public RichTextStyle? Style { get; set; }
+    public RichTextStyle? Style { get; init; }
 
     public override string Type => "link";
 }

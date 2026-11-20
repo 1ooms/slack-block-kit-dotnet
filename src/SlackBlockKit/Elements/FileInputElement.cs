@@ -12,7 +12,7 @@ public class FileInputElement : ActionElement, IInputElement
 
     public FileInputElement(
         string? actionId = null,
-        List<string>? filetypes = null,
+        IReadOnlyList<string>? filetypes = null,
         int? maxFiles = null)
     {
         ActionId = actionId;
@@ -24,14 +24,18 @@ public class FileInputElement : ActionElement, IInputElement
 
     [JsonPropertyName("filetypes")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public List<string>? Filetypes { get; set; }
+    public IReadOnlyList<string>? Filetypes
+    {
+        get;
+        init => field = Freeze(value);
+    }
 
     [JsonPropertyName("max_files")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public int? MaxFiles
     {
         get;
-        set
+        init
         {
             if (value != null && (value < 1 || value > MaxAllowedFiles))
                 throw new ArgumentException($"MaxFiles must be between 1 and {MaxAllowedFiles}.", nameof(value));

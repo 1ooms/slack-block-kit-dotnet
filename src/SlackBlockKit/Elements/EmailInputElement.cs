@@ -36,7 +36,7 @@ public partial class EmailInputElement : ActionElement, IInputElement
     public string? InitialValue
     {
         get;
-        set
+        init
         {
             if (value != null && !EmailRegex().IsMatch(value))
                 throw new ArgumentException(
@@ -48,18 +48,18 @@ public partial class EmailInputElement : ActionElement, IInputElement
 
     [JsonPropertyName("dispatch_action_config")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public DispatchActionConfigurationObject? DispatchActionConfig { get; set; }
+    public DispatchActionConfigurationObject? DispatchActionConfig { get; init; }
 
     [JsonPropertyName("focus_on_load")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public bool? FocusOnLoad { get; set; }
+    public bool? FocusOnLoad { get; init; }
 
     [JsonPropertyName("placeholder")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public PlainTextObject? Placeholder
     {
         get;
-        set => field = ThrowIfExceedsLength(value, MaxPlaceholderLength);
+        init => field = ThrowIfExceedsLength(value, MaxPlaceholderLength);
     }
 
     [GeneratedRegex(EmailPattern)]

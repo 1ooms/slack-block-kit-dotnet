@@ -9,7 +9,7 @@ public class RichTextQuoteElementTests
 
         var element = new RichTextQuoteElement(elements, true);
 
-        Assert.Same(elements, element.Elements);
+        Assert.Equal(elements, element.Elements);
         Assert.True(element.Border);
         Assert.Equal("rich_text_quote", element.Type);
     }
@@ -60,7 +60,6 @@ public class RichTextQuoteElementTests
         var element = new RichTextQuoteElement([new TextElement("a")], true);
         Assert.Equal(1, element.BorderInt);
 
-        element.BorderInt = 0;
-        Assert.False(element.Border);
+        Assert.False(new RichTextQuoteElement([new TextElement("a")], true) { BorderInt = 0 }.Border);
     }
 }

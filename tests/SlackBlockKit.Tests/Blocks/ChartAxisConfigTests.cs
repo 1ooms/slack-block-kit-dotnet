@@ -37,10 +37,6 @@ public class ChartAxisConfigTests
     public void Categories_ThrowsOnDuplicates()
     {
         Assert.Throws<ArgumentException>(() => new ChartAxisConfig(["Q1", "Q2", "Q1"]));
-
-        var axis = new ChartAxisConfig(["Q1"]);
-        Assert.Throws<ArgumentException>(() => axis.Categories = ["Q2", "Q2"]);
-        Assert.Equal(["Q1"], axis.Categories);
     }
 
     [Fact]

@@ -9,7 +9,7 @@ public class ContextBlockTests
 
         var block = new ContextBlock(elements, "context_1");
 
-        Assert.Same(elements, block.Elements);
+        Assert.Equal(elements, block.Elements);
         Assert.Equal("context_1", block.BlockId);
         Assert.Equal("context", block.Type);
     }

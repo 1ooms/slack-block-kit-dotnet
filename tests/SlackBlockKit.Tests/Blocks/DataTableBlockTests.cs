@@ -16,7 +16,7 @@ public class DataTableBlockTests
         var block = new DataTableBlock("Scores", rows, 10, 0, "table_1");
 
         Assert.Equal("Scores", block.Caption);
-        Assert.Same(rows, block.Rows);
+        Assert.Equal(rows, block.Rows);
         Assert.Equal(10, block.PageSize);
         Assert.Equal(0, block.RowHeaderColumnIndex);
         Assert.Equal("table_1", block.BlockId);
@@ -45,7 +45,10 @@ public class DataTableBlockTests
     {
         var json = ToJson(new DataTableBlock("Caption", [
             [new RawTextCell("A"), new RawTextCell("B"), new RawTextCell("C"), new RawTextCell("D")],
-            [new RawTextCell("x"), new RawNumberCell(1, "1"), RichTextBlockOf(), new ActionCell(new ButtonElement("Go"))]
+            [
+                new RawTextCell("x"), new RawNumberCell(1, "1"), RichTextBlockOf(),
+                new ActionCell(new ButtonElement("Go"))
+            ]
         ]));
 
         Assert.Equal(["raw_text", "raw_number", "rich_text", "action_cell"],
@@ -124,7 +127,10 @@ public class DataTableBlockTests
     {
         var block = RoundTrip(new DataTableBlock("Caption", [
             [new RawTextCell("A"), new RawTextCell("B"), new RawTextCell("C")],
-            [new RawNumberCell(1, "1"), RichTextBlockOf(), new ActionCell(new ButtonElement("Go"), new RawTextCell("Go"))]
+            [
+                new RawNumberCell(1, "1"), RichTextBlockOf(),
+                new ActionCell(new ButtonElement("Go"), new RawTextCell("Go"))
+            ]
         ], 10, 0, "table_1"));
 
         Assert.Equal("A", Assert.IsType<RawTextCell>(block.Rows[0][0]).Text);

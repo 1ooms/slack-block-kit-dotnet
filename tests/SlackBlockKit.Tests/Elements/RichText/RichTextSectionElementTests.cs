@@ -9,7 +9,7 @@ public class RichTextSectionElementTests
 
         var section = new RichTextSectionElement(elements);
 
-        Assert.Same(elements, section.Elements);
+        Assert.Equal(elements, section.Elements);
         Assert.Equal("rich_text_section", section.Type);
     }
 

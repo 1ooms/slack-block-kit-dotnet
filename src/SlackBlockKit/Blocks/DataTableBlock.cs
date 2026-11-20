@@ -18,7 +18,7 @@ public class DataTableBlock : Block, IMessageBlock, IHomeBlock
 
     public DataTableBlock(
         string caption,
-        List<List<IDataTableCell>> rows,
+        IReadOnlyList<IReadOnlyList<IDataTableCell>> rows,
         int? pageSize = null,
         int? rowHeaderColumnIndex = null,
         string? blockId = null)
@@ -32,14 +32,15 @@ public class DataTableBlock : Block, IMessageBlock, IHomeBlock
 
     public override string Type => "data_table";
 
-    [JsonPropertyName("caption")] public string Caption { get; set; }
+    [JsonPropertyName("caption")] public string Caption { get; init; }
 
     [JsonPropertyName("rows")]
-    public List<List<IDataTableCell>> Rows
+    public IReadOnlyList<IReadOnlyList<IDataTableCell>> Rows
     {
         get;
-        set
+        init
         {
+            value = FreezeRows(value);
             ThrowIfNullOrEmptyOrExceedsCount(value, MaxRows);
             foreach (var row in value)
             {
@@ -64,7 +65,7 @@ public class DataTableBlock : Block, IMessageBlock, IHomeBlock
     public int? PageSize
     {
         get;
-        set => field = ThrowIfNotBetween(value, MinPageSize, MaxPageSize);
+        init => field = ThrowIfNotBetween(value, MinPageSize, MaxPageSize);
     }
 
     [JsonPropertyName("row_header_column_index")]
@@ -72,7 +73,7 @@ public class DataTableBlock : Block, IMessageBlock, IHomeBlock
     public int? RowHeaderColumnIndex
     {
         get;
-        set => field = ThrowIfNotBetween(value, MinRowHeaderColumnIndex, MaxRowHeaderColumnIndex);
+        init => field = ThrowIfNotBetween(value, MinRowHeaderColumnIndex, MaxRowHeaderColumnIndex);
     }
 }
 
@@ -106,12 +107,12 @@ public class ActionCell : IDataTableCell
     public ButtonElement Element
     {
         get;
-        set => field = ThrowIfNull(value);
+        init => field = ThrowIfNull(value);
     }
 
     [JsonPropertyName("fallback")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public IActionCellFallbackObject? Fallback { get; set; }
+    public IActionCellFallbackObject? Fallback { get; init; }
 
     [JsonIgnore] public string Type => "action_cell";
 }

@@ -1,5 +1,4 @@
 global using static SlackBlockKit.Validation;
-using System.Collections;
 using System.Diagnostics.CodeAnalysis;
 using System.Runtime.CompilerServices;
 using SlackBlockKit.CompositionObjects.TextObjects;
@@ -180,15 +179,14 @@ internal static class Validation
     /// Throws an <see cref="ArgumentException"/> if <paramref name="collection"/> is not <c>null</c> but contains 0 items.
     /// Does not throw if <paramref name="collection"/> is <c>null</c>.
     /// </summary>
-    /// <typeparam name="TCollection">The collection type.</typeparam>
+    /// <typeparam name="T">The type of the items in the collection.</typeparam>
     /// <param name="collection">The collection to validate.</param>
     /// <param name="propertyName">The name of the property being validated, automatically captured.</param>
     /// <returns>The validated collection.</returns>
     /// <exception cref="ArgumentException">Thrown when <paramref name="collection"/> contains 0 items.</exception>
-    public static TCollection? ThrowIfEmpty<TCollection>(
-        TCollection? collection,
+    public static IReadOnlyList<T>? ThrowIfEmpty<T>(
+        IReadOnlyList<T>? collection,
         [CallerMemberName] string? propertyName = null)
-        where TCollection : class, ICollection
     {
         if (collection != null && collection.Count == 0)
             throw new ArgumentException($"{propertyName} cannot be empty.", propertyName);
@@ -200,16 +198,15 @@ internal static class Validation
     /// Throws an <see cref="ArgumentNullException"/> if <paramref name="collection"/> is <c>null</c>,
     /// or an <see cref="ArgumentException"/> if <paramref name="collection"/> contains 0 items.
     /// </summary>
-    /// <typeparam name="TCollection">The collection type.</typeparam>
+    /// <typeparam name="T">The type of the items in the collection.</typeparam>
     /// <param name="collection">The collection to validate.</param>
     /// <param name="propertyName">The name of the property being validated, automatically captured.</param>
     /// <returns>The validated non-null collection.</returns>
     /// <exception cref="ArgumentNullException">Thrown when <paramref name="collection"/> is <c>null</c>.</exception>
     /// <exception cref="ArgumentException">Thrown when <paramref name="collection"/> contains 0 items.</exception>
-    public static TCollection ThrowIfNullOrEmpty<TCollection>(
-        [NotNull] TCollection? collection,
+    public static IReadOnlyList<T> ThrowIfNullOrEmpty<T>(
+        [NotNull] IReadOnlyList<T>? collection,
         [CallerMemberName] string? propertyName = null)
-        where TCollection : class, ICollection
     {
         ArgumentNullException.ThrowIfNull(collection, propertyName);
 
@@ -223,17 +220,16 @@ internal static class Validation
     /// Throws an <see cref="ArgumentException"/> if <paramref name="collection"/> contains more than <paramref name="maxCount"/> items.
     /// Does not throw if <paramref name="collection"/> is <c>null</c>.
     /// </summary>
-    /// <typeparam name="TCollection">The collection type.</typeparam>
+    /// <typeparam name="T">The type of the items in the collection.</typeparam>
     /// <param name="collection">The collection to validate.</param>
     /// <param name="maxCount">The maximum allowed number of items.</param>
     /// <param name="propertyName">The name of the property being validated, automatically captured.</param>
     /// <returns>The validated collection.</returns>
     /// <exception cref="ArgumentException">Thrown when <paramref name="collection"/> contains more than <paramref name="maxCount"/> items.</exception>
-    public static TCollection? ThrowIfExceedsCount<TCollection>(
-        TCollection? collection,
+    public static IReadOnlyList<T>? ThrowIfExceedsCount<T>(
+        IReadOnlyList<T>? collection,
         int maxCount,
         [CallerMemberName] string? propertyName = null)
-        where TCollection : class, ICollection
     {
         if (collection != null && collection.Count > maxCount)
             throw new ArgumentException($"{propertyName} cannot contain more than {maxCount} items.", propertyName);
@@ -246,17 +242,16 @@ internal static class Validation
     /// or contains more than <paramref name="maxCount"/> items.
     /// Does not throw if <paramref name="collection"/> is <c>null</c>.
     /// </summary>
-    /// <typeparam name="TCollection">The collection type.</typeparam>
+    /// <typeparam name="T">The type of the items in the collection.</typeparam>
     /// <param name="collection">The collection to validate.</param>
     /// <param name="maxCount">The maximum allowed number of items.</param>
     /// <param name="propertyName">The name of the property being validated, automatically captured.</param>
     /// <returns>The validated collection.</returns>
     /// <exception cref="ArgumentException">Thrown when <paramref name="collection"/> is empty or contains more than <paramref name="maxCount"/> items.</exception>
-    public static TCollection? ThrowIfEmptyOrExceedsCount<TCollection>(
-        TCollection? collection,
+    public static IReadOnlyList<T>? ThrowIfEmptyOrExceedsCount<T>(
+        IReadOnlyList<T>? collection,
         int maxCount,
         [CallerMemberName] string? propertyName = null)
-        where TCollection : class, ICollection
     {
         ThrowIfEmpty(collection, propertyName);
         ThrowIfExceedsCount(collection, maxCount, propertyName);
@@ -268,18 +263,17 @@ internal static class Validation
     /// or an <see cref="ArgumentException"/> if <paramref name="collection"/> is empty
     /// or contains more than <paramref name="maxCount"/> items.
     /// </summary>
-    /// <typeparam name="TCollection">The collection type.</typeparam>
+    /// <typeparam name="T">The type of the items in the collection.</typeparam>
     /// <param name="collection">The collection to validate.</param>
     /// <param name="maxCount">The maximum allowed number of items.</param>
     /// <param name="propertyName">The name of the property being validated, automatically captured.</param>
     /// <returns>The validated non-null collection.</returns>
     /// <exception cref="ArgumentNullException">Thrown when <paramref name="collection"/> is <c>null</c>.</exception>
     /// <exception cref="ArgumentException">Thrown when <paramref name="collection"/> is empty or contains more than <paramref name="maxCount"/> items.</exception>
-    public static TCollection ThrowIfNullOrEmptyOrExceedsCount<TCollection>(
-        [NotNull] TCollection? collection,
+    public static IReadOnlyList<T> ThrowIfNullOrEmptyOrExceedsCount<T>(
+        [NotNull] IReadOnlyList<T>? collection,
         int maxCount,
         [CallerMemberName] string? propertyName = null)
-        where TCollection : class, ICollection
     {
         ThrowIfNullOrEmpty(collection, propertyName);
         ThrowIfExceedsCount(collection, maxCount, propertyName);
@@ -290,22 +284,53 @@ internal static class Validation
     /// Throws an <see cref="ArgumentNullException"/> if <paramref name="collection"/> is <c>null</c>,
     /// or an <see cref="ArgumentException"/> if <paramref name="collection"/> contains more than <paramref name="maxCount"/> items.
     /// </summary>
-    /// <typeparam name="TCollection">The collection type.</typeparam>
+    /// <typeparam name="T">The type of the items in the collection.</typeparam>
     /// <param name="collection">The collection to validate.</param>
     /// <param name="maxCount">The maximum allowed number of items.</param>
     /// <param name="propertyName">The name of the property being validated, automatically captured.</param>
     /// <returns>The validated non-null collection.</returns>
     /// <exception cref="ArgumentNullException">Thrown when <paramref name="collection"/> is <c>null</c>.</exception>
     /// <exception cref="ArgumentException">Thrown when <paramref name="collection"/> contains more than <paramref name="maxCount"/> items.</exception>
-    public static TCollection ThrowIfNullOrExceedsCount<TCollection>(
-        [NotNull] TCollection? collection,
+    public static IReadOnlyList<T> ThrowIfNullOrExceedsCount<T>(
+        [NotNull] IReadOnlyList<T>? collection,
         int maxCount,
         [CallerMemberName] string? propertyName = null)
-        where TCollection : class, ICollection
     {
         ThrowIfNull(collection, propertyName);
         ThrowIfExceedsCount(collection, maxCount, propertyName);
         return collection;
+    }
+
+    /// <summary>
+    /// Copies <paramref name="collection"/> into a new read-only list.
+    /// Returns <c>null</c> if <paramref name="collection"/> is <c>null</c>.
+    /// </summary>
+    /// <remarks>
+    /// Every collection property stores the result of this method instead of the collection it was given, so that
+    /// the property cannot change after validation.
+    /// Call it before validating, so the collection that's checked is the one that's stored.
+    /// </remarks>
+    /// <typeparam name="T">The type of the items in the collection.</typeparam>
+    /// <param name="collection">The collection to copy.</param>
+    /// <returns>A read-only copy of <paramref name="collection"/>.</returns>
+    [return: NotNullIfNotNull(nameof(collection))]
+    public static IReadOnlyList<T>? Freeze<T>(IEnumerable<T>? collection)
+    {
+        return collection == null ? null : Array.AsReadOnly(collection.ToArray());
+    }
+
+    /// <summary>
+    /// Copies a list of rows, and each row in it, into new read-only lists.
+    /// Returns <c>null</c> if <paramref name="rows"/> is <c>null</c>; a <c>null</c> row stays <c>null</c>.
+    /// </summary>
+    /// <typeparam name="T">The type of the items in each row.</typeparam>
+    /// <param name="rows">The rows to copy.</param>
+    /// <returns>A read-only copy of <paramref name="rows"/>, holding read-only copies of its rows.</returns>
+    /// <seealso cref="Freeze{T}"/>
+    [return: NotNullIfNotNull(nameof(rows))]
+    public static IReadOnlyList<IReadOnlyList<T>>? FreezeRows<T>(IEnumerable<IEnumerable<T>>? rows)
+    {
+        return rows == null ? null : Array.AsReadOnly(rows.Select(row => Freeze(row)!).ToArray());
     }
 
     /// <summary>

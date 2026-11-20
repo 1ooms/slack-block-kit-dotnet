@@ -23,7 +23,7 @@ public class DateTimePickerElement : ActionElement, IActionsElement, IInputEleme
 
     public override string Type => "datetimepicker";
 
-    [JsonIgnore] public DateTimeOffset? InitialDateTime { get; set; }
+    [JsonIgnore] public DateTimeOffset? InitialDateTime { get; init; }
 
     [JsonPropertyName("initial_date_time")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
@@ -31,14 +31,14 @@ public class DateTimePickerElement : ActionElement, IActionsElement, IInputEleme
     internal long? InitialDateTimeSeconds
     {
         get => InitialDateTime?.ToUnixTimeSeconds();
-        set => InitialDateTime = value.HasValue ? DateTimeOffset.FromUnixTimeSeconds(value.Value) : null;
+        init => InitialDateTime = value.HasValue ? DateTimeOffset.FromUnixTimeSeconds(value.Value) : null;
     }
 
     [JsonPropertyName("confirm")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public ConfirmationDialogObject? Confirm { get; set; }
+    public ConfirmationDialogObject? Confirm { get; init; }
 
     [JsonPropertyName("focus_on_load")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public bool? FocusOnLoad { get; set; }
+    public bool? FocusOnLoad { get; init; }
 }

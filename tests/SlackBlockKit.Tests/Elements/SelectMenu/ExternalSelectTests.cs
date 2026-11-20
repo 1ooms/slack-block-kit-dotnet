@@ -49,6 +49,5 @@ public class ExternalSelectTests
     public void MinQueryLength_ThrowsWhenNegative()
     {
         Assert.Throws<ArgumentException>(() => new ExternalSelect(minQueryLength: -1));
-        Assert.Throws<ArgumentException>(() => new ExternalSelect().MinQueryLength = -1);
     }
 }

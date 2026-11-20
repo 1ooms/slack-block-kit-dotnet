@@ -23,16 +23,16 @@ public class UserElement : Element, IRichTextSubElement
     public string UserId
     {
         get;
-        set => field = ThrowIfNullOrEmpty(value);
+        init => field = ThrowIfNullOrEmpty(value);
     }
 
     [JsonPropertyName("style")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public RichTextStyle? Style { get; set; }
+    public RichTextStyle? Style { get; init; }
 
     [JsonPropertyName("from_llm")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public bool? FromLlm { get; set; }
+    public bool? FromLlm { get; init; }
 
     public override string Type => "user";
 }

@@ -12,8 +12,8 @@ public class StaticSelect : SelectMenuBase
 {
     public StaticSelect(
         string? actionId = null,
-        List<PlainTextOptionObject>? options = null,
-        List<OptionGroupObject>? optionGroups = null,
+        IReadOnlyList<PlainTextOptionObject>? options = null,
+        IReadOnlyList<OptionGroupObject>? optionGroups = null,
         PlainTextOptionObject? initialOption = null,
         ConfirmationDialogObject? confirm = null,
         bool? focusOnLoad = null,
@@ -31,11 +31,12 @@ public class StaticSelect : SelectMenuBase
 
     [JsonPropertyName("options")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public List<PlainTextOptionObject>? Options
+    public IReadOnlyList<PlainTextOptionObject>? Options
     {
         get;
         init
         {
+            value = Freeze(value);
             ThrowIfEmptyOrExceedsCount(value, OptionValidation.MaxOptions);
             OptionValidation.ValidateOptionsAndOptionGroups(value, OptionGroups, nameof(StaticSelect));
             OptionValidation.ValidateInitialOption(value, OptionGroups, InitialOption);
@@ -45,11 +46,12 @@ public class StaticSelect : SelectMenuBase
 
     [JsonPropertyName("option_groups")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public List<OptionGroupObject>? OptionGroups
+    public IReadOnlyList<OptionGroupObject>? OptionGroups
     {
         get;
         init
         {
+            value = Freeze(value);
             ThrowIfEmptyOrExceedsCount(value, OptionValidation.MaxOptions);
             OptionValidation.ValidateOptionsAndOptionGroups(Options, value, nameof(StaticSelect));
             OptionValidation.ValidateInitialOption(Options, value, InitialOption);

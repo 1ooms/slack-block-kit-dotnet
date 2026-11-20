@@ -31,7 +31,7 @@ public class TimePickerElement : ActionElement, IActionsElement, IInputElement, 
 
     public override string Type => "timepicker";
 
-    [JsonIgnore] public TimeOnly? InitialTime { get; set; }
+    [JsonIgnore] public TimeOnly? InitialTime { get; init; }
 
     [JsonPropertyName("initial_time")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
@@ -39,10 +39,10 @@ public class TimePickerElement : ActionElement, IActionsElement, IInputElement, 
     internal string? InitialTimeString
     {
         get => InitialTime?.ToString("HH:mm", CultureInfo.InvariantCulture);
-        set => InitialTime = value != null ? TimeOnly.ParseExact(value, "HH:mm", CultureInfo.InvariantCulture) : null;
+        init => InitialTime = value != null ? TimeOnly.ParseExact(value, "HH:mm", CultureInfo.InvariantCulture) : null;
     }
 
-    [JsonIgnore] public TimeZoneInfo? Timezone { get; set; }
+    [JsonIgnore] public TimeZoneInfo? Timezone { get; init; }
 
     [JsonPropertyName("timezone")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
@@ -68,22 +68,22 @@ public class TimePickerElement : ActionElement, IActionsElement, IInputElement, 
 
             return Timezone.Id;
         }
-        set => Timezone = value != null ? TimeZoneInfo.FindSystemTimeZoneById(value) : null;
+        init => Timezone = value != null ? TimeZoneInfo.FindSystemTimeZoneById(value) : null;
     }
 
     [JsonPropertyName("confirm")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public ConfirmationDialogObject? Confirm { get; set; }
+    public ConfirmationDialogObject? Confirm { get; init; }
 
     [JsonPropertyName("focus_on_load")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public bool? FocusOnLoad { get; set; }
+    public bool? FocusOnLoad { get; init; }
 
     [JsonPropertyName("placeholder")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public PlainTextObject? Placeholder
     {
         get;
-        set => field = ThrowIfExceedsLength(value, MaxPlaceholderLength);
+        init => field = ThrowIfExceedsLength(value, MaxPlaceholderLength);
     }
 }

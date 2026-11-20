@@ -12,7 +12,7 @@ public class SectionBlockTests
         var block = new SectionBlock(text, fields, accessory, true, "section_1");
 
         Assert.Same(text, block.Text);
-        Assert.Same(fields, block.Fields);
+        Assert.Equal(fields, block.Fields);
         Assert.Same(accessory, block.Accessory);
         Assert.True(block.Expand);
         Assert.Equal("section_1", block.BlockId);
@@ -57,15 +57,18 @@ public class SectionBlockTests
         ISectionElement[] accessories =
         [
             new ButtonElement("Go"), new CheckboxesElement([TextOption()]), new DatePickerElement(), Image(),
-            new OverflowMenuElement([OverflowOption()]), new RadioButtonGroupElement([TextOption()]), new TimePickerElement(),
+            new OverflowMenuElement([OverflowOption()]), new RadioButtonGroupElement([TextOption()]),
+            new TimePickerElement(),
             new WorkflowButtonElement("Run", "a", "https://slack.com/x"), new UsersSelect(), new MultiChannelsSelect()
         ];
 
         var types = accessories.Select(a => ToJson(new SectionBlock("Text", a)).GetProperty("accessory")
             .GetProperty("type").GetString());
 
-        Assert.Equal(["button", "checkboxes", "datepicker", "image", "overflow", "radio_buttons", "timepicker",
-            "workflow_button", "users_select", "multi_channels_select"], types);
+        Assert.Equal([
+            "button", "checkboxes", "datepicker", "image", "overflow", "radio_buttons", "timepicker",
+            "workflow_button", "users_select", "multi_channels_select"
+        ], types);
     }
 
     [Fact]
@@ -115,22 +118,21 @@ public class SectionBlockTests
     }
 
     [Fact]
-    public void Setters_AllowClearingOneWhenTheOtherRemains()
+    public void Initializer_AllowsClearingOneWhenTheOtherRemains()
     {
-        var block = new SectionBlock("Text");
+        var fieldsOnly = new SectionBlock("Text") { Fields = [new PlainTextObject("Field")], Text = null };
 
-        Assert.Throws<ArgumentException>(() => block.Text = null);
+        Assert.Null(fieldsOnly.Text);
+        Assert.Single(fieldsOnly.Fields!);
 
-        block.Fields = [new PlainTextObject("Field")];
-        block.Text = null;
+        var textOnly = new SectionBlock(fields: [new PlainTextObject("Field")])
+        {
+            Text = new PlainTextObject("Back"),
+            Fields = null
+        };
 
-        Assert.Null(block.Text);
-        Assert.Single(block.Fields);
-        Assert.Throws<ArgumentException>(() => block.Fields = null);
-
-        block.Text = new PlainTextObject("Back");
-        block.Fields = null;
-        Assert.Equal("Back", block.Text.Text);
+        Assert.Null(textOnly.Fields);
+        Assert.Equal("Back", textOnly.Text?.Text);
     }
 
     [Fact]

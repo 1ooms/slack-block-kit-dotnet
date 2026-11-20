@@ -10,7 +10,7 @@ public class RichTextPreformattedElement : RichTextElement
 {
     [JsonConstructor]
     public RichTextPreformattedElement(
-        List<IRichTextPreformattedSubElement> elements,
+        IReadOnlyList<IRichTextPreformattedSubElement> elements,
         bool? border = null,
         string? language = null)
     {
@@ -25,13 +25,13 @@ public class RichTextPreformattedElement : RichTextElement
     }
 
     [JsonPropertyName("elements")]
-    public List<IRichTextPreformattedSubElement> Elements
+    public IReadOnlyList<IRichTextPreformattedSubElement> Elements
     {
         get;
-        set => field = ThrowIfNull(value);
+        init => field = ThrowIfNull(Freeze(value));
     }
 
-    [JsonIgnore] public bool? Border { get; set; }
+    [JsonIgnore] public bool? Border { get; init; }
 
     /// <summary>
     /// <see cref="Border"/> as <c>0</c> or <c>1</c>, which is how Slack represents it.
@@ -42,12 +42,12 @@ public class RichTextPreformattedElement : RichTextElement
     internal int? BorderInt
     {
         get => Border.HasValue ? Convert.ToInt32(Border.Value) : null;
-        set => Border = value.HasValue ? Convert.ToBoolean(value.Value) : null;
+        init => Border = value.HasValue ? Convert.ToBoolean(value.Value) : null;
     }
 
     [JsonPropertyName("language")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public string? Language { get; set; }
+    public string? Language { get; init; }
 
     public override string Type => "rich_text_preformatted";
 }

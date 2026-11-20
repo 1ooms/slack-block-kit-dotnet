@@ -12,12 +12,12 @@ public class CheckboxesElement : ActionElement, IActionsElement, IInputElement, 
     private const int MaxOptions = 10;
 
     public CheckboxesElement(
-        List<TextOptionObject> options,
+        IReadOnlyList<TextOptionObject> options,
         string? actionId = null,
         bool? focusOnLoad = null,
-        List<TextOptionObject>? initialOptions = null,
+        IReadOnlyList<TextOptionObject>? initialOptions = null,
         ConfirmationDialogObject? confirm = null,
-        List<string>? visibleToUserIds = null)
+        IReadOnlyList<string>? visibleToUserIds = null)
     {
         ValidateInitialOptions(options, initialOptions);
 
@@ -32,11 +32,12 @@ public class CheckboxesElement : ActionElement, IActionsElement, IInputElement, 
     public override string Type => "checkboxes";
 
     [JsonPropertyName("options")]
-    public List<TextOptionObject> Options
+    public IReadOnlyList<TextOptionObject> Options
     {
         get;
-        set
+        init
         {
+            value = Freeze(value);
             ThrowIfNullOrEmptyOrExceedsCount(value, MaxOptions);
             ValidateInitialOptions(value, InitialOptions);
             field = value;
@@ -45,11 +46,12 @@ public class CheckboxesElement : ActionElement, IActionsElement, IInputElement, 
 
     [JsonPropertyName("initial_options")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public List<TextOptionObject>? InitialOptions
+    public IReadOnlyList<TextOptionObject>? InitialOptions
     {
         get;
-        set
+        init
         {
+            value = Freeze(value);
             ValidateInitialOptions(Options, value);
             field = value;
         }
@@ -57,17 +59,22 @@ public class CheckboxesElement : ActionElement, IActionsElement, IInputElement, 
 
     [JsonPropertyName("confirm")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public ConfirmationDialogObject? Confirm { get; set; }
+    public ConfirmationDialogObject? Confirm { get; init; }
 
     [JsonPropertyName("focus_on_load")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public bool? FocusOnLoad { get; set; }
+    public bool? FocusOnLoad { get; init; }
 
     [JsonPropertyName("visible_to_user_ids")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public List<string>? VisibleToUserIds { get; set; }
+    public IReadOnlyList<string>? VisibleToUserIds
+    {
+        get;
+        init => field = Freeze(value);
+    }
 
-    private static void ValidateInitialOptions(List<TextOptionObject> options, List<TextOptionObject>? initialOptions)
+    private static void ValidateInitialOptions(IReadOnlyList<TextOptionObject> options,
+        IReadOnlyList<TextOptionObject>? initialOptions)
     {
         if (initialOptions == null) return;
         ThrowIfExceedsCount(initialOptions, MaxOptions);

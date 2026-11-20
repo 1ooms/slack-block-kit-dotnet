@@ -29,29 +29,27 @@ public class CanvasElement : Element, IRichTextSubElement
         Style = style;
     }
 
-    public override string Type => "canvas";
-
     [JsonPropertyName("file_id")]
     public string FileId
     {
         get;
-        set => field = ThrowIfNullOrEmpty(value);
+        init => field = ThrowIfNullOrEmpty(value);
     }
 
     [JsonPropertyName("label")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public string? Label { get; set; }
+    public string? Label { get; init; }
 
     [JsonPropertyName("hide_title")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public bool? HideTitle { get; set; }
+    public bool? HideTitle { get; init; }
 
     [JsonPropertyName("section_id")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? SectionId
     {
         get;
-        set => field = ThrowIfEmpty(value);
+        init => field = ThrowIfEmpty(value);
     }
 
     [JsonPropertyName("text")]
@@ -59,7 +57,7 @@ public class CanvasElement : Element, IRichTextSubElement
     public string? Text
     {
         get;
-        set => field = ThrowIfEmpty(value);
+        init => field = ThrowIfEmpty(value);
     }
 
     [JsonPropertyName("url")]
@@ -67,14 +65,16 @@ public class CanvasElement : Element, IRichTextSubElement
     public string? Url
     {
         get;
-        set => field = ThrowIfEmpty(value);
+        init => field = ThrowIfEmpty(value);
     }
 
     [JsonPropertyName("is_skill_invocation")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public bool? IsSkillInvocation { get; set; }
+    public bool? IsSkillInvocation { get; init; }
 
     [JsonPropertyName("style")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public RichTextStyle? Style { get; set; }
+    public RichTextStyle? Style { get; init; }
+
+    public override string Type => "canvas";
 }

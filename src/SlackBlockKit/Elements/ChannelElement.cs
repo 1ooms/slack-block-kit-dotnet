@@ -25,7 +25,7 @@ public class ChannelElement : Element, IRichTextSubElement
     public string ChannelId
     {
         get;
-        set => field = ThrowIfNull(value);
+        init => field = ThrowIfNull(value);
     }
 
     [JsonPropertyName("tab_id")]
@@ -33,16 +33,16 @@ public class ChannelElement : Element, IRichTextSubElement
     public string? TabId
     {
         get;
-        set => field = ThrowIfEmpty(value);
+        init => field = ThrowIfEmpty(value);
     }
 
     [JsonPropertyName("style")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public RichTextStyle? Style { get; set; }
+    public RichTextStyle? Style { get; init; }
 
     [JsonPropertyName("from_llm")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public bool? FromLlm { get; set; }
+    public bool? FromLlm { get; init; }
 
     public override string Type => "channel";
 }

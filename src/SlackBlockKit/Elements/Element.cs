@@ -1,4 +1,3 @@
-using System.Text.Json;
 using System.Text.Json.Serialization;
 using SlackBlockKit.CompositionObjects.TextObjects;
 using SlackBlockKit.Elements.MultiSelectMenu;
@@ -80,7 +79,7 @@ public abstract class ActionElement : Element
     public string? ActionId
     {
         get;
-        set
+        init
         {
             if (value != null && value.Length > MaxActionIdLength)
                 throw new ArgumentException($"ActionId cannot be longer than {MaxActionIdLength} characters.",

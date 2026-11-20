@@ -9,7 +9,7 @@ public class RichTextPreformattedElementTests
 
         var element = new RichTextPreformattedElement(elements, true, "csharp");
 
-        Assert.Same(elements, element.Elements);
+        Assert.Equal(elements, element.Elements);
         Assert.True(element.Border);
         Assert.Equal("csharp", element.Language);
         Assert.Equal("rich_text_preformatted", element.Type);
@@ -67,7 +67,6 @@ public class RichTextPreformattedElementTests
         var element = new RichTextPreformattedElement([new TextElement("a")], true);
         Assert.Equal(1, element.BorderInt);
 
-        element.BorderInt = 0;
-        Assert.False(element.Border);
+        Assert.False(new RichTextPreformattedElement([new TextElement("a")], true) { BorderInt = 0 }.Border);
     }
 }

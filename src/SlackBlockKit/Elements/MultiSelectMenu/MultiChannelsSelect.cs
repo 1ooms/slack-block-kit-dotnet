@@ -12,7 +12,7 @@ public class MultiChannelsSelect : MultiSelectMenuBase
 {
     public MultiChannelsSelect(
         string? actionId = null,
-        List<string>? initialChannels = null,
+        IReadOnlyList<string>? initialChannels = null,
         ConfirmationDialogObject? confirm = null,
         int? maxSelectedItems = null,
         bool? focusOnLoad = null,
@@ -27,11 +27,12 @@ public class MultiChannelsSelect : MultiSelectMenuBase
 
     [JsonPropertyName("initial_channels")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public List<string>? InitialChannels
+    public IReadOnlyList<string>? InitialChannels
     {
         get;
-        set
+        init
         {
+            value = Freeze(value);
             ValidateInitialSelectionCount(value?.Count, MaxSelectedItems);
             field = value;
         }
@@ -41,5 +42,5 @@ public class MultiChannelsSelect : MultiSelectMenuBase
 
     [JsonPropertyName("focus_on_load")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public bool? FocusOnLoad { get; set; }
+    public bool? FocusOnLoad { get; init; }
 }

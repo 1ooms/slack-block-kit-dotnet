@@ -184,13 +184,4 @@ public class VideoBlockTests
     {
         Assert.Throws<ArgumentException>(() => new VideoBlock("alt", "Title", Thumbnail, value));
     }
-
-    [Fact]
-    public void VideoUrl_SetterValidatesToo()
-    {
-        var block = new VideoBlock("alt", "Title", Thumbnail, Video);
-
-        Assert.Throws<ArgumentException>(() => block.VideoUrl = "https://slack.com/video");
-        Assert.Equal(Video, block.VideoUrl);
-    }
 }

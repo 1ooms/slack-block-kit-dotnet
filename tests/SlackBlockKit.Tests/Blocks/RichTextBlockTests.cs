@@ -9,7 +9,7 @@ public class RichTextBlockTests
 
         var block = new RichTextBlock(elements, "rich_1");
 
-        Assert.Same(elements, block.Elements);
+        Assert.Equal(elements, block.Elements);
         Assert.Equal("rich_1", block.BlockId);
         Assert.Equal("rich_text", block.Type);
     }

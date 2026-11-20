@@ -36,7 +36,7 @@ public class ImageBlock : Block, IMessageBlock, IModalBlock, IHomeBlock
     public string AltText
     {
         get;
-        set => field = ThrowIfNullOrExceedsLength(value, MaxAltTextLength);
+        init => field = ThrowIfNullOrExceedsLength(value, MaxAltTextLength);
     }
 
     /// <remarks>
@@ -48,7 +48,7 @@ public class ImageBlock : Block, IMessageBlock, IModalBlock, IHomeBlock
     public string? ImageUrl
     {
         get;
-        set
+        init
         {
             ThrowIfEmptyOrExceedsLength(value, MaxImageUrlLength);
 
@@ -70,7 +70,7 @@ public class ImageBlock : Block, IMessageBlock, IModalBlock, IHomeBlock
     public SlackFileObject? SlackFile
     {
         get;
-        set
+        init
         {
             ValidateImageSource(ImageUrl, value);
             field = value;
@@ -82,7 +82,7 @@ public class ImageBlock : Block, IMessageBlock, IModalBlock, IHomeBlock
     public PlainTextObject? Title
     {
         get;
-        set => field = ThrowIfExceedsLength(value, MaxTitleLength);
+        init => field = ThrowIfExceedsLength(value, MaxTitleLength);
     }
 
     public static ImageBlock FromImageUrl(string altText, string imageUrl, string? title = null,

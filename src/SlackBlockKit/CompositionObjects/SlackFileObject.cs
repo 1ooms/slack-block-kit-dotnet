@@ -22,7 +22,7 @@ public partial class SlackFileObject : CompositionObject
     public string? Id
     {
         get;
-        set
+        init
         {
             if (value != null && !FileIdRegex().IsMatch(value))
                 throw new ArgumentException(
@@ -39,7 +39,7 @@ public partial class SlackFileObject : CompositionObject
     public string? Url
     {
         get;
-        set
+        init
         {
             // Whitespace-only URLs are deliberately allowed: the Slack API accepts them.
             ThrowIfEmpty(value);

@@ -19,23 +19,23 @@ public class CanvasMessageUnfurlElement : Element, IRichTextSubElement
         Style = style;
     }
 
-    public override string Type => "canvas_message_unfurl";
-
     [JsonPropertyName("root_message_ts")]
     public string RootMessageTs
     {
         get;
-        set => field = ThrowIfNullOrEmpty(value);
+        init => field = ThrowIfNullOrEmpty(value);
     }
 
     [JsonPropertyName("root_message_channel")]
     public string RootMessageChannel
     {
         get;
-        set => field = ThrowIfNullOrEmpty(value);
+        init => field = ThrowIfNullOrEmpty(value);
     }
 
     [JsonPropertyName("style")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public RichTextStyle? Style { get; set; }
+    public RichTextStyle? Style { get; init; }
+
+    public override string Type => "canvas_message_unfurl";
 }

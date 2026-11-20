@@ -13,7 +13,7 @@ public class ContainerBlockTests
         var block = new ContainerBlock(children, new PlainTextObject("Title"), null, new MarkdownTextObject("Sub"),
             "container_1", ContainerWidth.Wide, icon, true, false, true);
 
-        Assert.Same(children, block.ChildBlocks);
+        Assert.Equal(children, block.ChildBlocks);
         Assert.Equal("Title", block.Title!.Text);
         Assert.Null(block.RichTextTitle);
         Assert.Equal("Sub", block.Subtitle!.Text);
@@ -86,24 +86,23 @@ public class ContainerBlockTests
     [Fact]
     public void Initializer_ThrowsWhenNoTitleRemains()
     {
-        Assert.Throws<ArgumentException>(() => new ContainerBlock(Children(), new PlainTextObject("T")) { Title = null });
+        Assert.Throws<ArgumentException>(() => new ContainerBlock(Children(), new PlainTextObject("T"))
+            { Title = null });
         Assert.Throws<ArgumentException>(() =>
             new ContainerBlock(Children(), richTextTitle: RichTextBlockOf()) { RichTextTitle = null });
     }
 
     [Fact]
-    public void Setters_AllowClearingOneTitleWhenTheOtherRemains()
+    public void Initializer_AllowsClearingOneTitleWhenTheOtherRemains()
     {
-        var block = new ContainerBlock(Children(), new PlainTextObject("T"));
-
-        Assert.Throws<ArgumentException>(() => block.Title = null);
-
-        block.RichTextTitle = RichTextBlockOf();
-        block.Title = null;
+        var block = new ContainerBlock(Children(), new PlainTextObject("T"))
+        {
+            RichTextTitle = RichTextBlockOf(),
+            Title = null
+        };
 
         Assert.Null(block.Title);
         Assert.NotNull(block.RichTextTitle);
-        Assert.Throws<ArgumentException>(() => block.RichTextTitle = null);
     }
 
     [Fact]

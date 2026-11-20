@@ -12,7 +12,7 @@ public class PlainTextObject(string text, bool? emoji = null) : TextObject(text)
 
     [JsonPropertyName("emoji")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public bool? Emoji { get; set; } = emoji;
+    public bool? Emoji { get; init; } = emoji;
 
     public static implicit operator PlainTextObject(string text)
     {

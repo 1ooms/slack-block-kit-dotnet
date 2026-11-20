@@ -12,7 +12,7 @@ public class MarkdownTextObject(string text, bool? verbatim = null) : TextObject
 
     [JsonPropertyName("verbatim")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public bool? Verbatim { get; set; } = verbatim;
+    public bool? Verbatim { get; init; } = verbatim;
 
     public static implicit operator MarkdownTextObject(string text)
     {

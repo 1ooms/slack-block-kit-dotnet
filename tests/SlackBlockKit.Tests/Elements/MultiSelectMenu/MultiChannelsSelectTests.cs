@@ -38,20 +38,19 @@ public class MultiChannelsSelectTests
     public void InitialChannels_CannotExceedMaxSelectedItems()
     {
         Assert.NotNull(new MultiChannelsSelect(initialChannels: ["C1", "C2"], maxSelectedItems: 2));
-        Assert.Throws<ArgumentException>(() => new MultiChannelsSelect(initialChannels: ["C1", "C2"], maxSelectedItems: 1));
+        Assert.Throws<ArgumentException>(() =>
+            new MultiChannelsSelect(initialChannels: ["C1", "C2"], maxSelectedItems: 1));
 
-        var select = new MultiChannelsSelect(maxSelectedItems: 1);
-        Assert.Throws<ArgumentException>(() => select.InitialChannels = ["C1", "C2"]);
-        Assert.Null(select.InitialChannels);
+        Assert.Throws<ArgumentException>(() =>
+            new MultiChannelsSelect(maxSelectedItems: 1) { InitialChannels = ["C1", "C2"] });
     }
 
     [Fact]
     public void MaxSelectedItems_CannotBeLoweredBelowInitialChannels()
     {
-        var select = new MultiChannelsSelect(initialChannels: ["C1", "C2"]);
-
-        Assert.Throws<ArgumentException>(() => select.MaxSelectedItems = 1);
-        select.MaxSelectedItems = 2;
-        Assert.Equal(2, select.MaxSelectedItems);
+        Assert.Throws<ArgumentException>(() =>
+            new MultiChannelsSelect(initialChannels: ["C1", "C2"]) { MaxSelectedItems = 1 });
+        Assert.Equal(2,
+            new MultiChannelsSelect(initialChannels: ["C1", "C2"]) { MaxSelectedItems = 2 }.MaxSelectedItems);
     }
 }

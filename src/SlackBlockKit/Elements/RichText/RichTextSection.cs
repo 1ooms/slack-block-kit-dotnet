@@ -9,7 +9,7 @@ namespace SlackBlockKit.Elements.RichText;
 public class RichTextSectionElement : RichTextElement
 {
     [JsonConstructor]
-    public RichTextSectionElement(List<IRichTextSubElement> elements)
+    public RichTextSectionElement(IReadOnlyList<IRichTextSubElement> elements)
     {
         Elements = elements;
     }
@@ -20,10 +20,10 @@ public class RichTextSectionElement : RichTextElement
     }
 
     [JsonPropertyName("elements")]
-    public List<IRichTextSubElement> Elements
+    public IReadOnlyList<IRichTextSubElement> Elements
     {
         get;
-        set => field = ThrowIfNull(value);
+        init => field = ThrowIfNull(Freeze(value));
     }
 
     public override string Type => "rich_text_section";

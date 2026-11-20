@@ -9,17 +9,17 @@ namespace SlackBlockKit.Blocks;
 /// <seealso href="https://docs.slack.dev/reference/block-kit/blocks/rich-text-block">Slack Rich Text Block Documentation</seealso>
 public class RichTextBlock : Block, IMessageBlock, IModalBlock, IHomeBlock, ITableCell, IDataTableCell
 {
-    public RichTextBlock(List<RichTextElement> elements, string? blockId = null)
+    public RichTextBlock(IReadOnlyList<RichTextElement> elements, string? blockId = null)
     {
         Elements = elements;
         BlockId = blockId;
     }
 
     [JsonPropertyName("elements")]
-    public List<RichTextElement> Elements
+    public IReadOnlyList<RichTextElement> Elements
     {
         get;
-        set => field = ThrowIfNull(value);
+        init => field = ThrowIfNull(Freeze(value));
     }
 
     public override string Type => "rich_text";

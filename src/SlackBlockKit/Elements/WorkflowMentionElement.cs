@@ -31,21 +31,21 @@ public class WorkflowMentionElement : Element, IRichTextSubElement
     public string WorkflowId
     {
         get;
-        set => field = ThrowIfNullOrEmpty(value);
+        init => field = ThrowIfNullOrEmpty(value);
     }
 
     [JsonPropertyName("function_trigger_id")]
     public string FunctionTriggerId
     {
         get;
-        set => field = ThrowIfNullOrEmpty(value);
+        init => field = ThrowIfNullOrEmpty(value);
     }
 
     [JsonPropertyName("text")]
     public string Text
     {
         get;
-        set => field = ThrowIfNullOrEmpty(value);
+        init => field = ThrowIfNullOrEmpty(value);
     }
 
     [JsonPropertyName("url")]
@@ -53,7 +53,7 @@ public class WorkflowMentionElement : Element, IRichTextSubElement
     public string? Url
     {
         get;
-        set => field = ThrowIfEmpty(value);
+        init => field = ThrowIfEmpty(value);
     }
 
     [JsonPropertyName("channel_id")]
@@ -61,7 +61,7 @@ public class WorkflowMentionElement : Element, IRichTextSubElement
     public string? ChannelId
     {
         get;
-        set => field = ThrowIfEmpty(value);
+        init => field = ThrowIfEmpty(value);
     }
 
     [JsonPropertyName("ts")]
@@ -69,12 +69,12 @@ public class WorkflowMentionElement : Element, IRichTextSubElement
     public string? Ts
     {
         get;
-        set => field = ThrowIfEmpty(value);
+        init => field = ThrowIfEmpty(value);
     }
 
     [JsonPropertyName("style")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public RichTextStyle? Style { get; set; }
+    public RichTextStyle? Style { get; init; }
 
     public override string Type => "workflow_mention";
 }

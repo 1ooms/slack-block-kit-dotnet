@@ -20,13 +20,13 @@ public class UrlSourceElement : Element
     public string Url
     {
         get;
-        set => field = ThrowIfNull(value);
+        init => field = ThrowIfNull(value);
     }
 
     [JsonPropertyName("text")]
     public string Text
     {
         get;
-        set => field = ThrowIfNull(value);
+        init => field = ThrowIfNull(value);
     }
 }

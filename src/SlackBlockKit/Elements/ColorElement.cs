@@ -15,16 +15,16 @@ public class ColorElement : Element, IRichTextSubElement
         Style = style;
     }
 
-    public override string Type => "color";
-
     [JsonPropertyName("value")]
     public string Value
     {
         get;
-        set => field = ThrowIfNullOrEmpty(value);
+        init => field = ThrowIfNullOrEmpty(value);
     }
 
     [JsonPropertyName("style")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public RichTextStyle? Style { get; set; }
+    public RichTextStyle? Style { get; init; }
+
+    public override string Type => "color";
 }

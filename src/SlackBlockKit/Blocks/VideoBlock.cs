@@ -69,7 +69,7 @@ public class VideoBlock : Block, IMessageBlock, IModalBlock, IHomeBlock
     public string AltText
     {
         get;
-        set => field = ThrowIfNull(value);
+        init => field = ThrowIfNull(value);
     }
 
     [JsonPropertyName("author_name")]
@@ -77,7 +77,7 @@ public class VideoBlock : Block, IMessageBlock, IModalBlock, IHomeBlock
     public string? AuthorName
     {
         get;
-        set => field = ThrowIfExceedsLength(value, MaxAuthorNameLength);
+        init => field = ThrowIfExceedsLength(value, MaxAuthorNameLength);
     }
 
     [JsonPropertyName("description")]
@@ -85,7 +85,7 @@ public class VideoBlock : Block, IMessageBlock, IModalBlock, IHomeBlock
     public PlainTextObject? Description
     {
         get;
-        set => field = ThrowIfExceedsLength(value, MaxDescriptionLength);
+        init => field = ThrowIfExceedsLength(value, MaxDescriptionLength);
     }
 
     /// <remarks>
@@ -93,17 +93,17 @@ public class VideoBlock : Block, IMessageBlock, IModalBlock, IHomeBlock
     /// </remarks>
     [JsonPropertyName("provider_icon_url")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public string? ProviderIconUrl { get; set; }
+    public string? ProviderIconUrl { get; init; }
 
     [JsonPropertyName("provider_name")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public string? ProviderName { get; set; }
+    public string? ProviderName { get; init; }
 
     [JsonPropertyName("title")]
     public PlainTextObject Title
     {
         get;
-        set => field = ThrowIfNullOrExceedsLength(value, MaxTitleLength);
+        init => field = ThrowIfNullOrExceedsLength(value, MaxTitleLength);
     }
 
     /// <remarks>
@@ -116,7 +116,7 @@ public class VideoBlock : Block, IMessageBlock, IModalBlock, IHomeBlock
     public string? TitleUrl
     {
         get;
-        set => field = ThrowIfNotValidHttpsUrl(value);
+        init => field = ThrowIfNotValidHttpsUrl(value);
     }
 
     /// <remarks>
@@ -127,7 +127,7 @@ public class VideoBlock : Block, IMessageBlock, IModalBlock, IHomeBlock
     public string ThumbnailUrl
     {
         get;
-        set => field = ThrowIfNullOrEmpty(value);
+        init => field = ThrowIfNullOrEmpty(value);
     }
 
     /// <remarks>
@@ -148,7 +148,7 @@ public class VideoBlock : Block, IMessageBlock, IModalBlock, IHomeBlock
     public string VideoUrl
     {
         get;
-        set
+        init
         {
             ThrowIfNullOrEmpty(value);
             ThrowIfNotValidUrl(value);

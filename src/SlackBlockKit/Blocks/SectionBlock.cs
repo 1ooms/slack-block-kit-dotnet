@@ -17,7 +17,7 @@ public class SectionBlock : Block, IMessageBlock, IModalBlock, IHomeBlock
     [JsonConstructor]
     public SectionBlock(
         TextObject? text = null,
-        List<TextObject>? fields = null,
+        IReadOnlyList<TextObject>? fields = null,
         ISectionElement? accessory = null,
         bool? expand = null,
         string? blockId = null)
@@ -46,7 +46,7 @@ public class SectionBlock : Block, IMessageBlock, IModalBlock, IHomeBlock
     public TextObject? Text
     {
         get;
-        set
+        init
         {
             ThrowIfExceedsLength(value, MaxTextLength);
             ValidateContent(value, Fields);
@@ -59,11 +59,12 @@ public class SectionBlock : Block, IMessageBlock, IModalBlock, IHomeBlock
     /// </remarks>
     [JsonPropertyName("fields")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public List<TextObject>? Fields
+    public IReadOnlyList<TextObject>? Fields
     {
         get;
-        set
+        init
         {
+            value = Freeze(value);
             if (value != null)
             {
                 ThrowIfEmptyOrExceedsCount(value, MaxFields);
@@ -81,13 +82,13 @@ public class SectionBlock : Block, IMessageBlock, IModalBlock, IHomeBlock
 
     [JsonPropertyName("accessory")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public ISectionElement? Accessory { get; set; }
+    public ISectionElement? Accessory { get; init; }
 
     [JsonPropertyName("expand")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public bool? Expand { get; set; }
+    public bool? Expand { get; init; }
 
-    private static void ValidateContent(TextObject? text, List<TextObject>? fields)
+    private static void ValidateContent(TextObject? text, IReadOnlyList<TextObject>? fields)
     {
         if (text == null && (fields == null || fields.Count == 0))
             throw new ArgumentException("Either text or fields must be provided for SectionBlock.");

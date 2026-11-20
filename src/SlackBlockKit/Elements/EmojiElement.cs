@@ -20,7 +20,7 @@ public partial class EmojiElement : Element, IRichTextSubElement
     public string Name
     {
         get;
-        set => field = ThrowIfNullOrEmpty(value);
+        init => field = ThrowIfNullOrEmpty(value);
     }
 
     [JsonPropertyName("unicode")]
@@ -28,7 +28,7 @@ public partial class EmojiElement : Element, IRichTextSubElement
     public string? Unicode
     {
         get;
-        set
+        init
         {
             if (value != null && !UnicodeRegex().IsMatch(value))
                 throw new ArgumentException(

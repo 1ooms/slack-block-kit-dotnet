@@ -55,16 +55,14 @@ public class AttachmentMentionElementTests
     [Fact]
     public void OptionalStrings_ThrowWhenEmpty()
     {
-        var element = new AttachmentMentionElement(Url);
-
-        Assert.Throws<ArgumentException>(() => element.Text = "");
-        Assert.Throws<ArgumentException>(() => element.AppId = "");
-        Assert.Throws<ArgumentException>(() => element.EntityId = "");
-        Assert.Throws<ArgumentException>(() => element.IconUrl = "");
-        Assert.Throws<ArgumentException>(() => element.ChannelId = "");
-        Assert.Throws<ArgumentException>(() => element.Ts = "");
-        Assert.Throws<ArgumentException>(() => element.IconName = "");
-        Assert.Throws<ArgumentException>(() => element.ReferenceObjectType = "");
-        Assert.Throws<ArgumentException>(() => element.ProductName = "");
+        Assert.Throws<ArgumentException>(() => new AttachmentMentionElement(Url) { Text = "" });
+        Assert.Throws<ArgumentException>(() => new AttachmentMentionElement(Url) { AppId = "" });
+        Assert.Throws<ArgumentException>(() => new AttachmentMentionElement(Url) { EntityId = "" });
+        Assert.Throws<ArgumentException>(() => new AttachmentMentionElement(Url) { IconUrl = "" });
+        Assert.Throws<ArgumentException>(() => new AttachmentMentionElement(Url) { ChannelId = "" });
+        Assert.Throws<ArgumentException>(() => new AttachmentMentionElement(Url) { Ts = "" });
+        Assert.Throws<ArgumentException>(() => new AttachmentMentionElement(Url) { IconName = "" });
+        Assert.Throws<ArgumentException>(() => new AttachmentMentionElement(Url) { ReferenceObjectType = "" });
+        Assert.Throws<ArgumentException>(() => new AttachmentMentionElement(Url) { ProductName = "" });
     }
 }

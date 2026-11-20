@@ -43,25 +43,25 @@ public class WorkflowButtonElement : ActionElement, IActionsElement, ISectionEle
     public PlainTextObject Text
     {
         get;
-        set => field = ThrowIfNullOrExceedsLength(value, MaxTextLength);
+        init => field = ThrowIfNullOrExceedsLength(value, MaxTextLength);
     }
 
     [JsonPropertyName("workflow")]
     public WorkflowObject Workflow
     {
         get;
-        set => field = ThrowIfNull(value);
+        init => field = ThrowIfNull(value);
     }
 
     [JsonPropertyName("style")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public ButtonStyle? Style { get; set; }
+    public ButtonStyle? Style { get; init; }
 
     [JsonPropertyName("accessibility_label")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? AccessibilityLabel
     {
         get;
-        set => field = ThrowIfExceedsLength(value, MaxAccessibilityLabelLength);
+        init => field = ThrowIfExceedsLength(value, MaxAccessibilityLabelLength);
     }
 }

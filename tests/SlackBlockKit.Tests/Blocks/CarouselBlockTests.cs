@@ -11,7 +11,7 @@ public class CarouselBlockTests
 
         var block = new CarouselBlock(cards, "carousel_1");
 
-        Assert.Same(cards, block.Elements);
+        Assert.Equal(cards, block.Elements);
         Assert.Equal("carousel_1", block.BlockId);
         Assert.Equal("carousel", block.Type);
     }

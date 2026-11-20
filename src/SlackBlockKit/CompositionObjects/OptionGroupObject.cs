@@ -13,13 +13,13 @@ public class OptionGroupObject : CompositionObject
     private const int MaxOptions = 100;
 
     [JsonConstructor]
-    public OptionGroupObject(PlainTextObject label, List<PlainTextOptionObject> options)
+    public OptionGroupObject(PlainTextObject label, IReadOnlyList<PlainTextOptionObject> options)
     {
         Label = label;
         Options = options;
     }
 
-    public OptionGroupObject(string label, List<PlainTextOptionObject> options)
+    public OptionGroupObject(string label, IReadOnlyList<PlainTextOptionObject> options)
         : this(new PlainTextObject(label), options)
     {
     }
@@ -28,13 +28,13 @@ public class OptionGroupObject : CompositionObject
     public PlainTextObject Label
     {
         get;
-        set => field = ThrowIfNullOrExceedsLength(value, MaxLabelLength);
+        init => field = ThrowIfNullOrExceedsLength(value, MaxLabelLength);
     }
 
     [JsonPropertyName("options")]
-    public List<PlainTextOptionObject> Options
+    public IReadOnlyList<PlainTextOptionObject> Options
     {
         get;
-        set => field = ThrowIfNullOrEmptyOrExceedsCount(value, MaxOptions);
+        init => field = ThrowIfNullOrEmptyOrExceedsCount(Freeze(value), MaxOptions);
     }
 }

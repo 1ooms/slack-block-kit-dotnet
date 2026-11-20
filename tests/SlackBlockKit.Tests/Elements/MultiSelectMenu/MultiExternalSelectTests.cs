@@ -12,7 +12,7 @@ public class MultiExternalSelectTests
 
         Assert.Equal("action", select.ActionId);
         Assert.Equal(2, select.MinQueryLength);
-        Assert.Same(initial, select.InitialOptions);
+        Assert.Equal(initial, select.InitialOptions);
         Assert.Same(confirm, select.Confirm);
         Assert.Equal(5, select.MaxSelectedItems);
         Assert.Equal("Search", select.Placeholder!.Text);
@@ -42,19 +42,18 @@ public class MultiExternalSelectTests
         Assert.Throws<ArgumentException>(() =>
             new MultiExternalSelect(initialOptions: [Option("a"), Option("b")], maxSelectedItems: 1));
 
-        var select = new MultiExternalSelect(maxSelectedItems: 1);
-        Assert.Throws<ArgumentException>(() => select.InitialOptions = [Option("a"), Option("b")]);
-        Assert.Null(select.InitialOptions);
+        Assert.Throws<ArgumentException>(() =>
+            new MultiExternalSelect(maxSelectedItems: 1) { InitialOptions = [Option("a"), Option("b")] });
     }
 
     [Fact]
     public void MaxSelectedItems_CannotBeLoweredBelowInitialOptions()
     {
-        var select = new MultiExternalSelect(initialOptions: [Option("a"), Option("b")]);
-
-        Assert.Throws<ArgumentException>(() => select.MaxSelectedItems = 1);
-        select.MaxSelectedItems = 3;
-        Assert.Equal(3, select.MaxSelectedItems);
+        Assert.Throws<ArgumentException>(() =>
+            new MultiExternalSelect(initialOptions: [Option("a"), Option("b")]) { MaxSelectedItems = 1 });
+        Assert.Equal(3,
+            new MultiExternalSelect(initialOptions: [Option("a"), Option("b")]) { MaxSelectedItems = 3 }
+                .MaxSelectedItems);
     }
 
     [Theory]
@@ -70,6 +69,5 @@ public class MultiExternalSelectTests
     public void MinQueryLength_ThrowsWhenNegative()
     {
         Assert.Throws<ArgumentException>(() => new MultiExternalSelect(minQueryLength: -1));
-        Assert.Throws<ArgumentException>(() => new MultiExternalSelect().MinQueryLength = -1);
     }
 }

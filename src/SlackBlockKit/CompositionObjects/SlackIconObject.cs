@@ -9,12 +9,11 @@ namespace SlackBlockKit.CompositionObjects;
 /// <seealso href="https://docs.slack.dev/reference/block-kit/composition-objects/slack-icon-object">Slack Icon Object Documentation</seealso>
 public class SlackIconObject(SlackIcon name) : CompositionObject
 {
-    [JsonPropertyName("type")]
-    public string Type => "icon";
+    [JsonPropertyName("type")] public string Type => "icon";
 
     [JsonPropertyName("name")]
     [JsonConverter(typeof(SlackIconConverter))]
-    public SlackIcon Name { get; set; } = name;
+    public SlackIcon Name { get; init; } = name;
 
     public static implicit operator SlackIconObject(SlackIcon name) => new(name);
 }

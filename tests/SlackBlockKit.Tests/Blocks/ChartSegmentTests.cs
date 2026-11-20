@@ -37,16 +37,6 @@ public class ChartSegmentTests
     public void Value_ThrowsWhenNegativeOrNaN(double value)
     {
         Assert.Throws<ArgumentException>(() => new ChartSegment("Apples", value));
-        Assert.Throws<ArgumentException>(() => new ChartSegment("Apples", 1).Value = value);
-    }
-
-    [Fact]
-    public void Value_SetterKeepsOldValueWhenRejected()
-    {
-        var segment = new ChartSegment("Apples", 1);
-
-        Assert.Throws<ArgumentException>(() => segment.Value = -1);
-        Assert.Equal(1, segment.Value);
     }
 
     [Fact]

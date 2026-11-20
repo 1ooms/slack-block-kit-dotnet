@@ -31,17 +31,17 @@ public class ConversationsSelect : SelectMenuBase
 
     [JsonPropertyName("initial_conversation")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public string? InitialConversation { get; set; }
+    public string? InitialConversation { get; init; }
 
     [JsonPropertyName("default_to_current_conversation")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public bool? DefaultToCurrentConversation { get; set; }
+    public bool? DefaultToCurrentConversation { get; init; }
 
     [JsonPropertyName("filter")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public ConversationFilterObject? Filter { get; set; }
+    public ConversationFilterObject? Filter { get; init; }
 
     [JsonPropertyName("response_url_enabled")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public bool? ResponseUrlEnabled { get; set; }
+    public bool? ResponseUrlEnabled { get; init; }
 }

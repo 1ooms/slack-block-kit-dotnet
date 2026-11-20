@@ -53,29 +53,29 @@ public class InputBlock : Block, IMessageBlock, IModalBlock, IHomeBlock
     public PlainTextObject Label
     {
         get;
-        set => field = ThrowIfNullOrExceedsLength(value, MaxLabelLength);
+        init => field = ThrowIfNullOrExceedsLength(value, MaxLabelLength);
     }
 
     [JsonPropertyName("element")]
     public IInputElement Element
     {
         get;
-        set => field = ThrowIfNull(value);
+        init => field = ThrowIfNull(value);
     }
 
     [JsonPropertyName("dispatch_action")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public bool? DispatchAction { get; set; }
+    public bool? DispatchAction { get; init; }
 
     [JsonPropertyName("hint")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public PlainTextObject? Hint
     {
         get;
-        set => field = ThrowIfExceedsLength(value, MaxHintLength);
+        init => field = ThrowIfExceedsLength(value, MaxHintLength);
     }
 
     [JsonPropertyName("optional")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public bool? Optional { get; set; }
+    public bool? Optional { get; init; }
 }

@@ -11,7 +11,8 @@ public class TableBlock : Block, IMessageBlock, IHomeBlock
     private const int MaxRows = 100;
     private const int MaxColumns = 20;
 
-    public TableBlock(List<List<ITableCell>> rows, List<ColumnSetting>? columnSettings = null,
+    public TableBlock(IReadOnlyList<IReadOnlyList<ITableCell>> rows,
+        IReadOnlyList<ColumnSetting>? columnSettings = null,
         string? blockId = null)
     {
         Rows = rows;
@@ -25,11 +26,12 @@ public class TableBlock : Block, IMessageBlock, IHomeBlock
     /// Deliberately allowed to be empty: the Slack API accepts a table with zero rows.
     /// </remarks>
     [JsonPropertyName("rows")]
-    public List<List<ITableCell>> Rows
+    public IReadOnlyList<IReadOnlyList<ITableCell>> Rows
     {
         get;
-        set
+        init
         {
+            value = FreezeRows(value);
             ThrowIfNullOrExceedsCount(value, MaxRows);
             foreach (var row in value)
             {
@@ -42,10 +44,10 @@ public class TableBlock : Block, IMessageBlock, IHomeBlock
 
     [JsonPropertyName("column_settings")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public List<ColumnSetting>? ColumnSettings
+    public IReadOnlyList<ColumnSetting>? ColumnSettings
     {
         get;
-        set => field = ThrowIfExceedsCount(value, MaxColumns);
+        init => field = ThrowIfExceedsCount(Freeze(value), MaxColumns);
     }
 
     /// <summary>
@@ -62,11 +64,11 @@ public class TableBlock : Block, IMessageBlock, IHomeBlock
 
         [JsonPropertyName("align")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-        public ColumnAlignment? Align { get; set; }
+        public ColumnAlignment? Align { get; init; }
 
         [JsonPropertyName("is_wrapped")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-        public bool? IsWrapped { get; set; }
+        public bool? IsWrapped { get; init; }
     }
 }
 
@@ -108,7 +110,7 @@ public class RawTextCell : ITableCell, IDataTableCell, IActionCellFallbackObject
     public string Text
     {
         get;
-        set => field = ThrowIfNullOrEmpty(value);
+        init => field = ThrowIfNullOrEmpty(value);
     }
 
     [JsonIgnore] public string Type => "raw_text";
@@ -129,13 +131,13 @@ public class RawNumberCell : ITableCell, IDataTableCell, IActionCellFallbackObje
         Text = text;
     }
 
-    [JsonPropertyName("value")] public double Value { get; set; }
+    [JsonPropertyName("value")] public double Value { get; init; }
 
     [JsonPropertyName("text")]
     public string Text
     {
         get;
-        set => field = ThrowIfNullOrEmpty(value);
+        init => field = ThrowIfNullOrEmpty(value);
     }
 
     [JsonIgnore] public string Type => "raw_number";

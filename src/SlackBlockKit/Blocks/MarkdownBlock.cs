@@ -20,6 +20,6 @@ public class MarkdownBlock : Block, IMessageBlock
     public string Text
     {
         get;
-        set => field = ThrowIfNull(value);
+        init => field = ThrowIfNull(value);
     }
 }

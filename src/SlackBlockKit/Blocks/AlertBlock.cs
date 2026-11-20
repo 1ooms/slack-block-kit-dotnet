@@ -30,10 +30,10 @@ public class AlertBlock : Block, IModalBlock, IHomeBlock
     public TextObject Text
     {
         get;
-        set => field = ThrowIfNullOrExceedsLength(value, MaxTextLength);
+        init => field = ThrowIfNullOrExceedsLength(value, MaxTextLength);
     }
 
-    [JsonPropertyName("level")] public AlertLevel Level { get; set; }
+    [JsonPropertyName("level")] public AlertLevel Level { get; init; }
 }
 
 /// <summary>

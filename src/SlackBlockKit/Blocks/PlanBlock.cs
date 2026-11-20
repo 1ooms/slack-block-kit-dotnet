@@ -11,7 +11,7 @@ public class PlanBlock : Block, IMessageBlock
     private const int MaxTasks = 50;
 
     [JsonConstructor]
-    public PlanBlock(string title, List<TaskCardBlock> tasks, string? blockId = null)
+    public PlanBlock(string title, IReadOnlyList<TaskCardBlock> tasks, string? blockId = null)
     {
         Title = title;
         Tasks = tasks;
@@ -29,13 +29,13 @@ public class PlanBlock : Block, IMessageBlock
     public string Title
     {
         get;
-        set => field = ThrowIfNull(value);
+        init => field = ThrowIfNull(value);
     }
 
     [JsonPropertyName("tasks")]
-    public List<TaskCardBlock> Tasks
+    public IReadOnlyList<TaskCardBlock> Tasks
     {
         get;
-        set => field = ThrowIfNullOrExceedsCount(value, MaxTasks);
+        init => field = ThrowIfNullOrExceedsCount(Freeze(value), MaxTasks);
     }
 }

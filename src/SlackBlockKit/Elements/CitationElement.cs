@@ -29,36 +29,36 @@ public class CitationElement : Element, IRichTextSubElement
     public string Url
     {
         get;
-        set => field = ThrowIfNullOrEmpty(value);
+        init => field = ThrowIfNullOrEmpty(value);
     }
 
     [JsonPropertyName("text")]
     public string Text
     {
         get;
-        set => field = ThrowIfNullOrEmpty(value);
+        init => field = ThrowIfNullOrEmpty(value);
     }
 
     /// <remarks>
     /// The Slack API accepts all integer values for this field, including negative values.
     /// </remarks>
     [JsonPropertyName("index")]
-    public int Index { get; set; }
+    public int Index { get; init; }
 
     [JsonPropertyName("details")]
     public CitationDetails Details
     {
         get;
-        set => field = ThrowIfNull(value);
+        init => field = ThrowIfNull(value);
     }
 
     [JsonPropertyName("from_llm")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public bool? FromLlm { get; set; }
+    public bool? FromLlm { get; init; }
 
     [JsonPropertyName("is_slack_url")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public bool? IsSlackUrl { get; set; }
+    public bool? IsSlackUrl { get; init; }
 
     public override string Type => "citation";
 }

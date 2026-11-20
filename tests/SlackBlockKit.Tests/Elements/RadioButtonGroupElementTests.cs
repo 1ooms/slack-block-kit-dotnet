@@ -10,7 +10,7 @@ public class RadioButtonGroupElementTests
 
         var element = new RadioButtonGroupElement(options, "action", options[1], confirm, true);
 
-        Assert.Same(options, element.Options);
+        Assert.Equal(options, element.Options);
         Assert.Equal("action", element.ActionId);
         Assert.Same(options[1], element.InitialOption);
         Assert.Same(confirm, element.Confirm);
@@ -57,7 +57,8 @@ public class RadioButtonGroupElementTests
     [Fact]
     public void InitialOption_ThrowsWhenNotInOptions()
     {
-        Assert.Throws<ArgumentException>(() => new RadioButtonGroupElement([TextOption("a")], initialOption: TextOption("b")));
+        Assert.Throws<ArgumentException>(() =>
+            new RadioButtonGroupElement([TextOption("a")], initialOption: TextOption("b")));
     }
 
     [Fact]
@@ -69,20 +70,25 @@ public class RadioButtonGroupElementTests
     }
 
     [Fact]
-    public void Options_SetterRevalidatesInitialOption()
+    public void Options_InitializerRevalidatesInitialOption()
     {
         var original = new List<TextOptionObject> { TextOption("a"), TextOption("b") };
-        var element = new RadioButtonGroupElement(original, initialOption: original[0]);
 
-        Assert.Throws<ArgumentException>(() => element.Options = [TextOption("c")]);
-        Assert.Same(original, element.Options);
+        Assert.Throws<ArgumentException>(() =>
+            new RadioButtonGroupElement(original, initialOption: original[0]) { Options = [TextOption("c")] });
 
-        element.Options = [TextOption("a"), TextOption("c")];
-        Assert.Equal(2, element.Options.Count);
+        var replaced = new RadioButtonGroupElement(original, initialOption: original[0])
+        {
+            Options = [TextOption("a"), TextOption("c")]
+        };
+        Assert.Equal(2, replaced.Options.Count);
 
-        element.InitialOption = null;
-        element.Options = [TextOption("d")];
-        Assert.Single(element.Options);
+        var cleared = new RadioButtonGroupElement(original, initialOption: original[0])
+        {
+            InitialOption = null,
+            Options = [TextOption("d")]
+        };
+        Assert.Single(cleared.Options);
     }
 
     [Fact]

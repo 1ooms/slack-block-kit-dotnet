@@ -9,7 +9,7 @@ public class ActionsBlockTests
 
         var block = new ActionsBlock(elements, "actions_1");
 
-        Assert.Same(elements, block.Elements);
+        Assert.Equal(elements, block.Elements);
         Assert.Equal("actions_1", block.BlockId);
         Assert.Equal("actions", block.Type);
     }

@@ -21,7 +21,7 @@ public enum ConversationType
 public class ConversationFilterObject : CompositionObject
 {
     public ConversationFilterObject(
-        List<ConversationType>? include = null,
+        IReadOnlyList<ConversationType>? include = null,
         bool? excludeExternalSharedChannels = null,
         bool? excludeBotUsers = null)
     {
@@ -34,11 +34,12 @@ public class ConversationFilterObject : CompositionObject
 
     [JsonPropertyName("include")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public List<ConversationType>? Include
+    public IReadOnlyList<ConversationType>? Include
     {
         get;
-        set
+        init
         {
+            value = Freeze(value);
             ThrowIfEmpty(value);
             ValidateAtLeastOne(value, ExcludeExternalSharedChannels, ExcludeBotUsers);
             field = value;
@@ -50,7 +51,7 @@ public class ConversationFilterObject : CompositionObject
     public bool? ExcludeExternalSharedChannels
     {
         get;
-        set
+        init
         {
             ValidateAtLeastOne(Include, value, ExcludeBotUsers);
             field = value;
@@ -62,14 +63,15 @@ public class ConversationFilterObject : CompositionObject
     public bool? ExcludeBotUsers
     {
         get;
-        set
+        init
         {
             ValidateAtLeastOne(Include, ExcludeExternalSharedChannels, value);
             field = value;
         }
     }
 
-    private static void ValidateAtLeastOne(List<ConversationType>? include, bool? excludeExternalSharedChannels,
+    private static void ValidateAtLeastOne(IReadOnlyList<ConversationType>? include,
+        bool? excludeExternalSharedChannels,
         bool? excludeBotUsers)
     {
         if (include == null && excludeExternalSharedChannels == null && excludeBotUsers == null)

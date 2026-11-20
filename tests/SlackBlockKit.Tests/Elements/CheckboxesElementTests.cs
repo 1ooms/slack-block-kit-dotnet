@@ -10,7 +10,7 @@ public class CheckboxesElementTests
 
         var element = new CheckboxesElement(options, "action", true, [options[0]], confirm, ["U1"]);
 
-        Assert.Same(options, element.Options);
+        Assert.Equal(options, element.Options);
         Assert.Equal("action", element.ActionId);
         Assert.True(element.FocusOnLoad);
         Assert.Single(element.InitialOptions!);
@@ -61,7 +61,8 @@ public class CheckboxesElementTests
     [Fact]
     public void InitialOptions_ThrowsWhenNotInOptions()
     {
-        Assert.Throws<ArgumentException>(() => new CheckboxesElement([TextOption("a")], initialOptions: [TextOption("b")]));
+        Assert.Throws<ArgumentException>(() =>
+            new CheckboxesElement([TextOption("a")], initialOptions: [TextOption("b")]));
     }
 
     [Fact]
@@ -69,10 +70,12 @@ public class CheckboxesElementTests
     {
         var initialOptions = Enumerable.Range(0, 10).Select(_ => TextOption("a")).ToList();
 
-        Assert.Equal(10, new CheckboxesElement([TextOption("a")], initialOptions: initialOptions).InitialOptions!.Count);
+        Assert.Equal(10,
+            new CheckboxesElement([TextOption("a")], initialOptions: initialOptions).InitialOptions!.Count);
 
         initialOptions.Add(TextOption("a"));
-        Assert.Throws<ArgumentException>(() => new CheckboxesElement([TextOption("a")], initialOptions: initialOptions));
+        Assert.Throws<ArgumentException>(() =>
+            new CheckboxesElement([TextOption("a")], initialOptions: initialOptions));
     }
 
     [Fact]
@@ -84,19 +87,24 @@ public class CheckboxesElementTests
     }
 
     [Fact]
-    public void Options_SetterRevalidatesInitialOptions()
+    public void Options_InitializerRevalidatesInitialOptions()
     {
         var original = new List<TextOptionObject> { TextOption("a"), TextOption("b") };
-        var element = new CheckboxesElement(original, initialOptions: [original[0]]);
 
-        Assert.Throws<ArgumentException>(() => element.Options = [TextOption("c")]);
-        Assert.Same(original, element.Options);
+        Assert.Throws<ArgumentException>(() =>
+            new CheckboxesElement(original, initialOptions: [original[0]]) { Options = [TextOption("c")] });
 
-        element.Options = [TextOption("a"), TextOption("c")];
-        Assert.Equal(2, element.Options.Count);
+        var replaced = new CheckboxesElement(original, initialOptions: [original[0]])
+        {
+            Options = [TextOption("a"), TextOption("c")]
+        };
+        Assert.Equal(2, replaced.Options.Count);
 
-        element.InitialOptions = null;
-        element.Options = [TextOption("d")];
-        Assert.Single(element.Options);
+        var cleared = new CheckboxesElement(original, initialOptions: [original[0]])
+        {
+            InitialOptions = null,
+            Options = [TextOption("d")]
+        };
+        Assert.Single(cleared.Options);
     }
 }

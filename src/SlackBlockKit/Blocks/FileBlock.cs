@@ -21,13 +21,13 @@ public class FileBlock : Block, IMessageBlock
     public string ExternalId
     {
         get;
-        set => field = ThrowIfNull(value);
+        init => field = ThrowIfNull(value);
     }
 
     [JsonPropertyName("source")]
     public string Source
     {
         get;
-        set => field = ThrowIfNull(value);
+        init => field = ThrowIfNull(value);
     }
 }

@@ -12,7 +12,7 @@ public class ModalSurfaceTests
             "callback", "metadata", true, false, "external", true);
 
         Assert.Same(title, modal.Title);
-        Assert.Same(blocks, modal.Blocks);
+        Assert.Equal(blocks, modal.Blocks);
         Assert.Equal("Submit", modal.Submit!.Text);
         Assert.Equal("Close", modal.Close!.Text);
         Assert.Equal("callback", modal.CallbackId);
@@ -67,7 +67,8 @@ public class ModalSurfaceTests
     public void Blocks_ThrowsWhenNullOrTooMany()
     {
         Assert.Throws<ArgumentNullException>(() => new ModalSurface("Title", null!));
-        Assert.NotNull(new ModalSurface("Title", Enumerable.Range(0, 100).Select(_ => (IModalBlock)new DividerBlock()).ToList()));
+        Assert.NotNull(new ModalSurface("Title",
+            Enumerable.Range(0, 100).Select(_ => (IModalBlock)new DividerBlock()).ToList()));
         Assert.Throws<ArgumentException>(() =>
             new ModalSurface("Title", Enumerable.Range(0, 101).Select(_ => (IModalBlock)new DividerBlock()).ToList()));
     }

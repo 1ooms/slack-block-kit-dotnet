@@ -18,7 +18,7 @@ public static class BlockKit
         return new ActionsBlock(elements);
     }
 
-    public static ActionsBlock Actions(List<IActionsElement> elements, string? blockId = null)
+    public static ActionsBlock Actions(IReadOnlyList<IActionsElement> elements, string? blockId = null)
     {
         return new ActionsBlock(elements, blockId);
     }
@@ -30,7 +30,7 @@ public static class BlockKit
 
     public static CardBlock Card(TextObject? title = null, TextObject? subtitle = null, TextObject? body = null,
         TextObject? subtext = null, ImageElement? heroImage = null, ImageElement? icon = null,
-        SlackIconObject? slackIcon = null, List<ButtonElement>? actions = null, string? blockId = null)
+        SlackIconObject? slackIcon = null, IReadOnlyList<ButtonElement>? actions = null, string? blockId = null)
     {
         return new CardBlock(title, subtitle, body, subtext, heroImage, icon, slackIcon, actions, blockId);
     }
@@ -40,12 +40,12 @@ public static class BlockKit
         return new CarouselBlock(cards);
     }
 
-    public static CarouselBlock Carousel(List<CardBlock> cards, string? blockId = null)
+    public static CarouselBlock Carousel(IReadOnlyList<CardBlock> cards, string? blockId = null)
     {
         return new CarouselBlock(cards, blockId);
     }
 
-    public static ContainerBlock Container(List<Block> childBlocks, PlainTextObject? title = null,
+    public static ContainerBlock Container(IReadOnlyList<Block> childBlocks, PlainTextObject? title = null,
         TextObject? subtitle = null, string? blockId = null, ContainerWidth? width = null, ImageElement? icon = null,
         bool? isCollapsible = null, bool? defaultCollapsed = null, bool? hasHeaderDivider = null)
     {
@@ -58,7 +58,7 @@ public static class BlockKit
         return new ContextBlock(elements);
     }
 
-    public static ContextBlock Context(List<IContextElement> elements, string? blockId = null)
+    public static ContextBlock Context(IReadOnlyList<IContextElement> elements, string? blockId = null)
     {
         return new ContextBlock(elements, blockId);
     }
@@ -68,12 +68,14 @@ public static class BlockKit
         return new ContextActionsBlock(elements);
     }
 
-    public static ContextActionsBlock ContextActions(List<IContextActionsElement> elements, string? blockId = null)
+    public static ContextActionsBlock ContextActions(IReadOnlyList<IContextActionsElement> elements,
+        string? blockId = null)
     {
         return new ContextActionsBlock(elements, blockId);
     }
 
-    public static DataTableBlock DataTable(string caption, List<List<IDataTableCell>> rows, int? pageSize = null,
+    public static DataTableBlock DataTable(string caption, IReadOnlyList<IReadOnlyList<IDataTableCell>> rows,
+        int? pageSize = null,
         int? rowHeaderColumnIndex = null, string? blockId = null)
     {
         return new DataTableBlock(caption, rows, pageSize, rowHeaderColumnIndex, blockId);
@@ -120,7 +122,7 @@ public static class BlockKit
         return new PlanBlock(title, tasks);
     }
 
-    public static PlanBlock Plan(string title, List<TaskCardBlock> tasks, string? blockId = null)
+    public static PlanBlock Plan(string title, IReadOnlyList<TaskCardBlock> tasks, string? blockId = null)
     {
         return new PlanBlock(title, tasks, blockId);
     }
@@ -130,7 +132,7 @@ public static class BlockKit
         return new RichTextBlock(elements.ToList());
     }
 
-    public static RichTextBlock RichText(List<RichTextElement> elements, string? blockId = null)
+    public static RichTextBlock RichText(IReadOnlyList<RichTextElement> elements, string? blockId = null)
     {
         return new RichTextBlock(elements, blockId);
     }
@@ -140,20 +142,21 @@ public static class BlockKit
         return new SectionBlock(markdownText, accessory, blockId);
     }
 
-    public static SectionBlock Section(TextObject text, List<TextObject>? fields = null,
+    public static SectionBlock Section(TextObject text, IReadOnlyList<TextObject>? fields = null,
         ISectionElement? accessory = null, string? blockId = null)
     {
         return new SectionBlock(text, fields, accessory, null, blockId);
     }
 
-    public static TableBlock Table(List<List<ITableCell>> rows, List<TableBlock.ColumnSetting>? columnSettings = null,
+    public static TableBlock Table(IReadOnlyList<IReadOnlyList<ITableCell>> rows,
+        IReadOnlyList<TableBlock.ColumnSetting>? columnSettings = null,
         string? blockId = null)
     {
         return new TableBlock(rows, columnSettings, blockId);
     }
 
     public static TaskCardBlock TaskCard(string taskId, string title, TaskCardStatus status,
-        RichTextBlock? details = null, RichTextBlock? output = null, List<UrlSourceElement>? sources = null,
+        RichTextBlock? details = null, RichTextBlock? output = null, IReadOnlyList<UrlSourceElement>? sources = null,
         SlackIcon? icon = null, bool? hideTitle = null, string? blockId = null)
     {
         return new TaskCardBlock(taskId, title, status, details, output, sources, icon, hideTitle, blockId);

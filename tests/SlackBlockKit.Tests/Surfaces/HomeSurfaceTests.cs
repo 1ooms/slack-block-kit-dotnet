@@ -9,7 +9,7 @@ public class HomeSurfaceTests
 
         var home = new HomeSurface(blocks, "metadata", "callback", "external");
 
-        Assert.Same(blocks, home.Blocks);
+        Assert.Equal(blocks, home.Blocks);
         Assert.Equal("metadata", home.PrivateMetadata);
         Assert.Equal("callback", home.CallbackId);
         Assert.Equal("external", home.ExternalId);

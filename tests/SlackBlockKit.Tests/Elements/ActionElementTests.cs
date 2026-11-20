@@ -2,11 +2,6 @@ namespace SlackBlockKit.Tests.Elements;
 
 public class ActionElementTests
 {
-    private class TestActionElement : ActionElement
-    {
-        public override string Type => "test";
-    }
-
     [Fact]
     public void ActionId_DefaultsToNull()
     {
@@ -28,16 +23,6 @@ public class ActionElementTests
     }
 
     [Fact]
-    public void ActionId_CanBeResetToNull()
-    {
-        var element = new TestActionElement { ActionId = "action" };
-
-        element.ActionId = null;
-
-        Assert.Null(element.ActionId);
-    }
-
-    [Fact]
     public void ActionId_SerializesAsSnakeCase()
     {
         var json = ToJson(new ButtonElement("Click", "my_action"));
@@ -49,5 +34,10 @@ public class ActionElementTests
     public void ActionId_OmittedWhenNull()
     {
         AssertNoProperty(ToJson(new ButtonElement("Click")), "action_id");
+    }
+
+    private class TestActionElement : ActionElement
+    {
+        public override string Type => "test";
     }
 }

@@ -12,7 +12,7 @@ public class RadioButtonGroupElement : ActionElement, IActionsElement, IInputEle
     private const int MaxOptions = 10;
 
     public RadioButtonGroupElement(
-        List<TextOptionObject> options,
+        IReadOnlyList<TextOptionObject> options,
         string? actionId = null,
         TextOptionObject? initialOption = null,
         ConfirmationDialogObject? confirm = null,
@@ -28,11 +28,12 @@ public class RadioButtonGroupElement : ActionElement, IActionsElement, IInputEle
     public override string Type => "radio_buttons";
 
     [JsonPropertyName("options")]
-    public List<TextOptionObject> Options
+    public IReadOnlyList<TextOptionObject> Options
     {
         get;
-        set
+        init
         {
+            value = Freeze(value);
             ThrowIfNullOrEmptyOrExceedsCount(value, MaxOptions);
             ValidateInitialOption(value, InitialOption);
             field = value;
@@ -44,7 +45,7 @@ public class RadioButtonGroupElement : ActionElement, IActionsElement, IInputEle
     public TextOptionObject? InitialOption
     {
         get;
-        set
+        init
         {
             ValidateInitialOption(Options, value);
             field = value;
@@ -53,13 +54,13 @@ public class RadioButtonGroupElement : ActionElement, IActionsElement, IInputEle
 
     [JsonPropertyName("confirm")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public ConfirmationDialogObject? Confirm { get; set; }
+    public ConfirmationDialogObject? Confirm { get; init; }
 
     [JsonPropertyName("focus_on_load")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public bool? FocusOnLoad { get; set; }
+    public bool? FocusOnLoad { get; init; }
 
-    private static void ValidateInitialOption(List<TextOptionObject> options, TextOptionObject? initialOption)
+    private static void ValidateInitialOption(IReadOnlyList<TextOptionObject> options, TextOptionObject? initialOption)
     {
         if (initialOption != null && !options.Any(option => OptionValidation.OptionMatches(option, initialOption)))
             throw new ArgumentException("InitialOption must be present in Options.", nameof(InitialOption));

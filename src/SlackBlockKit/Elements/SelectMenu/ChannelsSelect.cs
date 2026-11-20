@@ -27,9 +27,9 @@ public class ChannelsSelect : SelectMenuBase
 
     [JsonPropertyName("initial_channel")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public string? InitialChannel { get; set; }
+    public string? InitialChannel { get; init; }
 
     [JsonPropertyName("response_url_enabled")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public bool? ResponseUrlEnabled { get; set; }
+    public bool? ResponseUrlEnabled { get; init; }
 }

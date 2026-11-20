@@ -17,16 +17,16 @@ public enum TriggerActions
 /// <seealso href="https://docs.slack.dev/reference/block-kit/composition-objects/dispatch-action-configuration">Slack Dispatch Action Configuration Documentation</seealso>
 public class DispatchActionConfigurationObject : CompositionObject
 {
-    public DispatchActionConfigurationObject(List<TriggerActions> triggerActionsOn)
+    public DispatchActionConfigurationObject(IReadOnlyList<TriggerActions> triggerActionsOn)
     {
         TriggerActionsOn = triggerActionsOn;
     }
 
     [JsonPropertyName("trigger_actions_on")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public List<TriggerActions> TriggerActionsOn
+    public IReadOnlyList<TriggerActions> TriggerActionsOn
     {
         get;
-        set => field = ThrowIfNullOrEmpty(value);
+        init => field = ThrowIfNullOrEmpty(Freeze(value));
     }
 }

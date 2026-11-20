@@ -27,7 +27,7 @@ public class SalesforceDataFieldElement : Element, IRichTextSubElement
     public string SalesforceRecordId
     {
         get;
-        set => field = ThrowIfNull(value);
+        init => field = ThrowIfNull(value);
     }
 
     [JsonPropertyName("salesforce_field_label")]
@@ -35,7 +35,7 @@ public class SalesforceDataFieldElement : Element, IRichTextSubElement
     public string? SalesforceFieldLabel
     {
         get;
-        set => field = ThrowIfEmpty(value);
+        init => field = ThrowIfEmpty(value);
     }
 
     [JsonPropertyName("salesforce_field_api_name")]
@@ -43,16 +43,16 @@ public class SalesforceDataFieldElement : Element, IRichTextSubElement
     public string? SalesforceFieldApiName
     {
         get;
-        set => field = ThrowIfEmpty(value);
+        init => field = ThrowIfEmpty(value);
     }
 
     [JsonPropertyName("salesforce_include_field_label")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public bool? SalesforceIncludeFieldLabel { get; set; }
+    public bool? SalesforceIncludeFieldLabel { get; init; }
 
     [JsonPropertyName("style")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public RichTextStyle? Style { get; set; }
+    public RichTextStyle? Style { get; init; }
 
     public override string Type => "salesforce_data_field";
 }

@@ -27,13 +27,13 @@ public class ExternalSelect : SelectMenuBase
 
     [JsonPropertyName("initial_option")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public PlainTextOptionObject? InitialOption { get; set; }
+    public PlainTextOptionObject? InitialOption { get; init; }
 
     [JsonPropertyName("min_query_length")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public int? MinQueryLength
     {
         get;
-        set => field = ThrowIfNegative(value);
+        init => field = ThrowIfNegative(value);
     }
 }

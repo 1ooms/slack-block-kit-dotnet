@@ -19,7 +19,7 @@ public class RichTextListElement : RichTextElement
 
     [JsonConstructor]
     public RichTextListElement(
-        List<RichTextSectionElement> elements,
+        IReadOnlyList<RichTextSectionElement> elements,
         RichTextListStyle style = RichTextListStyle.Bullet,
         int? indent = null,
         int? offset = null,
@@ -43,13 +43,13 @@ public class RichTextListElement : RichTextElement
     }
 
 
-    [JsonPropertyName("style")] public RichTextListStyle Style { get; set; }
+    [JsonPropertyName("style")] public RichTextListStyle Style { get; init; }
 
     [JsonPropertyName("elements")]
-    public List<RichTextSectionElement> Elements
+    public IReadOnlyList<RichTextSectionElement> Elements
     {
         get;
-        set => field = ThrowIfNull(value);
+        init => field = ThrowIfNull(Freeze(value));
     }
 
     /// <remarks>
@@ -60,7 +60,7 @@ public class RichTextListElement : RichTextElement
     public int? Indent
     {
         get;
-        set => field = ThrowIfNotBetween(value, MinIndent, MaxIndent);
+        init => field = ThrowIfNotBetween(value, MinIndent, MaxIndent);
     }
 
     /// <remarks>
@@ -72,10 +72,10 @@ public class RichTextListElement : RichTextElement
     public int? Offset
     {
         get;
-        set => field = ThrowIfNegative(value);
+        init => field = ThrowIfNegative(value);
     }
 
-    [JsonIgnore] public bool? Border { get; set; }
+    [JsonIgnore] public bool? Border { get; init; }
 
     /// <summary>
     /// <see cref="Border"/> as <c>0</c> or <c>1</c>, which is how Slack represents it.
@@ -86,7 +86,7 @@ public class RichTextListElement : RichTextElement
     internal int? BorderInt
     {
         get => Border.HasValue ? Convert.ToInt32(Border.Value) : null;
-        set => Border = value.HasValue ? Convert.ToBoolean(value.Value) : null;
+        init => Border = value.HasValue ? Convert.ToBoolean(value.Value) : null;
     }
 
     public override string Type => "rich_text_list";

@@ -11,7 +11,7 @@ public class RichTextListElementTests
 
         var list = new RichTextListElement(items, RichTextListStyle.Ordered, 1, 2, true);
 
-        Assert.Same(items, list.Elements);
+        Assert.Equal(items, list.Elements);
         Assert.Equal(RichTextListStyle.Ordered, list.Style);
         Assert.Equal(1, list.Indent);
         Assert.Equal(2, list.Offset);
@@ -90,7 +90,6 @@ public class RichTextListElementTests
     public void Indent_ThrowsWhenOutsideZeroToEight(int value)
     {
         Assert.Throws<ArgumentException>(() => new RichTextListElement([Item("a")], indent: value));
-        Assert.Throws<ArgumentException>(() => new RichTextListElement(Item("a")).Indent = value);
     }
 
     [Theory]
@@ -107,7 +106,6 @@ public class RichTextListElementTests
     public void Offset_ThrowsWhenNegative()
     {
         Assert.Throws<ArgumentException>(() => new RichTextListElement([Item("a")], offset: -1));
-        Assert.Throws<ArgumentException>(() => new RichTextListElement(Item("a")).Offset = -1);
     }
 
     [Fact]

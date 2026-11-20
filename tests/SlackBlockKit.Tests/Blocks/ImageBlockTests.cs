@@ -134,18 +134,16 @@ public class ImageBlockTests
     }
 
     [Fact]
-    public void Setters_AllowClearingOneImageSourceWhenTheOtherRemains()
+    public void Initializer_AllowsClearingOneImageSourceWhenTheOtherRemains()
     {
-        var block = ImageBlock.FromImageUrl("alt", Url);
-
-        Assert.Throws<ArgumentException>(() => block.ImageUrl = null);
-
-        block.SlackFile = SlackFileObject.FromId("F0123ABCD");
-        block.ImageUrl = null;
+        var block = new ImageBlock("alt", Url)
+        {
+            SlackFile = SlackFileObject.FromId("F0123ABCD"),
+            ImageUrl = null
+        };
 
         Assert.Null(block.ImageUrl);
         Assert.NotNull(block.SlackFile);
-        Assert.Throws<ArgumentException>(() => block.SlackFile = null);
     }
 
     [Fact]

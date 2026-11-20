@@ -49,16 +49,16 @@ public class PlainTextInputElement : ActionElement, IInputElement
     public PlainTextObject? Placeholder
     {
         get;
-        set => field = ThrowIfExceedsLength(value, MaxPlaceholderLength);
+        init => field = ThrowIfExceedsLength(value, MaxPlaceholderLength);
     }
 
     [JsonPropertyName("initial_value")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public string? InitialValue { get; set; }
+    public string? InitialValue { get; init; }
 
     [JsonPropertyName("multiline")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public bool? Multiline { get; set; }
+    public bool? Multiline { get; init; }
 
     /// <remarks>
     /// Deliberately not validated against <see cref="MaxLength"/>:
@@ -69,7 +69,7 @@ public class PlainTextInputElement : ActionElement, IInputElement
     public int? MinLength
     {
         get;
-        set
+        init
         {
             if (value < MinMinLength || value > MaxMinLength)
                 throw new ArgumentException($"MinLength must be between {MinMinLength} and {MaxMinLength}.",
@@ -93,7 +93,7 @@ public class PlainTextInputElement : ActionElement, IInputElement
     public int? MaxLength
     {
         get;
-        set
+        init
         {
             if (value < MinMaxLength || value > MaxMaxLength)
                 throw new ArgumentException($"MaxLength must be between {MinMaxLength} and {MaxMaxLength}.",
@@ -104,9 +104,9 @@ public class PlainTextInputElement : ActionElement, IInputElement
 
     [JsonPropertyName("dispatch_action_config")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public DispatchActionConfigurationObject? DispatchActionConfig { get; set; }
+    public DispatchActionConfigurationObject? DispatchActionConfig { get; init; }
 
     [JsonPropertyName("focus_on_load")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public bool? FocusOnLoad { get; set; }
+    public bool? FocusOnLoad { get; init; }
 }

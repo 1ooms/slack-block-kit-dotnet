@@ -48,7 +48,6 @@ public class WorkflowObjectTests
     public void Trigger_ThrowsWhenNull()
     {
         Assert.Throws<ArgumentNullException>(() => new WorkflowObject((TriggerObject)null!));
-        Assert.Throws<ArgumentNullException>(() => new WorkflowObject(Url).Trigger = null!);
     }
 
     [Fact]

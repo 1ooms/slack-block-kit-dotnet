@@ -16,8 +16,8 @@ public class TableBlockTests
 
         var block = new TableBlock(rows, settings, "table_1");
 
-        Assert.Same(rows, block.Rows);
-        Assert.Same(settings, block.ColumnSettings);
+        Assert.Equal(rows, block.Rows);
+        Assert.Equal(settings, block.ColumnSettings);
         Assert.Equal("table_1", block.BlockId);
         Assert.Equal("table", block.Type);
     }
@@ -66,9 +66,6 @@ public class TableBlockTests
     public void Rows_AcceptsZeroRows()
     {
         var block = new TableBlock([]);
-        Assert.Empty(block.Rows);
-
-        block.Rows = [];
         Assert.Empty(block.Rows);
 
         AssertProperties(ToJson(block), "type", "rows");

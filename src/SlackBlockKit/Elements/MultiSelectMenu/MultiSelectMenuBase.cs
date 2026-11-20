@@ -29,7 +29,7 @@ public abstract class MultiSelectMenuBase : ActionElement, IActionsElement, IInp
     public PlainTextObject? Placeholder
     {
         get;
-        set => field = ThrowIfExceedsLength(value, MaxPlaceholderLength);
+        init => field = ThrowIfExceedsLength(value, MaxPlaceholderLength);
     }
 
     [JsonPropertyName("max_selected_items")]
@@ -37,7 +37,7 @@ public abstract class MultiSelectMenuBase : ActionElement, IActionsElement, IInp
     public int? MaxSelectedItems
     {
         get;
-        set
+        init
         {
             ThrowIfNotPositive(value);
             ValidateInitialSelectionCount(InitialSelectionCount, value);
@@ -47,7 +47,7 @@ public abstract class MultiSelectMenuBase : ActionElement, IActionsElement, IInp
 
     [JsonPropertyName("confirm")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public ConfirmationDialogObject? Confirm { get; set; }
+    public ConfirmationDialogObject? Confirm { get; init; }
 
     protected virtual int? InitialSelectionCount => null;
 

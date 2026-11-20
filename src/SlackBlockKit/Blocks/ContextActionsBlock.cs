@@ -12,7 +12,7 @@ public class ContextActionsBlock : Block, IMessageBlock
     private const int MaxElements = 5;
 
     [JsonConstructor]
-    public ContextActionsBlock(List<IContextActionsElement> elements, string? blockId = null)
+    public ContextActionsBlock(IReadOnlyList<IContextActionsElement> elements, string? blockId = null)
     {
         Elements = elements;
         BlockId = blockId;
@@ -26,9 +26,9 @@ public class ContextActionsBlock : Block, IMessageBlock
     public override string Type => "context_actions";
 
     [JsonPropertyName("elements")]
-    public List<IContextActionsElement> Elements
+    public IReadOnlyList<IContextActionsElement> Elements
     {
         get;
-        set => field = ThrowIfNullOrEmptyOrExceedsCount(value, MaxElements);
+        init => field = ThrowIfNullOrEmptyOrExceedsCount(Freeze(value), MaxElements);
     }
 }

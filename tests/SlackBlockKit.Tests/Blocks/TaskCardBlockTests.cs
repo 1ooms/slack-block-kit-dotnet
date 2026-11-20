@@ -17,7 +17,7 @@ public class TaskCardBlockTests
         Assert.Equal(TaskCardStatus.Complete, block.Status);
         Assert.Same(details, block.Details);
         Assert.Same(output, block.Output);
-        Assert.Same(sources, block.Sources);
+        Assert.Equal(sources, block.Sources);
         Assert.Equal(SlackIcon.Check, block.Icon);
         Assert.True(block.HideTitle);
         Assert.Equal("task_1", block.BlockId);

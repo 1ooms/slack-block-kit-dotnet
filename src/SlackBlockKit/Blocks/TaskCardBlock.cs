@@ -16,7 +16,7 @@ public class TaskCardBlock : Block, IMessageBlock
         TaskCardStatus status,
         RichTextBlock? details = null,
         RichTextBlock? output = null,
-        List<UrlSourceElement>? sources = null,
+        IReadOnlyList<UrlSourceElement>? sources = null,
         SlackIcon? icon = null,
         bool? hideTitle = null,
         string? blockId = null)
@@ -38,38 +38,42 @@ public class TaskCardBlock : Block, IMessageBlock
     public string TaskId
     {
         get;
-        set => field = ThrowIfNull(value);
+        init => field = ThrowIfNull(value);
     }
 
     [JsonPropertyName("title")]
     public string Title
     {
         get;
-        set => field = ThrowIfNull(value);
+        init => field = ThrowIfNull(value);
     }
 
-    [JsonPropertyName("status")] public TaskCardStatus Status { get; set; }
+    [JsonPropertyName("status")] public TaskCardStatus Status { get; init; }
 
     [JsonPropertyName("details")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public RichTextBlock? Details { get; set; }
+    public RichTextBlock? Details { get; init; }
 
     [JsonPropertyName("output")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public RichTextBlock? Output { get; set; }
+    public RichTextBlock? Output { get; init; }
 
     [JsonPropertyName("sources")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public List<UrlSourceElement>? Sources { get; set; }
+    public IReadOnlyList<UrlSourceElement>? Sources
+    {
+        get;
+        init => field = Freeze(value);
+    }
 
     [JsonPropertyName("icon")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonConverter(typeof(SlackIconConverter))]
-    public SlackIcon? Icon { get; set; }
+    public SlackIcon? Icon { get; init; }
 
     [JsonPropertyName("hide_title")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public bool? HideTitle { get; set; }
+    public bool? HideTitle { get; init; }
 }
 
 /// <summary>

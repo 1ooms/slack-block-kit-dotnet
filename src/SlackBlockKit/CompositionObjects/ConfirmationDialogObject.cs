@@ -52,31 +52,31 @@ public class ConfirmationDialogObject : CompositionObject
     public PlainTextObject Title
     {
         get;
-        set => field = ThrowIfNullOrExceedsLength(value, MaxTitleLength);
+        init => field = ThrowIfNullOrExceedsLength(value, MaxTitleLength);
     }
 
     [JsonPropertyName("text")]
     public TextObject Text
     {
         get;
-        set => field = ThrowIfNullOrExceedsLength(value, MaxTextLength);
+        init => field = ThrowIfNullOrExceedsLength(value, MaxTextLength);
     }
 
     [JsonPropertyName("confirm")]
     public PlainTextObject Confirm
     {
         get;
-        set => field = ThrowIfNullOrExceedsLength(value, MaxButtonTextLength);
+        init => field = ThrowIfNullOrExceedsLength(value, MaxButtonTextLength);
     }
 
     [JsonPropertyName("deny")]
     public PlainTextObject Deny
     {
         get;
-        set => field = ThrowIfNullOrExceedsLength(value, MaxButtonTextLength);
+        init => field = ThrowIfNullOrExceedsLength(value, MaxButtonTextLength);
     }
 
     [JsonPropertyName("style")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public ConfirmationDialogStyle? Style { get; set; }
+    public ConfirmationDialogStyle? Style { get; init; }
 }

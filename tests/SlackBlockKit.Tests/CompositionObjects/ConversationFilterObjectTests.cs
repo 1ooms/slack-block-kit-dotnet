@@ -63,17 +63,11 @@ public class ConversationFilterObjectTests
     }
 
     [Fact]
-    public void Setters_AllowClearingAFilterWhenAnotherRemains()
+    public void Initializer_AllowsClearingAFilterWhenAnotherRemains()
     {
-        var filter = new ConversationFilterObject([ConversationType.Im]);
-
-        Assert.Throws<ArgumentException>(() => filter.Include = null);
-
-        filter.ExcludeBotUsers = true;
-        filter.Include = null;
+        var filter = new ConversationFilterObject([ConversationType.Im]) { ExcludeBotUsers = true, Include = null };
 
         Assert.Null(filter.Include);
         Assert.True(filter.ExcludeBotUsers);
-        Assert.Throws<ArgumentException>(() => filter.ExcludeBotUsers = null);
     }
 }

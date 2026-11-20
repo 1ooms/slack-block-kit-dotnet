@@ -23,14 +23,14 @@ public class DataVisualizationBlock : Block, IMessageBlock, IHomeBlock
     public string Title
     {
         get;
-        set => field = ThrowIfNullOrEmptyOrExceedsLength(value, MaxTitleLength);
+        init => field = ThrowIfNullOrEmptyOrExceedsLength(value, MaxTitleLength);
     }
 
     [JsonPropertyName("chart")]
     public Chart Chart
     {
         get;
-        set => field = ThrowIfNull(value);
+        init => field = ThrowIfNull(value);
     }
 }
 
@@ -54,12 +54,17 @@ public abstract class Chart
 /// <seealso href="https://docs.slack.dev/reference/block-kit/blocks/data-visualization-block#pie">Slack Data Visualization Block Documentation</seealso>
 public class PieChart : Chart
 {
-    public PieChart(List<ChartSegment> segments)
+    public PieChart(IReadOnlyList<ChartSegment> segments)
     {
         Segments = segments;
     }
 
-    [JsonPropertyName("segments")] public List<ChartSegment> Segments { get; set; } = [];
+    [JsonPropertyName("segments")]
+    public IReadOnlyList<ChartSegment> Segments
+    {
+        get;
+        init => field = Freeze(value);
+    }
 
     public override string Type => "pie";
 }
@@ -70,18 +75,19 @@ public class PieChart : Chart
 /// <seealso href="https://docs.slack.dev/reference/block-kit/blocks/data-visualization-block">Slack Data Visualization Block Documentation</seealso>
 public abstract class SeriesChart : Chart
 {
-    protected SeriesChart(List<ChartDataSeries> series, ChartAxisConfig axisConfig)
+    protected SeriesChart(IReadOnlyList<ChartDataSeries> series, ChartAxisConfig axisConfig)
     {
         Series = series;
         AxisConfig = axisConfig;
     }
 
     [JsonPropertyName("series")]
-    public List<ChartDataSeries> Series
+    public IReadOnlyList<ChartDataSeries> Series
     {
         get;
-        set
+        init
         {
+            value = Freeze(value);
             ThrowIfNull(value);
             ValidateCategories(value, AxisConfig);
             field = value;
@@ -92,7 +98,7 @@ public abstract class SeriesChart : Chart
     public ChartAxisConfig AxisConfig
     {
         get;
-        set
+        init
         {
             ThrowIfNull(value);
             ValidateCategories(Series, value);
@@ -100,7 +106,7 @@ public abstract class SeriesChart : Chart
         }
     }
 
-    private static void ValidateCategories(List<ChartDataSeries>? series, ChartAxisConfig? axisConfig)
+    private static void ValidateCategories(IReadOnlyList<ChartDataSeries>? series, ChartAxisConfig? axisConfig)
     {
         // Skipped while the constructor is still assigning the first of the two properties.
         if (series == null || axisConfig == null) return;
@@ -140,7 +146,7 @@ public abstract class SeriesChart : Chart
 /// <seealso href="https://docs.slack.dev/reference/block-kit/blocks/data-visualization-block#bar">Slack Data Visualization Block Documentation</seealso>
 public class BarChart : SeriesChart
 {
-    public BarChart(List<ChartDataSeries> series, ChartAxisConfig axisConfig) : base(series, axisConfig)
+    public BarChart(IReadOnlyList<ChartDataSeries> series, ChartAxisConfig axisConfig) : base(series, axisConfig)
     {
     }
 
@@ -153,7 +159,7 @@ public class BarChart : SeriesChart
 /// <seealso href="https://docs.slack.dev/reference/block-kit/blocks/data-visualization-block#area">Slack Data Visualization Block Documentation</seealso>
 public class AreaChart : SeriesChart
 {
-    public AreaChart(List<ChartDataSeries> series, ChartAxisConfig axisConfig) : base(series, axisConfig)
+    public AreaChart(IReadOnlyList<ChartDataSeries> series, ChartAxisConfig axisConfig) : base(series, axisConfig)
     {
     }
 
@@ -166,7 +172,7 @@ public class AreaChart : SeriesChart
 /// <seealso href="https://docs.slack.dev/reference/block-kit/blocks/data-visualization-block#line">Slack Data Visualization Block Documentation</seealso>
 public class LineChart : SeriesChart
 {
-    public LineChart(List<ChartDataSeries> series, ChartAxisConfig axisConfig) : base(series, axisConfig)
+    public LineChart(IReadOnlyList<ChartDataSeries> series, ChartAxisConfig axisConfig) : base(series, axisConfig)
     {
     }
 
@@ -185,7 +191,7 @@ public class ChartSegment
         Value = value;
     }
 
-    [JsonPropertyName("label")] public string Label { get; set; }
+    [JsonPropertyName("label")] public string Label { get; init; }
 
     /// <remarks>
     /// Must be zero or positive: a pie chart segment can't have a negative size.
@@ -194,7 +200,7 @@ public class ChartSegment
     public double Value
     {
         get;
-        set
+        init
         {
             ThrowIfNegative(value);
             field = value;
@@ -210,7 +216,7 @@ public class ChartDataSeries
 {
     private const int MaxDataPoints = 20;
 
-    public ChartDataSeries(string name, List<ChartDataPoint> data)
+    public ChartDataSeries(string name, IReadOnlyList<ChartDataPoint> data)
     {
         Name = name;
         Data = data;
@@ -220,14 +226,14 @@ public class ChartDataSeries
     public string Name
     {
         get;
-        set => field = ThrowIfNull(value);
+        init => field = ThrowIfNull(value);
     }
 
     [JsonPropertyName("data")]
-    public List<ChartDataPoint> Data
+    public IReadOnlyList<ChartDataPoint> Data
     {
         get;
-        set => field = ThrowIfNullOrEmptyOrExceedsCount(value, MaxDataPoints);
+        init => field = ThrowIfNullOrEmptyOrExceedsCount(Freeze(value), MaxDataPoints);
     }
 }
 
@@ -245,10 +251,10 @@ public class ChartDataPoint
     public string Label
     {
         get;
-        set => field = ThrowIfNullOrEmptyOrExceedsLength(value, MaxLabelLength);
+        init => field = ThrowIfNullOrEmptyOrExceedsLength(value, MaxLabelLength);
     }
 
-    [JsonPropertyName("value")] public double Value { get; set; }
+    [JsonPropertyName("value")] public double Value { get; init; }
 }
 
 /// <summary>
@@ -259,7 +265,7 @@ public class ChartAxisConfig
 {
     private const int MaxLabelLength = 50;
 
-    public ChartAxisConfig(List<string> categories, string? xTitle = null, string? yTitle = null)
+    public ChartAxisConfig(IReadOnlyList<string> categories, string? xTitle = null, string? yTitle = null)
     {
         Categories = categories;
         XTitle = xTitle;
@@ -267,11 +273,12 @@ public class ChartAxisConfig
     }
 
     [JsonPropertyName("categories")]
-    public List<string> Categories
+    public IReadOnlyList<string> Categories
     {
         get;
-        set
+        init
         {
+            value = Freeze(value);
             ThrowIfNullOrEmpty(value);
 
             var seen = new HashSet<string>();
@@ -289,7 +296,7 @@ public class ChartAxisConfig
     public string? XTitle
     {
         get;
-        set => field = ThrowIfExceedsLength(value, MaxLabelLength);
+        init => field = ThrowIfExceedsLength(value, MaxLabelLength);
     }
 
     [JsonPropertyName("y_title")]
@@ -297,6 +304,6 @@ public class ChartAxisConfig
     public string? YTitle
     {
         get;
-        set => field = ThrowIfExceedsLength(value, MaxLabelLength);
+        init => field = ThrowIfExceedsLength(value, MaxLabelLength);
     }
 }

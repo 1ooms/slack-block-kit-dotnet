@@ -38,7 +38,7 @@ public abstract class Block
     public string? BlockId
     {
         get;
-        set => field = ThrowIfExceedsLength(value, MaxBlockIdLength);
+        init => field = ThrowIfExceedsLength(value, MaxBlockIdLength);
     }
 
     [JsonIgnore] public abstract string Type { get; }

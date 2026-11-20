@@ -120,10 +120,5 @@ public class PlainTextInputElementTests
 
         var initialTooLong = new PlainTextInputElement(initialValue: "too long", maxLength: 3);
         Assert.Equal("too long", initialTooLong.InitialValue);
-
-        var viaSetters = new PlainTextInputElement(maxLength: 3);
-        viaSetters.MinLength = 10;
-        viaSetters.InitialValue = "too long";
-        Assert.Equal(10, viaSetters.MinLength);
     }
 }

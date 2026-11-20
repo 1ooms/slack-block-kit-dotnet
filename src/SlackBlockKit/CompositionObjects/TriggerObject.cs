@@ -11,7 +11,7 @@ public class TriggerObject : CompositionObject
     private const int MaxParameters = 10;
 
     [JsonConstructor]
-    public TriggerObject(string url, List<CustomizableInputParameter>? customizableInputParameters = null)
+    public TriggerObject(string url, IReadOnlyList<CustomizableInputParameter>? customizableInputParameters = null)
     {
         Url = url;
         CustomizableInputParameters = customizableInputParameters;
@@ -26,15 +26,15 @@ public class TriggerObject : CompositionObject
     public string Url
     {
         get;
-        set => field = ThrowIfNullOrEmpty(value);
+        init => field = ThrowIfNullOrEmpty(value);
     }
 
     [JsonPropertyName("customizable_input_parameters")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public List<CustomizableInputParameter>? CustomizableInputParameters
+    public IReadOnlyList<CustomizableInputParameter>? CustomizableInputParameters
     {
         get;
-        set => field = ThrowIfEmptyOrExceedsCount(value, MaxParameters);
+        init => field = ThrowIfEmptyOrExceedsCount(Freeze(value), MaxParameters);
     }
 }
 
@@ -53,13 +53,13 @@ public class CustomizableInputParameter
     public string Name
     {
         get;
-        set => field = ThrowIfNullOrEmpty(value);
+        init => field = ThrowIfNullOrEmpty(value);
     }
 
     [JsonPropertyName("value")]
     public string Value
     {
         get;
-        set => field = ThrowIfNullOrEmpty(value);
+        init => field = ThrowIfNullOrEmpty(value);
     }
 }

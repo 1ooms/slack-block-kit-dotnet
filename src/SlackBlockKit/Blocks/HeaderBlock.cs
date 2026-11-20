@@ -32,7 +32,7 @@ public class HeaderBlock : Block, IMessageBlock, IModalBlock, IHomeBlock
     public PlainTextObject Text
     {
         get;
-        set => field = ThrowIfNullOrExceedsLength(value, MaxTextLength);
+        init => field = ThrowIfNullOrExceedsLength(value, MaxTextLength);
     }
 
     [JsonPropertyName("level")]
@@ -40,6 +40,6 @@ public class HeaderBlock : Block, IMessageBlock, IModalBlock, IHomeBlock
     public int? Level
     {
         get;
-        set => field = ThrowIfNotBetween(value, MinLevel, MaxLevel);
+        init => field = ThrowIfNotBetween(value, MinLevel, MaxLevel);
     }
 }

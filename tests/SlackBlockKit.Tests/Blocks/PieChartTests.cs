@@ -9,7 +9,7 @@ public class PieChartTests
 
         var chart = new PieChart(segments);
 
-        Assert.Same(segments, chart.Segments);
+        Assert.Equal(segments, chart.Segments);
         Assert.Equal("pie", chart.Type);
     }
 

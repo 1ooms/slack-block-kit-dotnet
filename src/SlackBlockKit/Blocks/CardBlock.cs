@@ -25,12 +25,12 @@ public class CardBlock : Block, IMessageBlock, IModalBlock, IHomeBlock
         ImageElement? heroImage = null,
         ImageElement? icon = null,
         SlackIconObject? slackIcon = null,
-        List<ButtonElement>? actions = null,
+        IReadOnlyList<ButtonElement>? actions = null,
         string? blockId = null)
     {
         ValidateRequiredContent(heroImage, title, actions, body);
         ValidateIcons(icon, slackIcon);
-        
+
         if (title != null) Title = title;
         if (body != null) Body = body;
         if (heroImage != null) HeroImage = heroImage;
@@ -49,7 +49,7 @@ public class CardBlock : Block, IMessageBlock, IModalBlock, IHomeBlock
     public TextObject? Title
     {
         get;
-        set
+        init
         {
             ThrowIfExceedsLength(value, MaxTitleLength);
             ValidateRequiredContent(HeroImage, value, Actions, Body);
@@ -62,7 +62,7 @@ public class CardBlock : Block, IMessageBlock, IModalBlock, IHomeBlock
     public TextObject? Subtitle
     {
         get;
-        set => field = ThrowIfExceedsLength(value, MaxSubtitleLength);
+        init => field = ThrowIfExceedsLength(value, MaxSubtitleLength);
     }
 
     [JsonPropertyName("body")]
@@ -70,7 +70,7 @@ public class CardBlock : Block, IMessageBlock, IModalBlock, IHomeBlock
     public TextObject? Body
     {
         get;
-        set
+        init
         {
             ThrowIfExceedsLength(value, MaxBodyLength);
             ValidateRequiredContent(HeroImage, Title, Actions, value);
@@ -83,7 +83,7 @@ public class CardBlock : Block, IMessageBlock, IModalBlock, IHomeBlock
     public TextObject? Subtext
     {
         get;
-        set => field = ThrowIfExceedsLength(value, MaxSubtextLength);
+        init => field = ThrowIfExceedsLength(value, MaxSubtextLength);
     }
 
     [JsonPropertyName("hero_image")]
@@ -91,7 +91,7 @@ public class CardBlock : Block, IMessageBlock, IModalBlock, IHomeBlock
     public ImageElement? HeroImage
     {
         get;
-        set
+        init
         {
             ValidateRequiredContent(value, Title, Actions, Body);
             field = value;
@@ -103,7 +103,7 @@ public class CardBlock : Block, IMessageBlock, IModalBlock, IHomeBlock
     public ImageElement? Icon
     {
         get;
-        set
+        init
         {
             ValidateIcons(value, SlackIcon);
             field = value;
@@ -115,7 +115,7 @@ public class CardBlock : Block, IMessageBlock, IModalBlock, IHomeBlock
     public SlackIconObject? SlackIcon
     {
         get;
-        set
+        init
         {
             ValidateIcons(Icon, value);
             field = value;
@@ -124,11 +124,12 @@ public class CardBlock : Block, IMessageBlock, IModalBlock, IHomeBlock
 
     [JsonPropertyName("actions")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public List<ButtonElement>? Actions
+    public IReadOnlyList<ButtonElement>? Actions
     {
         get;
-        set
+        init
         {
+            value = Freeze(value);
             ThrowIfEmptyOrExceedsCount(value, MaxActions);
             ValidateRequiredContent(HeroImage, Title, value, Body);
             field = value;
@@ -138,7 +139,7 @@ public class CardBlock : Block, IMessageBlock, IModalBlock, IHomeBlock
     private static void ValidateRequiredContent(
         ImageElement? heroImage,
         TextObject? title,
-        List<ButtonElement>? actions,
+        IReadOnlyList<ButtonElement>? actions,
         TextObject? body)
     {
         if (heroImage == null && title == null && (actions == null || actions.Count == 0) && body == null)

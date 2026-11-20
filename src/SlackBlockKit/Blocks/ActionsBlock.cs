@@ -12,7 +12,7 @@ public class ActionsBlock : Block, IMessageBlock, IModalBlock, IHomeBlock
     private const int MaxElements = 25;
 
     [JsonConstructor]
-    public ActionsBlock(List<IActionsElement> elements, string? blockId = null)
+    public ActionsBlock(IReadOnlyList<IActionsElement> elements, string? blockId = null)
     {
         Elements = elements;
         BlockId = blockId;
@@ -26,9 +26,9 @@ public class ActionsBlock : Block, IMessageBlock, IModalBlock, IHomeBlock
     public override string Type => "actions";
 
     [JsonPropertyName("elements")]
-    public List<IActionsElement> Elements
+    public IReadOnlyList<IActionsElement> Elements
     {
         get;
-        set => field = ThrowIfNullOrEmptyOrExceedsCount(value, MaxElements);
+        init => field = ThrowIfNullOrEmptyOrExceedsCount(Freeze(value), MaxElements);
     }
 }

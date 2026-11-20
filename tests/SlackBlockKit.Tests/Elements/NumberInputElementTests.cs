@@ -111,17 +111,22 @@ public class NumberInputElementTests
     }
 
     [Fact]
-    public void Setters_ValidateAgainstCurrentState()
+    public void Initializer_ValidatesAgainstCurrentState()
     {
-        var element = new NumberInputElement(initialValue: "5", minValue: "1", maxValue: "10");
+        Assert.Throws<ArgumentException>(() =>
+            new NumberInputElement(initialValue: "5", minValue: "1", maxValue: "10") { InitialValue = "11" });
+        Assert.Throws<ArgumentException>(() =>
+            new NumberInputElement(initialValue: "5", minValue: "1", maxValue: "10") { MinValue = "6" });
+        Assert.Throws<ArgumentException>(() =>
+            new NumberInputElement(initialValue: "5", minValue: "1", maxValue: "10") { MaxValue = "4" });
+        Assert.Throws<ArgumentException>(() =>
+            new NumberInputElement(initialValue: "5", minValue: "1", maxValue: "10") { MaxValue = "1" });
 
-        Assert.Throws<ArgumentException>(() => element.InitialValue = "11");
-        Assert.Throws<ArgumentException>(() => element.MinValue = "6");
-        Assert.Throws<ArgumentException>(() => element.MaxValue = "4");
-        Assert.Throws<ArgumentException>(() => element.MaxValue = "1");
-
-        element.MaxValue = "20";
-        element.InitialValue = "15";
+        var element = new NumberInputElement(initialValue: "5", minValue: "1", maxValue: "10")
+        {
+            MaxValue = "20",
+            InitialValue = "15"
+        };
 
         Assert.Equal("15", element.InitialValue);
     }
@@ -129,18 +134,14 @@ public class NumberInputElementTests
     [Fact]
     public void IsDecimalAllowed_CannotBeDisabledWhileDecimalsAreSet()
     {
-        var element = new NumberInputElement(true, initialValue: "1.5");
-
-        Assert.Throws<ArgumentException>(() => element.IsDecimalAllowed = false);
-        Assert.True(element.IsDecimalAllowed);
+        Assert.Throws<ArgumentException>(() =>
+            new NumberInputElement(true, initialValue: "1.5") { IsDecimalAllowed = false });
     }
 
     [Fact]
     public void IsDecimalAllowed_CanBeEnabledLater()
     {
-        var element = new NumberInputElement(initialValue: "1") { IsDecimalAllowed = true };
-
-        element.InitialValue = "1.5";
+        var element = new NumberInputElement(initialValue: "1") { IsDecimalAllowed = true, InitialValue = "1.5" };
 
         Assert.Equal("1.5", element.InitialValue);
     }

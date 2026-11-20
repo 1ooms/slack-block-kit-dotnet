@@ -16,7 +16,7 @@ public class MessageSurface
     [JsonConstructor]
     public MessageSurface(
         string? text = null,
-        List<IMessageBlock>? blocks = null,
+        IReadOnlyList<IMessageBlock>? blocks = null,
         string? threadTs = null,
         bool? mrkdwn = null)
     {
@@ -33,21 +33,21 @@ public class MessageSurface
 
     [JsonPropertyName("text")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public string? Text { get; set; }
+    public string? Text { get; init; }
 
     [JsonPropertyName("blocks")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public List<IMessageBlock>? Blocks
+    public IReadOnlyList<IMessageBlock>? Blocks
     {
         get;
-        set => field = ThrowIfExceedsCount(value, MaxBlocks);
+        init => field = ThrowIfExceedsCount(Freeze(value), MaxBlocks);
     }
 
     [JsonPropertyName("thread_ts")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public string? ThreadTs { get; set; }
+    public string? ThreadTs { get; init; }
 
     [JsonPropertyName("mrkdwn")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public bool? Mrkdwn { get; set; }
+    public bool? Mrkdwn { get; init; }
 }

@@ -11,7 +11,7 @@ public class StaticSelectTests
         var select = new StaticSelect("action", options, null, options[1], confirm, true, "Pick");
 
         Assert.Equal("action", select.ActionId);
-        Assert.Same(options, select.Options);
+        Assert.Equal(options, select.Options);
         Assert.Null(select.OptionGroups);
         Assert.Same(options[1], select.InitialOption);
         Assert.Same(confirm, select.Confirm);
@@ -93,7 +93,8 @@ public class StaticSelectTests
         var groups = new List<OptionGroupObject> { new("G", [Option("a")]) };
 
         Assert.NotNull(new StaticSelect(options: [Option("a")]) { InitialOption = Option("a") });
-        Assert.Throws<ArgumentException>(() => new StaticSelect(options: [Option("a")]) { InitialOption = Option("b") });
+        Assert.Throws<ArgumentException>(() => new StaticSelect(options: [Option("a")])
+            { InitialOption = Option("b") });
         Assert.Throws<ArgumentException>(() => new StaticSelect(optionGroups: groups) { InitialOption = Option("b") });
     }
 
@@ -130,7 +131,8 @@ public class StaticSelectTests
     [Fact]
     public void Deserialize_RoundTripsOptionsAndGroupsWithInitialOption()
     {
-        var withOptions = SlackSerializer.Serialize(new StaticSelect(options: [Option("a")], initialOption: Option("a")));
+        var withOptions =
+            SlackSerializer.Serialize(new StaticSelect(options: [Option("a")], initialOption: Option("a")));
         var withGroups = SlackSerializer.Serialize(new StaticSelect(
             optionGroups: [new OptionGroupObject("G", [Option("a")])], initialOption: Option("a")));
 

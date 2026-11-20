@@ -29,7 +29,7 @@ public class ListRecordElement : Element, IRichTextSubElement
     public string FileId
     {
         get;
-        set => field = ThrowIfNullOrEmpty(value);
+        init => field = ThrowIfNullOrEmpty(value);
     }
 
     [JsonPropertyName("record_id")]
@@ -37,7 +37,7 @@ public class ListRecordElement : Element, IRichTextSubElement
     public string? RecordId
     {
         get;
-        set => field = ThrowIfEmpty(value);
+        init => field = ThrowIfEmpty(value);
     }
 
     [JsonPropertyName("view_id")]
@@ -45,7 +45,7 @@ public class ListRecordElement : Element, IRichTextSubElement
     public string? ViewId
     {
         get;
-        set => field = ThrowIfEmpty(value);
+        init => field = ThrowIfEmpty(value);
     }
 
     [JsonPropertyName("text")]
@@ -53,7 +53,7 @@ public class ListRecordElement : Element, IRichTextSubElement
     public string? Text
     {
         get;
-        set => field = ThrowIfEmpty(value);
+        init => field = ThrowIfEmpty(value);
     }
 
     [JsonPropertyName("url")]
@@ -61,12 +61,12 @@ public class ListRecordElement : Element, IRichTextSubElement
     public string? Url
     {
         get;
-        set => field = ThrowIfEmpty(value);
+        init => field = ThrowIfEmpty(value);
     }
 
     [JsonPropertyName("style")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public RichTextStyle? Style { get; set; }
+    public RichTextStyle? Style { get; init; }
 
     public override string Type => "list_record";
 }

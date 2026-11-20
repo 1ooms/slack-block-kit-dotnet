@@ -11,7 +11,7 @@ public class CarouselBlock : Block, IMessageBlock, IHomeBlock
     private const int MaxCards = 10;
 
     [JsonConstructor]
-    public CarouselBlock(List<CardBlock> elements, string? blockId = null)
+    public CarouselBlock(IReadOnlyList<CardBlock> elements, string? blockId = null)
     {
         Elements = elements;
         BlockId = blockId;
@@ -25,9 +25,9 @@ public class CarouselBlock : Block, IMessageBlock, IHomeBlock
     public override string Type => "carousel";
 
     [JsonPropertyName("elements")]
-    public List<CardBlock> Elements
+    public IReadOnlyList<CardBlock> Elements
     {
         get;
-        set => field = ThrowIfNullOrEmptyOrExceedsCount(value, MaxCards);
+        init => field = ThrowIfNullOrEmptyOrExceedsCount(Freeze(value), MaxCards);
     }
 }

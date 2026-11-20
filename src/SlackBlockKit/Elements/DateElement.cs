@@ -112,30 +112,30 @@ public class DateElement : Element, IRichTextSubElement
     {
     }
 
-    [JsonPropertyName("timestamp")] public long Timestamp { get; set; }
+    [JsonPropertyName("timestamp")] public long Timestamp { get; init; }
 
     [JsonPropertyName("format")]
     public string Format
     {
         get;
-        set => field = ThrowIfNullOrEmpty(value);
+        init => field = ThrowIfNullOrEmpty(value);
     }
 
     [JsonPropertyName("timezone")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public string? Timezone { get; set; }
+    public string? Timezone { get; init; }
 
     [JsonPropertyName("url")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public string? Url { get; set; }
+    public string? Url { get; init; }
 
     [JsonPropertyName("fallback")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public string? Fallback { get; set; }
+    public string? Fallback { get; init; }
 
     [JsonPropertyName("style")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public RichTextStyle? Style { get; set; }
+    public RichTextStyle? Style { get; init; }
 
     public override string Type => "date";
 }

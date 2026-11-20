@@ -12,7 +12,7 @@ public class ContextBlock : Block, IMessageBlock, IModalBlock, IHomeBlock
     private const int MaxElements = 10;
 
     [JsonConstructor]
-    public ContextBlock(List<IContextElement> elements, string? blockId = null)
+    public ContextBlock(IReadOnlyList<IContextElement> elements, string? blockId = null)
     {
         Elements = elements;
         BlockId = blockId;
@@ -26,9 +26,9 @@ public class ContextBlock : Block, IMessageBlock, IModalBlock, IHomeBlock
     public override string Type => "context";
 
     [JsonPropertyName("elements")]
-    public List<IContextElement> Elements
+    public IReadOnlyList<IContextElement> Elements
     {
         get;
-        set => field = ThrowIfNullOrEmptyOrExceedsCount(value, MaxElements);
+        init => field = ThrowIfNullOrEmptyOrExceedsCount(Freeze(value), MaxElements);
     }
 }

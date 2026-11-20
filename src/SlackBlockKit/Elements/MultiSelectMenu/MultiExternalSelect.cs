@@ -13,7 +13,7 @@ public class MultiExternalSelect : MultiSelectMenuBase
     public MultiExternalSelect(
         string? actionId = null,
         int? minQueryLength = null,
-        List<PlainTextOptionObject>? initialOptions = null,
+        IReadOnlyList<PlainTextOptionObject>? initialOptions = null,
         ConfirmationDialogObject? confirm = null,
         int? maxSelectedItems = null,
         PlainTextObject? placeholder = null)
@@ -27,11 +27,12 @@ public class MultiExternalSelect : MultiSelectMenuBase
 
     [JsonPropertyName("initial_options")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public List<PlainTextOptionObject>? InitialOptions
+    public IReadOnlyList<PlainTextOptionObject>? InitialOptions
     {
         get;
-        set
+        init
         {
+            value = Freeze(value);
             ValidateInitialSelectionCount(value?.Count, MaxSelectedItems);
             field = value;
         }
@@ -44,6 +45,6 @@ public class MultiExternalSelect : MultiSelectMenuBase
     public int? MinQueryLength
     {
         get;
-        set => field = ThrowIfNegative(value);
+        init => field = ThrowIfNegative(value);
     }
 }

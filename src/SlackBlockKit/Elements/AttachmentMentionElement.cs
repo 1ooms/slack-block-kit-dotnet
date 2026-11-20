@@ -41,7 +41,7 @@ public class AttachmentMentionElement : Element, IRichTextSubElement
     public string Url
     {
         get;
-        set => field = ThrowIfNullOrEmpty(value);
+        init => field = ThrowIfNullOrEmpty(value);
     }
 
     [JsonPropertyName("text")]
@@ -49,7 +49,7 @@ public class AttachmentMentionElement : Element, IRichTextSubElement
     public string? Text
     {
         get;
-        set => field = ThrowIfEmpty(value);
+        init => field = ThrowIfEmpty(value);
     }
 
     [JsonPropertyName("app_id")]
@@ -57,7 +57,7 @@ public class AttachmentMentionElement : Element, IRichTextSubElement
     public string? AppId
     {
         get;
-        set => field = ThrowIfEmpty(value);
+        init => field = ThrowIfEmpty(value);
     }
 
     [JsonPropertyName("entity_id")]
@@ -65,7 +65,7 @@ public class AttachmentMentionElement : Element, IRichTextSubElement
     public string? EntityId
     {
         get;
-        set => field = ThrowIfEmpty(value);
+        init => field = ThrowIfEmpty(value);
     }
 
     [JsonPropertyName("icon_url")]
@@ -73,7 +73,7 @@ public class AttachmentMentionElement : Element, IRichTextSubElement
     public string? IconUrl
     {
         get;
-        set => field = ThrowIfEmpty(value);
+        init => field = ThrowIfEmpty(value);
     }
 
     [JsonPropertyName("channel_id")]
@@ -81,7 +81,7 @@ public class AttachmentMentionElement : Element, IRichTextSubElement
     public string? ChannelId
     {
         get;
-        set => field = ThrowIfEmpty(value);
+        init => field = ThrowIfEmpty(value);
     }
 
     [JsonPropertyName("ts")]
@@ -89,19 +89,19 @@ public class AttachmentMentionElement : Element, IRichTextSubElement
     public string? Ts
     {
         get;
-        set => field = ThrowIfEmpty(value);
+        init => field = ThrowIfEmpty(value);
     }
 
     [JsonPropertyName("full_size_preview_enabled")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public bool? FullSizePreviewEnabled { get; set; }
+    public bool? FullSizePreviewEnabled { get; init; }
 
     [JsonPropertyName("icon_name")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? IconName
     {
         get;
-        set => field = ThrowIfEmpty(value);
+        init => field = ThrowIfEmpty(value);
     }
 
     [JsonPropertyName("reference_object_type")]
@@ -109,7 +109,7 @@ public class AttachmentMentionElement : Element, IRichTextSubElement
     public string? ReferenceObjectType
     {
         get;
-        set => field = ThrowIfEmpty(value);
+        init => field = ThrowIfEmpty(value);
     }
 
     [JsonPropertyName("product_name")]
@@ -117,12 +117,12 @@ public class AttachmentMentionElement : Element, IRichTextSubElement
     public string? ProductName
     {
         get;
-        set => field = ThrowIfEmpty(value);
+        init => field = ThrowIfEmpty(value);
     }
 
     [JsonPropertyName("style")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public RichTextStyle? Style { get; set; }
+    public RichTextStyle? Style { get; init; }
 
     public override string Type => "attachment_mention";
 }

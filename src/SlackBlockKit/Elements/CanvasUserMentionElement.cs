@@ -23,7 +23,7 @@ public class CanvasUserMentionElement : Element, IRichTextSubElement
     public string UserId
     {
         get;
-        set => field = ThrowIfNullOrEmpty(value);
+        init => field = ThrowIfNullOrEmpty(value);
     }
 
     [JsonPropertyName("thread_id")]
@@ -31,12 +31,12 @@ public class CanvasUserMentionElement : Element, IRichTextSubElement
     public string? ThreadId
     {
         get;
-        set => field = ThrowIfEmpty(value);
+        init => field = ThrowIfEmpty(value);
     }
 
     [JsonPropertyName("style")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public RichTextStyle? Style { get; set; }
+    public RichTextStyle? Style { get; init; }
 
     public override string Type => "canvas_user_mention";
 }

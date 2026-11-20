@@ -26,7 +26,7 @@ public class IconButtonElement : ActionElement, IContextActionsElement
         string? actionId = null,
         string? value = null,
         ConfirmationDialogObject? confirm = null,
-        List<string>? visibleToUserIds = null,
+        IReadOnlyList<string>? visibleToUserIds = null,
         string? accessibilityLabel = null)
     {
         Icon = icon;
@@ -40,13 +40,13 @@ public class IconButtonElement : ActionElement, IContextActionsElement
 
     public override string Type => "icon_button";
 
-    [JsonPropertyName("icon")] public IconButtonIcon Icon { get; set; }
+    [JsonPropertyName("icon")] public IconButtonIcon Icon { get; init; }
 
     [JsonPropertyName("text")]
     public PlainTextObject Text
     {
         get;
-        set => field = ThrowIfNull(value);
+        init => field = ThrowIfNull(value);
     }
 
     [JsonPropertyName("value")]
@@ -54,22 +54,26 @@ public class IconButtonElement : ActionElement, IContextActionsElement
     public string? Value
     {
         get;
-        set => field = ThrowIfEmpty(value);
+        init => field = ThrowIfEmpty(value);
     }
 
     [JsonPropertyName("confirm")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public ConfirmationDialogObject? Confirm { get; set; }
+    public ConfirmationDialogObject? Confirm { get; init; }
 
     [JsonPropertyName("accessibility_label")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? AccessibilityLabel
     {
         get;
-        set => field = ThrowIfExceedsLength(value, MaxAccessibilityLabelLength);
+        init => field = ThrowIfExceedsLength(value, MaxAccessibilityLabelLength);
     }
 
     [JsonPropertyName("visible_to_user_ids")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public List<string>? VisibleToUserIds { get; set; }
+    public IReadOnlyList<string>? VisibleToUserIds
+    {
+        get;
+        init => field = Freeze(value);
+    }
 }

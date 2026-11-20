@@ -11,7 +11,7 @@ public class MultiStaticSelectTests
         var select = new MultiStaticSelect("action", options, null, [options[0]], confirm, 2, true, "Pick");
 
         Assert.Equal("action", select.ActionId);
-        Assert.Same(options, select.Options);
+        Assert.Equal(options, select.Options);
         Assert.Null(select.OptionGroups);
         Assert.Single(select.InitialOptions!);
         Assert.Same(confirm, select.Confirm);
@@ -168,18 +168,24 @@ public class MultiStaticSelectTests
         Assert.Throws<ArgumentException>(() =>
             new MultiStaticSelect(options: options, initialOptions: [Option("a"), Option("b")], maxSelectedItems: 1));
         Assert.Throws<ArgumentException>(() =>
-            new MultiStaticSelect(options: options, maxSelectedItems: 1) { InitialOptions = [Option("a"), Option("b")] });
+            new MultiStaticSelect(options: options, maxSelectedItems: 1)
+                { InitialOptions = [Option("a"), Option("b")] });
     }
 
     [Fact]
     public void MaxSelectedItems_CannotBeLoweredBelowInitialOptions()
     {
-        var select = new MultiStaticSelect(options: [Option("a"), Option("b")], initialOptions: [Option("a"), Option("b")]);
+        Assert.Throws<ArgumentException>(() =>
+            new MultiStaticSelect(options: [Option("a"), Option("b")], initialOptions: [Option("a"), Option("b")])
+            {
+                MaxSelectedItems = 1
+            });
 
-        Assert.Throws<ArgumentException>(() => select.MaxSelectedItems = 1);
-        Assert.Null(select.MaxSelectedItems);
-
-        select.MaxSelectedItems = 2;
+        var select =
+            new MultiStaticSelect(options: [Option("a"), Option("b")], initialOptions: [Option("a"), Option("b")])
+            {
+                MaxSelectedItems = 2
+            };
         Assert.Equal(2, select.MaxSelectedItems);
     }
 }

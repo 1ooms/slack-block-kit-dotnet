@@ -64,31 +64,20 @@ public class SlackFileObjectTests
     }
 
     [Fact]
-    public void Setters_AllowReplacingTheSameProperty()
+    public void Initializer_AllowsReplacingTheSameProperty()
     {
-        var byId = SlackFileObject.FromId("F0123ABCD");
-        byId.Id = "F9876WXYZ";
+        var byId = new SlackFileObject(id: "F0123ABCD") { Id = "F9876WXYZ" };
         Assert.Equal("F9876WXYZ", byId.Id);
 
-        var byUrl = SlackFileObject.FromUrl("https://example.com/a.png");
-        byUrl.Url = "https://example.com/b.png";
+        var byUrl = new SlackFileObject(url: "https://example.com/a.png") { Url = "https://example.com/b.png" };
         Assert.Equal("https://example.com/b.png", byUrl.Url);
-    }
-
-    [Fact]
-    public void Setters_ThrowWhenSettingTheOtherProperty()
-    {
-        var byId = SlackFileObject.FromId("F0123ABCD");
-        Assert.Throws<ArgumentException>(() => byId.Url = "https://example.com");
-        Assert.Throws<ArgumentException>(() => byId.Id = null);
-        Assert.Equal("F0123ABCD", byId.Id);
-        Assert.Null(byId.Url);
     }
 
     [Fact]
     public void Deserialize_RoundTripsIdAndUrl()
     {
-        var byId = SlackSerializer.Deserialize<SlackFileObject>(SlackSerializer.Serialize(SlackFileObject.FromId("F0123ABCD")))!;
+        var byId = SlackSerializer.Deserialize<SlackFileObject>(
+            SlackSerializer.Serialize(SlackFileObject.FromId("F0123ABCD")))!;
         var byUrl = SlackSerializer.Deserialize<SlackFileObject>(
             SlackSerializer.Serialize(SlackFileObject.FromUrl("https://example.com/a.png")))!;
 

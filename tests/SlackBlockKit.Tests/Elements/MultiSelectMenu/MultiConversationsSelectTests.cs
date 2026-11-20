@@ -42,20 +42,19 @@ public class MultiConversationsSelectTests
     public void InitialConversations_CannotExceedMaxSelectedItems()
     {
         Assert.NotNull(new MultiConversationsSelect(initialConversations: ["C1", "C2"], maxSelectedItems: 2));
-        Assert.Throws<ArgumentException>(() => new MultiConversationsSelect(initialConversations: ["C1", "C2"], maxSelectedItems: 1));
+        Assert.Throws<ArgumentException>(() =>
+            new MultiConversationsSelect(initialConversations: ["C1", "C2"], maxSelectedItems: 1));
 
-        var select = new MultiConversationsSelect(maxSelectedItems: 1);
-        Assert.Throws<ArgumentException>(() => select.InitialConversations = ["C1", "C2"]);
-        Assert.Null(select.InitialConversations);
+        Assert.Throws<ArgumentException>(() =>
+            new MultiConversationsSelect(maxSelectedItems: 1) { InitialConversations = ["C1", "C2"] });
     }
 
     [Fact]
     public void MaxSelectedItems_CannotBeLoweredBelowInitialConversations()
     {
-        var select = new MultiConversationsSelect(initialConversations: ["C1", "C2"]);
-
-        Assert.Throws<ArgumentException>(() => select.MaxSelectedItems = 1);
-        select.MaxSelectedItems = 2;
-        Assert.Equal(2, select.MaxSelectedItems);
+        Assert.Throws<ArgumentException>(() =>
+            new MultiConversationsSelect(initialConversations: ["C1", "C2"]) { MaxSelectedItems = 1 });
+        Assert.Equal(2,
+            new MultiConversationsSelect(initialConversations: ["C1", "C2"]) { MaxSelectedItems = 2 }.MaxSelectedItems);
     }
 }

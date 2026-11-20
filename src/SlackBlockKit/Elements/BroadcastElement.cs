@@ -26,12 +26,11 @@ public class BroadcastElement : Element, IRichTextSubElement
         Style = style;
     }
 
-    public override string Type => "broadcast";
-
-    [JsonPropertyName("range")]
-    public BroadcastRange Range { get; set; }
+    [JsonPropertyName("range")] public BroadcastRange Range { get; init; }
 
     [JsonPropertyName("style")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public RichTextStyle? Style { get; set; }
+    public RichTextStyle? Style { get; init; }
+
+    public override string Type => "broadcast";
 }

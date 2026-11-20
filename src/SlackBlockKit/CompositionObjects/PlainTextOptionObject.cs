@@ -26,7 +26,7 @@ public class PlainTextOptionObject : OptionObject
     public PlainTextObject Text
     {
         get;
-        set => field = ThrowIfNullOrExceedsLength(value, MaxTextLength);
+        init => field = ThrowIfNullOrExceedsLength(value, MaxTextLength);
     }
 
     [JsonPropertyName("description")]
@@ -34,7 +34,7 @@ public class PlainTextOptionObject : OptionObject
     public PlainTextObject? Description
     {
         get;
-        set => field = ThrowIfExceedsLength(value, MaxDescriptionLength);
+        init => field = ThrowIfExceedsLength(value, MaxDescriptionLength);
     }
 
     internal override TextObject OptionText => Text;

@@ -21,7 +21,7 @@ public class ModalSurface
     [JsonConstructor]
     public ModalSurface(
         PlainTextObject title,
-        List<IModalBlock> blocks,
+        IReadOnlyList<IModalBlock> blocks,
         PlainTextObject? submit = null,
         PlainTextObject? close = null,
         string? callbackId = null,
@@ -45,7 +45,7 @@ public class ModalSurface
 
     public ModalSurface(
         string title,
-        List<IModalBlock> blocks,
+        IReadOnlyList<IModalBlock> blocks,
         string? submit = null,
         string? close = null,
         string? callbackId = null,
@@ -79,14 +79,14 @@ public class ModalSurface
     public PlainTextObject Title
     {
         get;
-        set => field = ThrowIfNullOrExceedsLength(value, MaxTitleLength);
+        init => field = ThrowIfNullOrExceedsLength(value, MaxTitleLength);
     }
 
     [JsonPropertyName("blocks")]
-    public List<IModalBlock> Blocks
+    public IReadOnlyList<IModalBlock> Blocks
     {
         get;
-        set => field = ThrowIfNullOrExceedsCount(value, MaxBlocks);
+        init => field = ThrowIfNullOrExceedsCount(Freeze(value), MaxBlocks);
     }
 
     [JsonPropertyName("submit")]
@@ -94,7 +94,7 @@ public class ModalSurface
     public PlainTextObject? Submit
     {
         get;
-        set => field = ThrowIfExceedsLength(value, MaxButtonTextLength);
+        init => field = ThrowIfExceedsLength(value, MaxButtonTextLength);
     }
 
     [JsonPropertyName("close")]
@@ -102,7 +102,7 @@ public class ModalSurface
     public PlainTextObject? Close
     {
         get;
-        set => field = ThrowIfExceedsLength(value, MaxButtonTextLength);
+        init => field = ThrowIfExceedsLength(value, MaxButtonTextLength);
     }
 
     [JsonPropertyName("callback_id")]
@@ -110,7 +110,7 @@ public class ModalSurface
     public string? CallbackId
     {
         get;
-        set => field = ThrowIfExceedsLength(value, MaxCallbackIdLength);
+        init => field = ThrowIfExceedsLength(value, MaxCallbackIdLength);
     }
 
     [JsonPropertyName("private_metadata")]
@@ -118,22 +118,22 @@ public class ModalSurface
     public string? PrivateMetadata
     {
         get;
-        set => field = ThrowIfExceedsLength(value, MaxPrivateMetadataLength);
+        init => field = ThrowIfExceedsLength(value, MaxPrivateMetadataLength);
     }
 
     [JsonPropertyName("clear_on_close")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public bool? ClearOnClose { get; set; }
+    public bool? ClearOnClose { get; init; }
 
     [JsonPropertyName("notify_on_close")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public bool? NotifyOnClose { get; set; }
+    public bool? NotifyOnClose { get; init; }
 
     [JsonPropertyName("external_id")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public string? ExternalId { get; set; }
+    public string? ExternalId { get; init; }
 
     [JsonPropertyName("submit_disabled")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public bool? SubmitDisabled { get; set; }
+    public bool? SubmitDisabled { get; init; }
 }

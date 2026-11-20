@@ -12,7 +12,7 @@ public class ContextActionsBlockTests
 
         var block = new ContextActionsBlock(elements, "ctx_actions");
 
-        Assert.Same(elements, block.Elements);
+        Assert.Equal(elements, block.Elements);
         Assert.Equal("ctx_actions", block.BlockId);
         Assert.Equal("context_actions", block.Type);
     }

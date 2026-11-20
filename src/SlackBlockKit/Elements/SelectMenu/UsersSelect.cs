@@ -25,5 +25,5 @@ public class UsersSelect : SelectMenuBase
 
     [JsonPropertyName("initial_user")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public string? InitialUser { get; set; }
+    public string? InitialUser { get; init; }
 }
