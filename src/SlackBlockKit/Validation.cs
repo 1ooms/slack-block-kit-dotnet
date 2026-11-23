@@ -1,7 +1,7 @@
 global using static SlackBlockKit.Validation;
 using System.Diagnostics.CodeAnalysis;
 using System.Runtime.CompilerServices;
-using SlackBlockKit.CompositionObjects.TextObjects;
+using SlackBlockKit.Models.CompositionObjects.TextObjects;
 
 namespace SlackBlockKit;
 

@@ -1,0 +1,33 @@
+using System.Text.Json.Serialization;
+
+namespace SlackBlockKit.Models.Blocks;
+
+/// <summary>
+/// Represents a carousel block (<c>type: "carousel"</c>) that enables a horizontally scrollable sequence of card blocks.
+/// </summary>
+/// <seealso href="https://docs.slack.dev/reference/block-kit/blocks/carousel-block">Slack Carousel Block Documentation</seealso>
+public class CarouselBlock : Block, IMessageBlock, IHomeBlock
+{
+    private const int MaxCards = 10;
+
+    [JsonConstructor]
+    public CarouselBlock(IReadOnlyList<CardBlock> elements, string? blockId = null)
+    {
+        Elements = elements;
+        BlockId = blockId;
+    }
+
+    public CarouselBlock(params CardBlock[] elements)
+        : this(elements.ToList())
+    {
+    }
+
+    public override string Type => "carousel";
+
+    [JsonPropertyName("elements")]
+    public IReadOnlyList<CardBlock> Elements
+    {
+        get;
+        init => field = ThrowIfNullOrEmptyOrExceedsCount(Freeze(value), MaxCards);
+    }
+}

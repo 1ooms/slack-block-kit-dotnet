@@ -1,10 +1,10 @@
-using SlackBlockKit.Blocks;
-using SlackBlockKit.Blocks.Cells;
-using SlackBlockKit.Blocks.Charts;
-using SlackBlockKit.CompositionObjects;
-using SlackBlockKit.CompositionObjects.TextObjects;
-using SlackBlockKit.Elements;
-using SlackBlockKit.Elements.RichText;
+using SlackBlockKit.Models.Blocks;
+using SlackBlockKit.Models.Blocks.Cells;
+using SlackBlockKit.Models.Blocks.Charts;
+using SlackBlockKit.Models.CompositionObjects;
+using SlackBlockKit.Models.CompositionObjects.TextObjects;
+using SlackBlockKit.Models.Elements;
+using SlackBlockKit.Models.Elements.RichText;
 
 namespace SlackBlockKit;
 

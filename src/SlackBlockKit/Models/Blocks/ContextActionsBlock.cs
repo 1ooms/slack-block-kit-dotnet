@@ -1,0 +1,34 @@
+using System.Text.Json.Serialization;
+using SlackBlockKit.Models.Elements;
+
+namespace SlackBlockKit.Models.Blocks;
+
+/// <summary>
+/// Represents a context actions block (<c>type: "context_actions"</c>) that displays interactive action elements in a contextual layout.
+/// </summary>
+/// <seealso href="https://docs.slack.dev/reference/block-kit/blocks/context-actions-block">Slack Context Actions Block Documentation</seealso>
+public class ContextActionsBlock : Block, IMessageBlock
+{
+    private const int MaxElements = 5;
+
+    [JsonConstructor]
+    public ContextActionsBlock(IReadOnlyList<IContextActionsElement> elements, string? blockId = null)
+    {
+        Elements = elements;
+        BlockId = blockId;
+    }
+
+    public ContextActionsBlock(params IContextActionsElement[] elements)
+        : this(elements.ToList())
+    {
+    }
+
+    public override string Type => "context_actions";
+
+    [JsonPropertyName("elements")]
+    public IReadOnlyList<IContextActionsElement> Elements
+    {
+        get;
+        init => field = ThrowIfNullOrEmptyOrExceedsCount(Freeze(value), MaxElements);
+    }
+}

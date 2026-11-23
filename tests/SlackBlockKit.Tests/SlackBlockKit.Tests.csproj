@@ -12,16 +12,16 @@
     <ItemGroup>
         <Using Include="Xunit"/>
         <Using Include="System.Text.Json"/>
-        <Using Include="SlackBlockKit.Blocks"/>
-        <Using Include="SlackBlockKit.Blocks.Cells"/>
-        <Using Include="SlackBlockKit.Blocks.Charts"/>
-        <Using Include="SlackBlockKit.CompositionObjects"/>
-        <Using Include="SlackBlockKit.CompositionObjects.TextObjects"/>
-        <Using Include="SlackBlockKit.Elements"/>
-        <Using Include="SlackBlockKit.Elements.MultiSelectMenu"/>
-        <Using Include="SlackBlockKit.Elements.RichText"/>
-        <Using Include="SlackBlockKit.Elements.SelectMenu"/>
-        <Using Include="SlackBlockKit.Surfaces"/>
+        <Using Include="SlackBlockKit.Models.Blocks"/>
+        <Using Include="SlackBlockKit.Models.Blocks.Cells"/>
+        <Using Include="SlackBlockKit.Models.Blocks.Charts"/>
+        <Using Include="SlackBlockKit.Models.CompositionObjects"/>
+        <Using Include="SlackBlockKit.Models.CompositionObjects.TextObjects"/>
+        <Using Include="SlackBlockKit.Models.Elements"/>
+        <Using Include="SlackBlockKit.Models.Elements.MultiSelectMenu"/>
+        <Using Include="SlackBlockKit.Models.Elements.RichText"/>
+        <Using Include="SlackBlockKit.Models.Elements.SelectMenu"/>
+        <Using Include="SlackBlockKit.Models.Surfaces"/>
         <Using Include="SlackBlockKit.Tests.TestHelpers" Static="true"/>
     </ItemGroup>
 
