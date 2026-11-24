@@ -1,3 +1,4 @@
+
 namespace SlackBlockKit.Tests.Models.Surfaces;
 
 public class MessageSurfaceTests
@@ -63,5 +64,62 @@ public class MessageSurfaceTests
         Assert.Equal("Header", Assert.IsType<HeaderBlock>(Assert.Single(message.Blocks!)).Text.Text);
         Assert.Equal("123.456", message.ThreadTs);
         Assert.True(message.Mrkdwn);
+    }
+
+    [Fact]
+    public void Add_AppendsBlockToMessageWithoutBlocks()
+    {
+        var original = new MessageSurface(text: "Text");
+
+        var changed = original.Add(new DividerBlock());
+
+        Assert.Null(original.Blocks);
+        Assert.IsType<DividerBlock>(Assert.Single(changed.Blocks!));
+        Assert.Equal("Text", changed.Text);
+    }
+
+    [Fact]
+    public void Add_ThrowsWhenExceeding50Blocks()
+    {
+        var message = new MessageSurface(blocks: Enumerable.Range(0, 50).Select(_ => (IMessageBlock)new DividerBlock())
+            .ToList());
+
+        Assert.Throws<ArgumentException>(() => message.Add(new DividerBlock()));
+    }
+
+    [Fact]
+    public void FluentChain_SerializesLikeConstructor()
+    {
+        var fluent = new MessageSurface(new HeaderBlock("Deploy"))
+            .Add(new ActionsBlock(new ButtonElement("Approve", "approve").Primary()))
+            .Add(new ActionsBlock(new ButtonElement("Logs", "logs").WithUrl("https://example.com/logs"))
+                .WithBlockId("links"));
+        var constructed = new MessageSurface(null, [
+            new HeaderBlock("Deploy"),
+            new ActionsBlock([new ButtonElement("Approve", "approve", style: ButtonStyle.Primary)]),
+            new ActionsBlock([new ButtonElement(new PlainTextObject("Logs"), "logs", url: "https://example.com/logs")],
+                "links")
+        ]);
+
+        Assert.Equal(SlackSerializer.Serialize(constructed), SlackSerializer.Serialize(fluent));
+    }
+
+    [Fact]
+    public void FluentChain_SetsMessageSettings()
+    {
+        var message = new MessageSurface().WithText("Fallback").WithThreadTs("123.456").WithMrkdwn()
+            .Add(new DividerBlock());
+
+        Assert.Equal(("Fallback", "123.456"), (message.Text, message.ThreadTs));
+        Assert.True(message.Mrkdwn);
+        Assert.Single(message.Blocks!);
+    }
+
+    [Fact]
+    public void WithBlocksAndAdd_SkipNulls()
+    {
+        var message = new MessageSurface().WithBlocks(new HeaderBlock("A"), null).Add(null, new DividerBlock());
+
+        Assert.Equal(2, message.Blocks!.Count);
     }
 }

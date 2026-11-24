@@ -46,6 +46,16 @@ public record ConversationFilterObject : CompositionObject
         }
     }
 
+    public ConversationFilterObject WithInclude(IEnumerable<ConversationType>? include)
+    {
+        return this with { Include = include?.ToList() };
+    }
+
+    public ConversationFilterObject WithInclude(params ConversationType[]? include)
+    {
+        return WithInclude((IEnumerable<ConversationType>?)include);
+    }
+
     [JsonPropertyName("exclude_external_shared_channels")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public bool? ExcludeExternalSharedChannels
@@ -58,6 +68,11 @@ public record ConversationFilterObject : CompositionObject
         }
     }
 
+    public ConversationFilterObject WithExcludeExternalSharedChannels(bool? excludeExternalSharedChannels = true)
+    {
+        return this with { ExcludeExternalSharedChannels = excludeExternalSharedChannels };
+    }
+
     [JsonPropertyName("exclude_bot_users")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public bool? ExcludeBotUsers
@@ -68,6 +83,11 @@ public record ConversationFilterObject : CompositionObject
             ValidateAtLeastOne(Include, ExcludeExternalSharedChannels, value);
             field = value;
         }
+    }
+
+    public ConversationFilterObject WithExcludeBotUsers(bool? excludeBotUsers = true)
+    {
+        return this with { ExcludeBotUsers = excludeBotUsers };
     }
 
     private static void ValidateAtLeastOne(IReadOnlyList<ConversationType>? include,

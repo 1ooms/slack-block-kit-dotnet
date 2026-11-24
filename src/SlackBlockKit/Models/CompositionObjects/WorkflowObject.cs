@@ -30,4 +30,6 @@ public record WorkflowObject : CompositionObject
         get;
         init => field = ThrowIfNull(value);
     }
+
+    public WorkflowObject WithTrigger(TriggerObject trigger) => this with { Trigger = trigger };
 }

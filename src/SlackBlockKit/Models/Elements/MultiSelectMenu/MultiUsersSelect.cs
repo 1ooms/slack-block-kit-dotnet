@@ -38,9 +38,21 @@ public record MultiUsersSelect : MultiSelectMenuBase
         }
     }
 
+    public MultiUsersSelect WithInitialUsers(IEnumerable<string?>? initialUsers)
+    {
+        return this with { InitialUsers = initialUsers.WhereNotNull() };
+    }
+
+    public MultiUsersSelect WithInitialUsers(params string?[]? initialUsers)
+    {
+        return WithInitialUsers((IEnumerable<string?>?)initialUsers);
+    }
+
     protected override int? InitialSelectionCount => InitialUsers?.Count;
 
     [JsonPropertyName("focus_on_load")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public bool? FocusOnLoad { get; init; }
+
+    public MultiUsersSelect WithFocusOnLoad(bool? focusOnLoad = true) => this with { FocusOnLoad = focusOnLoad };
 }

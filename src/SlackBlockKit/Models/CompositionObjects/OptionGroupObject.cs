@@ -31,10 +31,22 @@ public record OptionGroupObject : CompositionObject
         init => field = ThrowIfNullOrExceedsLength(value, MaxLabelLength);
     }
 
+    public OptionGroupObject WithLabel(PlainTextObject label) => this with { Label = label };
+
     [JsonPropertyName("options")]
     public IReadOnlyList<PlainTextOptionObject> Options
     {
         get;
         init => field = ThrowIfNullOrEmptyOrExceedsCount(Freeze(value), MaxOptions);
+    }
+
+    public OptionGroupObject WithOptions(IEnumerable<PlainTextOptionObject?> options)
+    {
+        return this with { Options = options.WhereNotNull() };
+    }
+
+    public OptionGroupObject WithOptions(params PlainTextOptionObject?[] options)
+    {
+        return WithOptions((IEnumerable<PlainTextOptionObject?>)options);
     }
 }

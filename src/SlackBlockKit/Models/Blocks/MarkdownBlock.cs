@@ -22,4 +22,6 @@ public record MarkdownBlock : Block, IMessageBlock
         get;
         init => field = ThrowIfNull(value);
     }
+
+    public MarkdownBlock WithText(string text) => this with { Text = text };
 }

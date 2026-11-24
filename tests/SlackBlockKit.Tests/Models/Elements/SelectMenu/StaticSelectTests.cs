@@ -139,4 +139,30 @@ public class StaticSelectTests
         Assert.Equal("a", SlackSerializer.Deserialize<StaticSelect>(withOptions)!.InitialOption!.Value);
         Assert.Equal("a", SlackSerializer.Deserialize<StaticSelect>(withGroups)!.InitialOption!.Value);
     }
+
+    [Fact]
+    public void WithOptions_WhenOptionGroupsAreSet_Throws()
+    {
+        var select = new StaticSelect("size", optionGroups: [new OptionGroupObject("Small", [Option("s")])]);
+
+        Assert.Throws<ArgumentException>(() => select.WithOptions(Option("l")));
+    }
+
+    [Fact]
+    public void WithInitialOption_Value_SearchesOptionsAndGroups()
+    {
+        var fromOptions = new StaticSelect("a", [Option("a")]).WithInitialOption("a");
+        var fromGroups = new StaticSelect("b", optionGroups: [new OptionGroupObject("G", [Option("b")])])
+            .WithInitialOption("b");
+
+        Assert.Equal("a", fromOptions.InitialOption!.Value);
+        Assert.Equal("b", fromGroups.InitialOption!.Value);
+    }
+
+    [Fact]
+    public void WithInitialOption_UnknownValue_Throws()
+    {
+        Assert.Throws<InvalidOperationException>(() =>
+            new StaticSelect("a", [Option("a")]).WithInitialOption("missing"));
+    }
 }

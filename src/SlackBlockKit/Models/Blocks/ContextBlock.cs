@@ -31,4 +31,19 @@ public record ContextBlock : Block, IMessageBlock, IModalBlock, IHomeBlock
         get;
         init => field = ThrowIfNullOrEmptyOrExceedsCount(Freeze(value), MaxElements);
     }
+
+    public ContextBlock WithElements(IEnumerable<IContextElement?> elements)
+    {
+        return this with { Elements = elements.WhereNotNull() };
+    }
+
+    public ContextBlock WithElements(params IContextElement?[] elements)
+    {
+        return WithElements((IEnumerable<IContextElement?>)elements);
+    }
+
+    public ContextBlock Add(params IContextElement?[] elements)
+    {
+        return this with { Elements = [..Elements, ..elements.WhereNotNull()] };
+    }
 }

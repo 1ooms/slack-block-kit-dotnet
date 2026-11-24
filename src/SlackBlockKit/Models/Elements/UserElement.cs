@@ -26,13 +26,19 @@ public record UserElement : Element, IRichTextSubElement
         init => field = ThrowIfNullOrEmpty(value);
     }
 
+    public UserElement WithUserId(string userId) => this with { UserId = userId };
+
     [JsonPropertyName("style")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public RichTextStyle? Style { get; init; }
 
+    public UserElement WithStyle(RichTextStyle? style) => this with { Style = style };
+
     [JsonPropertyName("from_llm")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public bool? FromLlm { get; init; }
+
+    public UserElement WithFromLlm(bool? fromLlm = true) => this with { FromLlm = fromLlm };
 
     public override string Type => "user";
 }

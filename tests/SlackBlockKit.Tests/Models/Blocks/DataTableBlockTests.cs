@@ -1,3 +1,4 @@
+
 namespace SlackBlockKit.Tests.Models.Blocks;
 
 public class DataTableBlockTests
@@ -140,5 +141,12 @@ public class DataTableBlockTests
         Assert.IsType<RawTextCell>(action.Fallback);
         Assert.Equal(10, block.PageSize);
         Assert.Equal("table_1", block.BlockId);
+    }
+
+    [Fact]
+    public void Constructor_FirstRowWithNonTextCell_Throws()
+    {
+        Assert.Throws<ArgumentException>(() =>
+            new DataTableBlock("Builds", [[new ActionCell(new ButtonElement("Retry", "retry"))]]));
     }
 }

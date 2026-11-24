@@ -32,6 +32,8 @@ public record CitationElement : Element, IRichTextSubElement
         init => field = ThrowIfNullOrEmpty(value);
     }
 
+    public CitationElement WithUrl(string url) => this with { Url = url };
+
     [JsonPropertyName("text")]
     public string Text
     {
@@ -39,11 +41,15 @@ public record CitationElement : Element, IRichTextSubElement
         init => field = ThrowIfNullOrEmpty(value);
     }
 
+    public CitationElement WithText(string text) => this with { Text = text };
+
     /// <remarks>
     /// The Slack API accepts all integer values for this field, including negative values.
     /// </remarks>
     [JsonPropertyName("index")]
     public int Index { get; init; }
+
+    public CitationElement WithIndex(int index) => this with { Index = index };
 
     [JsonPropertyName("details")]
     public CitationDetails Details
@@ -52,13 +58,19 @@ public record CitationElement : Element, IRichTextSubElement
         init => field = ThrowIfNull(value);
     }
 
+    public CitationElement WithDetails(CitationDetails details) => this with { Details = details };
+
     [JsonPropertyName("from_llm")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public bool? FromLlm { get; init; }
 
+    public CitationElement WithFromLlm(bool? fromLlm = true) => this with { FromLlm = fromLlm };
+
     [JsonPropertyName("is_slack_url")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public bool? IsSlackUrl { get; init; }
+
+    public CitationElement WithIsSlackUrl(bool? isSlackUrl = true) => this with { IsSlackUrl = isSlackUrl };
 
     public override string Type => "citation";
 }

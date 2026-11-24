@@ -28,11 +28,21 @@ public record FeedbackButtonsElement : ActionElement, IContextActionsElement
         init => field = ThrowIfNull(value);
     }
 
+    public FeedbackButtonsElement WithPositiveButton(FeedbackButtonObject positiveButton)
+    {
+        return this with { PositiveButton = positiveButton };
+    }
+
     [JsonPropertyName("negative_button")]
     public FeedbackButtonObject NegativeButton
     {
         get;
         init => field = ThrowIfNull(value);
+    }
+
+    public FeedbackButtonsElement WithNegativeButton(FeedbackButtonObject negativeButton)
+    {
+        return this with { NegativeButton = negativeButton };
     }
 }
 
@@ -71,6 +81,8 @@ public record FeedbackButtonObject
         }
     }
 
+    public FeedbackButtonObject WithText(PlainTextObject text) => this with { Text = text };
+
     [JsonPropertyName("value")]
     public string Value
     {
@@ -78,11 +90,18 @@ public record FeedbackButtonObject
         init => field = ThrowIfNullOrEmptyOrExceedsLength(value, MaxValueLength);
     }
 
+    public FeedbackButtonObject WithValue(string value) => this with { Value = value };
+
     [JsonPropertyName("accessibility_label")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? AccessibilityLabel
     {
         get;
         init => field = ThrowIfExceedsLength(value, MaxAccessibilityLabelLength);
+    }
+
+    public FeedbackButtonObject WithAccessibilityLabel(string? accessibilityLabel)
+    {
+        return this with { AccessibilityLabel = accessibilityLabel };
     }
 }

@@ -15,9 +15,14 @@ public record MarkdownTextObject : TextObject
 
     public override string Type => "mrkdwn";
 
+    /// <summary>
+    /// When <c>true</c>, Slack doesn't turn URLs, channel names and user mentions into links. Defaults to <c>false</c>.
+    /// </summary>
     [JsonPropertyName("verbatim")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public bool? Verbatim { get; init; }
+
+    public MarkdownTextObject WithVerbatim(bool? verbatim = true) => this with { Verbatim = verbatim };
 
     public static implicit operator MarkdownTextObject(string text)
     {

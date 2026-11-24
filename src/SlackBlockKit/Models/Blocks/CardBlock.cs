@@ -57,6 +57,10 @@ public record CardBlock : Block, IMessageBlock, IModalBlock, IHomeBlock
         }
     }
 
+    public CardBlock WithTitle(TextObject? title) => this with { Title = title };
+
+    public CardBlock WithTitle(string markdownText) => WithTitle(new MarkdownTextObject(markdownText));
+
     [JsonPropertyName("subtitle")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public TextObject? Subtitle
@@ -64,6 +68,10 @@ public record CardBlock : Block, IMessageBlock, IModalBlock, IHomeBlock
         get;
         init => field = ThrowIfExceedsLength(value, MaxSubtitleLength);
     }
+
+    public CardBlock WithSubtitle(TextObject? subtitle) => this with { Subtitle = subtitle };
+
+    public CardBlock WithSubtitle(string markdownText) => WithSubtitle(new MarkdownTextObject(markdownText));
 
     [JsonPropertyName("body")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
@@ -78,6 +86,10 @@ public record CardBlock : Block, IMessageBlock, IModalBlock, IHomeBlock
         }
     }
 
+    public CardBlock WithBody(TextObject? body) => this with { Body = body };
+
+    public CardBlock WithBody(string markdownText) => WithBody(new MarkdownTextObject(markdownText));
+
     [JsonPropertyName("subtext")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public TextObject? Subtext
@@ -85,6 +97,10 @@ public record CardBlock : Block, IMessageBlock, IModalBlock, IHomeBlock
         get;
         init => field = ThrowIfExceedsLength(value, MaxSubtextLength);
     }
+
+    public CardBlock WithSubtext(TextObject? subtext) => this with { Subtext = subtext };
+
+    public CardBlock WithSubtext(string markdownText) => WithSubtext(new MarkdownTextObject(markdownText));
 
     [JsonPropertyName("hero_image")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
@@ -96,6 +112,18 @@ public record CardBlock : Block, IMessageBlock, IModalBlock, IHomeBlock
             ValidateRequiredContent(value, Title, Actions, Body);
             field = value;
         }
+    }
+
+    public CardBlock WithHeroImage(ImageElement? heroImage) => this with { HeroImage = heroImage };
+
+    public CardBlock WithHeroImage(string imageUrl, string altText)
+    {
+        return WithHeroImage(ImageElement.FromImageUrl(altText, imageUrl));
+    }
+
+    public CardBlock WithHeroImage(SlackFileObject slackFile, string altText)
+    {
+        return WithHeroImage(ImageElement.FromSlackFile(altText, slackFile));
     }
 
     [JsonPropertyName("icon")]
@@ -110,6 +138,15 @@ public record CardBlock : Block, IMessageBlock, IModalBlock, IHomeBlock
         }
     }
 
+    public CardBlock WithIcon(ImageElement? icon) => this with { Icon = icon };
+
+    public CardBlock WithIcon(string imageUrl, string altText)
+    {
+        return this with { SlackIcon = null, Icon = ImageElement.FromImageUrl(altText, imageUrl) };
+    }
+
+    public CardBlock WithIcon(SlackIcon icon) => this with { Icon = null, SlackIcon = new SlackIconObject(icon) };
+
     [JsonPropertyName("slack_icon")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public SlackIconObject? SlackIcon
@@ -121,6 +158,8 @@ public record CardBlock : Block, IMessageBlock, IModalBlock, IHomeBlock
             field = value;
         }
     }
+
+    public CardBlock WithSlackIcon(SlackIconObject? slackIcon) => this with { SlackIcon = slackIcon };
 
     [JsonPropertyName("actions")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
@@ -134,6 +173,16 @@ public record CardBlock : Block, IMessageBlock, IModalBlock, IHomeBlock
             ValidateRequiredContent(HeroImage, Title, value, Body);
             field = value;
         }
+    }
+
+    public CardBlock WithActions(IEnumerable<ButtonElement?>? actions)
+    {
+        return this with { Actions = actions.WhereNotNull() };
+    }
+
+    public CardBlock WithActions(params ButtonElement?[]? actions)
+    {
+        return WithActions((IEnumerable<ButtonElement?>?)actions);
     }
 
     private static void ValidateRequiredContent(
@@ -151,5 +200,10 @@ public record CardBlock : Block, IMessageBlock, IModalBlock, IHomeBlock
     {
         if (icon != null && slackIcon != null)
             throw new ArgumentException("Don't specify both icon and slackIcon for CardBlock.");
+    }
+
+    public CardBlock Add(params ButtonElement?[] buttons)
+    {
+        return this with { Actions = [..Actions ?? [], ..buttons.WhereNotNull()] };
     }
 }

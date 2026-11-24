@@ -38,6 +38,16 @@ public record MultiExternalSelect : MultiSelectMenuBase
         }
     }
 
+    public MultiExternalSelect WithInitialOptions(IEnumerable<PlainTextOptionObject?>? initialOptions)
+    {
+        return this with { InitialOptions = initialOptions.WhereNotNull() };
+    }
+
+    public MultiExternalSelect WithInitialOptions(params PlainTextOptionObject?[]? initialOptions)
+    {
+        return WithInitialOptions((IEnumerable<PlainTextOptionObject?>?)initialOptions);
+    }
+
     protected override int? InitialSelectionCount => InitialOptions?.Count;
 
     [JsonPropertyName("min_query_length")]
@@ -47,4 +57,6 @@ public record MultiExternalSelect : MultiSelectMenuBase
         get;
         init => field = ThrowIfNegative(value);
     }
+
+    public MultiExternalSelect WithMinQueryLength(int? minQueryLength) => this with { MinQueryLength = minQueryLength };
 }

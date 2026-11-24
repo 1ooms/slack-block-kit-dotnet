@@ -1,3 +1,4 @@
+
 namespace SlackBlockKit.Tests.Models.Blocks;
 
 public class CardBlockTests
@@ -163,5 +164,27 @@ public class CardBlockTests
 
         actions.Add(new ButtonElement("Go"));
         Assert.Throws<ArgumentException>(() => new CardBlock(actions: actions));
+    }
+
+    [Fact]
+    public void WithIcon_ReplacesTheOtherKindOfIcon()
+    {
+        var card = new CardBlock(title: new MarkdownTextObject("Title")).WithIcon(SlackIcon.Rocket)
+            .WithIcon("https://example.com/icon.png", "Icon");
+
+        Assert.Null(card.SlackIcon);
+        Assert.Equal("https://example.com/icon.png", card.Icon!.ImageUrl);
+        Assert.Equal(SlackIcon.Rocket, card.WithIcon(SlackIcon.Rocket).SlackIcon!.Name);
+        Assert.Null(card.WithIcon(SlackIcon.Rocket).Icon);
+    }
+
+    [Fact]
+    public void WithHeroImage_SlackFile_SetsImage()
+    {
+        var file = SlackFileObject.FromId("F0123ABCD");
+
+        var card = new CardBlock(title: new MarkdownTextObject("Title")).WithHeroImage(file, "Hero");
+
+        Assert.Same(file, card.HeroImage!.SlackFile);
     }
 }

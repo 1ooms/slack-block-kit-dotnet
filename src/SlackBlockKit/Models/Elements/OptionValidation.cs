@@ -106,4 +106,32 @@ internal static class OptionValidation
 
         return text.Type == targetText.Type && text.Text == targetText.Text;
     }
+
+    /// <summary>Returns the first option whose value is <paramref name="value"/>.</summary>
+    /// <exception cref="InvalidOperationException">Thrown when no option has that value.</exception>
+    public static T Find<T>(IEnumerable<T>? options, string value) where T : OptionObject
+    {
+        return options?.FirstOrDefault(option => option.Value == value)
+               ?? throw new InvalidOperationException(
+                   $"No option has the value '{value}'. Add the options before selecting one by value.");
+    }
+
+    /// <summary>
+    /// Returns the options matching <paramref name="values"/>, in the order given and without duplicates, or
+    /// <c>null</c> when <paramref name="values"/> is empty.
+    /// </summary>
+    /// <exception cref="InvalidOperationException">Thrown when a value matches no option.</exception>
+    public static IReadOnlyList<T>? FindAll<T>(IEnumerable<T>? options, IReadOnlyCollection<string> values)
+        where T : OptionObject
+    {
+        var list = options?.ToList();
+        return values.Count == 0 ? null : values.Distinct().Select(value => Find(list, value)).ToList();
+    }
+
+    /// <summary>Returns <paramref name="options"/> followed by the options of every group in <paramref name="optionGroups"/>.</summary>
+    public static IEnumerable<PlainTextOptionObject> All(IEnumerable<PlainTextOptionObject>? options,
+        IEnumerable<OptionGroupObject>? optionGroups)
+    {
+        return (options ?? []).Concat(optionGroups?.SelectMany(group => group.Options) ?? []);
+    }
 }

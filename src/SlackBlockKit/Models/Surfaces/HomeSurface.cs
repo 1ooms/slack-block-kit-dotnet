@@ -46,6 +46,13 @@ public record HomeSurface
         init => field = ThrowIfNullOrExceedsCount(Freeze(value), MaxBlocks);
     }
 
+    public HomeSurface WithBlocks(IEnumerable<IHomeBlock?> blocks) => this with { Blocks = blocks.WhereNotNull() };
+
+    public HomeSurface WithBlocks(params IHomeBlock?[] blocks)
+    {
+        return WithBlocks((IEnumerable<IHomeBlock?>)blocks);
+    }
+
     [JsonPropertyName("private_metadata")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? PrivateMetadata
@@ -53,6 +60,8 @@ public record HomeSurface
         get;
         init => field = ThrowIfExceedsLength(value, MaxPrivateMetadataLength);
     }
+
+    public HomeSurface WithPrivateMetadata(string? privateMetadata) => this with { PrivateMetadata = privateMetadata };
 
     [JsonPropertyName("callback_id")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
@@ -62,7 +71,14 @@ public record HomeSurface
         init => field = ThrowIfExceedsLength(value, MaxCallbackIdLength);
     }
 
+    public HomeSurface WithCallbackId(string? callbackId) => this with { CallbackId = callbackId };
+
     [JsonPropertyName("external_id")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? ExternalId { get; init; }
+
+    public HomeSurface WithExternalId(string? externalId) => this with { ExternalId = externalId };
+
+    /// <summary>Returns a copy with <paramref name="blocks"/> appended to <see cref="Blocks"/>, skipping <c>null</c> items.</summary>
+    public HomeSurface Add(params IHomeBlock?[] blocks) => this with { Blocks = [..Blocks, ..blocks.WhereNotNull()] };
 }

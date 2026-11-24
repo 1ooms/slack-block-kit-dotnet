@@ -69,4 +69,10 @@ public class RichTextPreformattedElementTests
 
         Assert.False(new RichTextPreformattedElement([new TextElement("a")], true) { BorderInt = 0 }.Border);
     }
+
+    [Fact]
+    public void Add_AppendsElement()
+    {
+        Assert.Single(new RichTextPreformattedElement([]).Add(new TextElement("code")).Elements);
+    }
 }

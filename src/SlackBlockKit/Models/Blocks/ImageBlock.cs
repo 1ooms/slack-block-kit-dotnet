@@ -39,6 +39,8 @@ public record ImageBlock : Block, IMessageBlock, IModalBlock, IHomeBlock
         init => field = ThrowIfNullOrExceedsLength(value, MaxAltTextLength);
     }
 
+    public ImageBlock WithAltText(string altText) => this with { AltText = altText };
+
     /// <remarks>
     /// At least one of <see cref="ImageUrl"/> or <see cref="SlackFile"/> must be set.
     /// If both are set, <see cref="ImageUrl"/> takes precedence over <see cref="SlackFile"/>.
@@ -61,6 +63,8 @@ public record ImageBlock : Block, IMessageBlock, IModalBlock, IHomeBlock
         }
     }
 
+    public ImageBlock WithImageUrl(string? imageUrl) => this with { ImageUrl = imageUrl };
+
     /// <remarks>
     /// At least one of <see cref="ImageUrl"/> or <see cref="SlackFile"/> must be set.
     /// If both are set, <see cref="ImageUrl"/> takes precedence over <see cref="SlackFile"/>.
@@ -77,6 +81,8 @@ public record ImageBlock : Block, IMessageBlock, IModalBlock, IHomeBlock
         }
     }
 
+    public ImageBlock WithSlackFile(SlackFileObject? slackFile) => this with { SlackFile = slackFile };
+
     [JsonPropertyName("title")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public PlainTextObject? Title
@@ -84,6 +90,8 @@ public record ImageBlock : Block, IMessageBlock, IModalBlock, IHomeBlock
         get;
         init => field = ThrowIfExceedsLength(value, MaxTitleLength);
     }
+
+    public ImageBlock WithTitle(PlainTextObject? title) => this with { Title = title };
 
     public static ImageBlock FromImageUrl(string altText, string imageUrl, string? title = null,
         string? blockId = null)

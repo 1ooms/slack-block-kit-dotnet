@@ -19,7 +19,7 @@ public record ActionsBlock : Block, IMessageBlock, IModalBlock, IHomeBlock
     }
 
     public ActionsBlock(params IActionsElement[] elements)
-        : this(elements.ToList())
+        : this((IReadOnlyList<IActionsElement>)elements)
     {
     }
 
@@ -30,5 +30,21 @@ public record ActionsBlock : Block, IMessageBlock, IModalBlock, IHomeBlock
     {
         get;
         init => field = ThrowIfNullOrEmptyOrExceedsCount(Freeze(value), MaxElements);
+    }
+
+    public ActionsBlock WithElements(IEnumerable<IActionsElement?> elements)
+    {
+        return this with { Elements = elements.WhereNotNull() };
+    }
+
+    public ActionsBlock WithElements(params IActionsElement?[] elements)
+    {
+        return WithElements((IEnumerable<IActionsElement?>)elements);
+    }
+
+    /// <summary>Returns a copy with <paramref name="elements"/> appended to <see cref="Elements"/>, skipping <c>null</c> items.</summary>
+    public ActionsBlock Add(params IActionsElement?[] elements)
+    {
+        return this with { Elements = [..Elements, ..elements.WhereNotNull()] };
     }
 }

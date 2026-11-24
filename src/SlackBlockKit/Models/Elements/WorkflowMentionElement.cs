@@ -34,11 +34,18 @@ public record WorkflowMentionElement : Element, IRichTextSubElement
         init => field = ThrowIfNullOrEmpty(value);
     }
 
+    public WorkflowMentionElement WithWorkflowId(string workflowId) => this with { WorkflowId = workflowId };
+
     [JsonPropertyName("function_trigger_id")]
     public string FunctionTriggerId
     {
         get;
         init => field = ThrowIfNullOrEmpty(value);
+    }
+
+    public WorkflowMentionElement WithFunctionTriggerId(string functionTriggerId)
+    {
+        return this with { FunctionTriggerId = functionTriggerId };
     }
 
     [JsonPropertyName("text")]
@@ -48,6 +55,8 @@ public record WorkflowMentionElement : Element, IRichTextSubElement
         init => field = ThrowIfNullOrEmpty(value);
     }
 
+    public WorkflowMentionElement WithText(string text) => this with { Text = text };
+
     [JsonPropertyName("url")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? Url
@@ -55,6 +64,8 @@ public record WorkflowMentionElement : Element, IRichTextSubElement
         get;
         init => field = ThrowIfEmpty(value);
     }
+
+    public WorkflowMentionElement WithUrl(string? url) => this with { Url = url };
 
     [JsonPropertyName("channel_id")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
@@ -64,6 +75,8 @@ public record WorkflowMentionElement : Element, IRichTextSubElement
         init => field = ThrowIfEmpty(value);
     }
 
+    public WorkflowMentionElement WithChannelId(string? channelId) => this with { ChannelId = channelId };
+
     [JsonPropertyName("ts")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? Ts
@@ -72,9 +85,13 @@ public record WorkflowMentionElement : Element, IRichTextSubElement
         init => field = ThrowIfEmpty(value);
     }
 
+    public WorkflowMentionElement WithTs(string? ts) => this with { Ts = ts };
+
     [JsonPropertyName("style")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public RichTextStyle? Style { get; init; }
+
+    public WorkflowMentionElement WithStyle(RichTextStyle? style) => this with { Style = style };
 
     public override string Type => "workflow_mention";
 }

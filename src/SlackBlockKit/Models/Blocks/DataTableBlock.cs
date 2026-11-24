@@ -34,6 +34,8 @@ public record DataTableBlock : Block, IMessageBlock, IHomeBlock
 
     [JsonPropertyName("caption")] public string Caption { get; init; }
 
+    public DataTableBlock WithCaption(string caption) => this with { Caption = caption };
+
     [JsonPropertyName("rows")]
     public IReadOnlyList<IReadOnlyList<IDataTableCell>> Rows
     {
@@ -60,6 +62,16 @@ public record DataTableBlock : Block, IMessageBlock, IHomeBlock
         }
     }
 
+    public DataTableBlock WithRows(IEnumerable<IReadOnlyList<IDataTableCell>?> rows)
+    {
+        return this with { Rows = rows.WhereNotNull() };
+    }
+
+    public DataTableBlock WithRows(params IReadOnlyList<IDataTableCell>?[] rows)
+    {
+        return WithRows((IEnumerable<IReadOnlyList<IDataTableCell>?>)rows);
+    }
+
     [JsonPropertyName("page_size")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public int? PageSize
@@ -68,11 +80,18 @@ public record DataTableBlock : Block, IMessageBlock, IHomeBlock
         init => field = ThrowIfNotBetween(value, MinPageSize, MaxPageSize);
     }
 
+    public DataTableBlock WithPageSize(int? pageSize) => this with { PageSize = pageSize };
+
     [JsonPropertyName("row_header_column_index")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public int? RowHeaderColumnIndex
     {
         get;
         init => field = ThrowIfNotBetween(value, MinRowHeaderColumnIndex, MaxRowHeaderColumnIndex);
+    }
+
+    public DataTableBlock WithRowHeaderColumnIndex(int? rowHeaderColumnIndex)
+    {
+        return this with { RowHeaderColumnIndex = rowHeaderColumnIndex };
     }
 }

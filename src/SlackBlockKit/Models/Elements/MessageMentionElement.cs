@@ -34,12 +34,16 @@ public record MessageMentionElement : Element, IRichTextSubElement
         init => field = ThrowIfNull(value);
     }
 
+    public MessageMentionElement WithChannelId(string channelId) => this with { ChannelId = channelId };
+
     [JsonPropertyName("message_ts")]
     public string MessageTs
     {
         get;
         init => field = ThrowIfNull(value);
     }
+
+    public MessageMentionElement WithMessageTs(string messageTs) => this with { MessageTs = messageTs };
 
     [JsonPropertyName("author_id")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
@@ -49,9 +53,13 @@ public record MessageMentionElement : Element, IRichTextSubElement
         init => field = ThrowIfEmpty(value);
     }
 
+    public MessageMentionElement WithAuthorId(string? authorId) => this with { AuthorId = authorId };
+
     [JsonPropertyName("thread_ts")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? ThreadTs { get; init; }
+
+    public MessageMentionElement WithThreadTs(string? threadTs) => this with { ThreadTs = threadTs };
 
     [JsonPropertyName("text")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
@@ -61,6 +69,8 @@ public record MessageMentionElement : Element, IRichTextSubElement
         init => field = ThrowIfEmpty(value);
     }
 
+    public MessageMentionElement WithText(string? text) => this with { Text = text };
+
     [JsonPropertyName("url")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? Url
@@ -69,9 +79,13 @@ public record MessageMentionElement : Element, IRichTextSubElement
         init => field = ThrowIfEmpty(value);
     }
 
+    public MessageMentionElement WithUrl(string? url) => this with { Url = url };
+
     [JsonPropertyName("style")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public RichTextStyle? Style { get; init; }
+
+    public MessageMentionElement WithStyle(RichTextStyle? style) => this with { Style = style };
 
     public override string Type => "message_mention";
 }

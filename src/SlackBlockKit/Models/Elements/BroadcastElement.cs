@@ -28,9 +28,13 @@ public record BroadcastElement : Element, IRichTextSubElement
 
     [JsonPropertyName("range")] public BroadcastRange Range { get; init; }
 
+    public BroadcastElement WithRange(BroadcastRange range) => this with { Range = range };
+
     [JsonPropertyName("style")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public RichTextStyle? Style { get; init; }
+
+    public BroadcastElement WithStyle(RichTextStyle? style) => this with { Style = style };
 
     public override string Type => "broadcast";
 }

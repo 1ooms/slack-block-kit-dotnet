@@ -19,5 +19,9 @@ public record ChartDataPoint
         init => field = ThrowIfNullOrEmptyOrExceedsLength(value, MaxLabelLength);
     }
 
+    public ChartDataPoint WithLabel(string label) => this with { Label = label };
+
     [JsonPropertyName("value")] public double Value { get; init; }
+
+    public ChartDataPoint WithValue(double value) => this with { Value = value };
 }

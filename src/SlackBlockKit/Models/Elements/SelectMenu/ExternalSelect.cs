@@ -29,6 +29,16 @@ public record ExternalSelect : SelectMenuBase
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public PlainTextOptionObject? InitialOption { get; init; }
 
+    public ExternalSelect WithInitialOption(PlainTextOptionObject? initialOption)
+    {
+        return this with { InitialOption = initialOption };
+    }
+
+    public ExternalSelect WithInitialOption(string text, string value, string? description = null)
+    {
+        return WithInitialOption(new PlainTextOptionObject(text, value, description));
+    }
+
     [JsonPropertyName("min_query_length")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public int? MinQueryLength
@@ -36,4 +46,6 @@ public record ExternalSelect : SelectMenuBase
         get;
         init => field = ThrowIfNegative(value);
     }
+
+    public ExternalSelect WithMinQueryLength(int? minQueryLength) => this with { MinQueryLength = minQueryLength };
 }

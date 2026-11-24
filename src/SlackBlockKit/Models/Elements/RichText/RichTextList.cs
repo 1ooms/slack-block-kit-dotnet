@@ -42,14 +42,25 @@ public record RichTextListElement : RichTextElement
     {
     }
 
-
     [JsonPropertyName("style")] public RichTextListStyle Style { get; init; }
+
+    public RichTextListElement WithStyle(RichTextListStyle style) => this with { Style = style };
 
     [JsonPropertyName("elements")]
     public IReadOnlyList<RichTextSectionElement> Elements
     {
         get;
         init => field = ThrowIfNull(Freeze(value));
+    }
+
+    public RichTextListElement WithElements(IEnumerable<RichTextSectionElement?> elements)
+    {
+        return this with { Elements = elements.WhereNotNull() };
+    }
+
+    public RichTextListElement WithElements(params RichTextSectionElement?[] elements)
+    {
+        return WithElements((IEnumerable<RichTextSectionElement?>)elements);
     }
 
     /// <remarks>
@@ -63,6 +74,8 @@ public record RichTextListElement : RichTextElement
         init => field = ThrowIfNotBetween(value, MinIndent, MaxIndent);
     }
 
+    public RichTextListElement WithIndent(int? indent) => this with { Indent = indent };
+
     /// <remarks>
     /// Must be positive.
     /// This property doesn't seem to work correctly in the Slack API (13/11/2026).
@@ -75,7 +88,11 @@ public record RichTextListElement : RichTextElement
         init => field = ThrowIfNegative(value);
     }
 
+    public RichTextListElement WithOffset(int? offset) => this with { Offset = offset };
+
     [JsonIgnore] public bool? Border { get; init; }
+
+    public RichTextListElement WithBorder(bool? border = true) => this with { Border = border };
 
     /// <summary>
     /// <see cref="Border"/> as <c>0</c> or <c>1</c>, which is how Slack represents it.

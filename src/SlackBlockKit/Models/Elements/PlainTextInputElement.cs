@@ -52,13 +52,22 @@ public record PlainTextInputElement : ActionElement, IInputElement
         init => field = ThrowIfExceedsLength(value, MaxPlaceholderLength);
     }
 
+    public PlainTextInputElement WithPlaceholder(PlainTextObject? placeholder)
+    {
+        return this with { Placeholder = placeholder };
+    }
+
     [JsonPropertyName("initial_value")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? InitialValue { get; init; }
 
+    public PlainTextInputElement WithInitialValue(string? initialValue) => this with { InitialValue = initialValue };
+
     [JsonPropertyName("multiline")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public bool? Multiline { get; init; }
+
+    public PlainTextInputElement WithMultiline(bool? multiline = true) => this with { Multiline = multiline };
 
     /// <remarks>
     /// Deliberately not validated against <see cref="MaxLength"/>:
@@ -77,6 +86,8 @@ public record PlainTextInputElement : ActionElement, IInputElement
             field = value;
         }
     }
+
+    public PlainTextInputElement WithMinLength(int? minLength) => this with { MinLength = minLength };
 
     /// <remarks>
     /// <para>
@@ -102,11 +113,20 @@ public record PlainTextInputElement : ActionElement, IInputElement
         }
     }
 
+    public PlainTextInputElement WithMaxLength(int? maxLength) => this with { MaxLength = maxLength };
+
     [JsonPropertyName("dispatch_action_config")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public DispatchActionConfigurationObject? DispatchActionConfig { get; init; }
 
+    public PlainTextInputElement WithDispatchActionConfig(DispatchActionConfigurationObject? dispatchActionConfig)
+    {
+        return this with { DispatchActionConfig = dispatchActionConfig };
+    }
+
     [JsonPropertyName("focus_on_load")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public bool? FocusOnLoad { get; init; }
+
+    public PlainTextInputElement WithFocusOnLoad(bool? focusOnLoad = true) => this with { FocusOnLoad = focusOnLoad };
 }

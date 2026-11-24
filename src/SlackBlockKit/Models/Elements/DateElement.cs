@@ -114,6 +114,8 @@ public record DateElement : Element, IRichTextSubElement
 
     [JsonPropertyName("timestamp")] public long Timestamp { get; init; }
 
+    public DateElement WithTimestamp(long timestamp) => this with { Timestamp = timestamp };
+
     [JsonPropertyName("format")]
     public string Format
     {
@@ -121,21 +123,31 @@ public record DateElement : Element, IRichTextSubElement
         init => field = ThrowIfNullOrEmpty(value);
     }
 
+    public DateElement WithFormat(string format) => this with { Format = format };
+
     [JsonPropertyName("timezone")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? Timezone { get; init; }
+
+    public DateElement WithTimezone(string? timezone) => this with { Timezone = timezone };
 
     [JsonPropertyName("url")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? Url { get; init; }
 
+    public DateElement WithUrl(string? url) => this with { Url = url };
+
     [JsonPropertyName("fallback")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? Fallback { get; init; }
 
+    public DateElement WithFallback(string? fallback) => this with { Fallback = fallback };
+
     [JsonPropertyName("style")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public RichTextStyle? Style { get; init; }
+
+    public DateElement WithStyle(RichTextStyle? style) => this with { Style = style };
 
     public override string Type => "date";
 }

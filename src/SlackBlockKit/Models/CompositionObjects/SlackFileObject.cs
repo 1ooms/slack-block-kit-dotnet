@@ -34,6 +34,8 @@ public partial record SlackFileObject : CompositionObject
         }
     }
 
+    public SlackFileObject WithId(string? id) => this with { Id = id };
+
     [JsonPropertyName("url")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? Url
@@ -47,6 +49,8 @@ public partial record SlackFileObject : CompositionObject
             field = value;
         }
     }
+
+    public SlackFileObject WithUrl(string? url) => this with { Url = url };
 
     [GeneratedRegex(@"^F[A-Z0-9]{8,}$")]
     private static partial Regex FileIdRegex();

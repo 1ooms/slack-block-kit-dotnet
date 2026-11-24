@@ -59,6 +59,8 @@ public record ContainerBlock : Block, IMessageBlock, IHomeBlock
         }
     }
 
+    public ContainerBlock WithTitle(PlainTextObject? title) => this with { Title = title };
+
     /// <remarks>
     /// At least one of <see cref="Title"/> or <see cref="RichTextTitle"/> must be set.
     /// If both are set, <see cref="RichTextTitle"/> takes precedence over <see cref="Title"/>.
@@ -75,6 +77,11 @@ public record ContainerBlock : Block, IMessageBlock, IHomeBlock
         }
     }
 
+    public ContainerBlock WithRichTextTitle(RichTextBlock? richTextTitle)
+    {
+        return this with { RichTextTitle = richTextTitle };
+    }
+
     [JsonPropertyName("subtitle")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public TextObject? Subtitle
@@ -83,6 +90,10 @@ public record ContainerBlock : Block, IMessageBlock, IHomeBlock
         init => field = ThrowIfExceedsLength(value, MaxSubtitleLength);
     }
 
+    public ContainerBlock WithSubtitle(TextObject? subtitle) => this with { Subtitle = subtitle };
+
+    public ContainerBlock WithSubtitle(string markdownText) => WithSubtitle(new MarkdownTextObject(markdownText));
+
     [JsonPropertyName("child_blocks")]
     public IReadOnlyList<Block> ChildBlocks
     {
@@ -90,30 +101,66 @@ public record ContainerBlock : Block, IMessageBlock, IHomeBlock
         init => field = ThrowIfNullOrEmptyOrExceedsCount(Freeze(value), MaxChildBlocks);
     }
 
+    public ContainerBlock WithChildBlocks(IEnumerable<Block?> childBlocks)
+    {
+        return this with { ChildBlocks = childBlocks.WhereNotNull() };
+    }
+
+    public ContainerBlock WithChildBlocks(params Block?[] childBlocks)
+    {
+        return WithChildBlocks((IEnumerable<Block?>)childBlocks);
+    }
+
     [JsonPropertyName("width")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public ContainerWidth? Width { get; init; }
+
+    public ContainerBlock WithWidth(ContainerWidth? width) => this with { Width = width };
 
     [JsonPropertyName("icon")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public ImageElement? Icon { get; init; }
 
+    public ContainerBlock WithIcon(ImageElement? icon) => this with { Icon = icon };
+
+    public ContainerBlock WithIcon(string imageUrl, string altText)
+    {
+        return WithIcon(ImageElement.FromImageUrl(altText, imageUrl));
+    }
+
     [JsonPropertyName("is_collapsible")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public bool? IsCollapsible { get; init; }
+
+    public ContainerBlock WithIsCollapsible(bool? isCollapsible = true) => this with { IsCollapsible = isCollapsible };
 
     [JsonPropertyName("default_collapsed")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public bool? DefaultCollapsed { get; init; }
 
+    public ContainerBlock WithDefaultCollapsed(bool? defaultCollapsed = true)
+    {
+        return this with { DefaultCollapsed = defaultCollapsed };
+    }
+
     [JsonPropertyName("has_header_divider")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public bool? HasHeaderDivider { get; init; }
+
+    public ContainerBlock WithHasHeaderDivider(bool? hasHeaderDivider = true)
+    {
+        return this with { HasHeaderDivider = hasHeaderDivider };
+    }
 
     private static void ValidateTitle(PlainTextObject? title, RichTextBlock? richTextTitle)
     {
         if (title == null && richTextTitle == null)
             throw new ArgumentException("Either title or rich_text_title is required for a ContainerBlock.");
+    }
+
+    public ContainerBlock Add(params Block?[] blocks)
+    {
+        return this with { ChildBlocks = [..ChildBlocks, ..blocks.WhereNotNull()] };
     }
 }
 

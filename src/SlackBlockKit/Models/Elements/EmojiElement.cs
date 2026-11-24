@@ -23,6 +23,8 @@ public partial record EmojiElement : Element, IRichTextSubElement
         init => field = ThrowIfNullOrEmpty(value);
     }
 
+    public EmojiElement WithName(string name) => this with { Name = name };
+
     [JsonPropertyName("unicode")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? Unicode
@@ -37,6 +39,8 @@ public partial record EmojiElement : Element, IRichTextSubElement
             field = value;
         }
     }
+
+    public EmojiElement WithUnicode(string? unicode) => this with { Unicode = unicode };
 
     public override string Type => "emoji";
 

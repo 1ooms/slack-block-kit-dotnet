@@ -44,6 +44,16 @@ public record StaticSelect : SelectMenuBase
         }
     }
 
+    public StaticSelect WithOptions(IEnumerable<PlainTextOptionObject?>? options)
+    {
+        return this with { Options = options.WhereNotNull() };
+    }
+
+    public StaticSelect WithOptions(params PlainTextOptionObject?[]? options)
+    {
+        return WithOptions((IEnumerable<PlainTextOptionObject?>?)options);
+    }
+
     [JsonPropertyName("option_groups")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public IReadOnlyList<OptionGroupObject>? OptionGroups
@@ -59,6 +69,16 @@ public record StaticSelect : SelectMenuBase
         }
     }
 
+    public StaticSelect WithOptionGroups(IEnumerable<OptionGroupObject?>? optionGroups)
+    {
+        return this with { OptionGroups = optionGroups.WhereNotNull() };
+    }
+
+    public StaticSelect WithOptionGroups(params OptionGroupObject?[]? optionGroups)
+    {
+        return WithOptionGroups((IEnumerable<OptionGroupObject?>?)optionGroups);
+    }
+
     [JsonPropertyName("initial_option")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public PlainTextOptionObject? InitialOption
@@ -69,5 +89,15 @@ public record StaticSelect : SelectMenuBase
             OptionValidation.ValidateInitialOption(Options, OptionGroups, value);
             field = value;
         }
+    }
+
+    public StaticSelect WithInitialOption(PlainTextOptionObject? initialOption)
+    {
+        return this with { InitialOption = initialOption };
+    }
+
+   public StaticSelect WithInitialOption(string value)
+    {
+        return WithInitialOption(OptionValidation.Find(OptionValidation.All(Options, OptionGroups), value));
     }
 }

@@ -19,6 +19,8 @@ public record PlainTextObject : TextObject
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public bool? Emoji { get; init; }
 
+    public PlainTextObject WithEmoji(bool? emoji = true) => this with { Emoji = emoji };
+
     public static implicit operator PlainTextObject(string text)
     {
         return new PlainTextObject(text);

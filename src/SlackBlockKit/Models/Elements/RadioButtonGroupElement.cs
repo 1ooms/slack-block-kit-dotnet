@@ -40,6 +40,16 @@ public record RadioButtonGroupElement : ActionElement, IActionsElement, IInputEl
         }
     }
 
+    public RadioButtonGroupElement WithOptions(IEnumerable<TextOptionObject?> options)
+    {
+        return this with { Options = options.WhereNotNull() };
+    }
+
+    public RadioButtonGroupElement WithOptions(params TextOptionObject?[] options)
+    {
+        return WithOptions((IEnumerable<TextOptionObject?>)options);
+    }
+
     [JsonPropertyName("initial_option")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public TextOptionObject? InitialOption
@@ -52,13 +62,33 @@ public record RadioButtonGroupElement : ActionElement, IActionsElement, IInputEl
         }
     }
 
+    public RadioButtonGroupElement WithInitialOption(TextOptionObject? initialOption)
+    {
+        return this with { InitialOption = initialOption };
+    }
+
+    public RadioButtonGroupElement WithInitialOption(string value)
+    {
+        return WithInitialOption(OptionValidation.Find(Options, value));
+    }
+
     [JsonPropertyName("confirm")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public ConfirmationDialogObject? Confirm { get; init; }
 
+    public RadioButtonGroupElement WithConfirm(ConfirmationDialogObject? confirm) => this with { Confirm = confirm };
+
+    public RadioButtonGroupElement WithConfirm(string title, string text, string confirm = "Confirm",
+        string deny = "Cancel", ConfirmationDialogStyle? style = null)
+    {
+        return WithConfirm(new ConfirmationDialogObject(title, text, confirm, deny, style));
+    }
+
     [JsonPropertyName("focus_on_load")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public bool? FocusOnLoad { get; init; }
+
+    public RadioButtonGroupElement WithFocusOnLoad(bool? focusOnLoad = true) => this with { FocusOnLoad = focusOnLoad };
 
     private static void ValidateInitialOption(IReadOnlyList<TextOptionObject> options, TextOptionObject? initialOption)
     {

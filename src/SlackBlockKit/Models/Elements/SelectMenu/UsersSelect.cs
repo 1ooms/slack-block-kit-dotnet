@@ -26,4 +26,6 @@ public record UsersSelect : SelectMenuBase
     [JsonPropertyName("initial_user")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? InitialUser { get; init; }
+
+    public UsersSelect WithInitialUser(string? initialUser) => this with { InitialUser = initialUser };
 }

@@ -50,4 +50,13 @@ public class ExternalSelectTests
     {
         Assert.Throws<ArgumentException>(() => new ExternalSelect(minQueryLength: -1));
     }
+
+    [Fact]
+    public void WithInitialOption_Strings_CreatesOption()
+    {
+        var select = new ExternalSelect("search").WithInitialOption("Alpha", "alpha", "First");
+
+        Assert.Equal(("Alpha", "alpha", "First"), (select.InitialOption!.Text.Text, select.InitialOption.Value,
+            select.InitialOption.Description!.Text));
+    }
 }

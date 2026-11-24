@@ -123,4 +123,99 @@ public class ButtonElementTests
         Assert.Equal("Title", button.Confirm!.Title.Text);
         Assert.Equal("Label", button.AccessibilityLabel);
     }
+
+    [Fact]
+    public void WithMethods_SetEveryProperty()
+    {
+        var confirm = Confirm();
+
+        var button = new ButtonElement("Click", "action")
+            .WithText("Go")
+            .WithUrl("https://example.com")
+            .WithValue("value")
+            .WithStyle(ButtonStyle.Danger)
+            .WithConfirm(confirm)
+            .WithAccessibilityLabel("Accessible");
+
+        Assert.Equal("Go", button.Text.Text);
+        Assert.Equal("action", button.ActionId);
+        Assert.Equal("https://example.com", button.Url);
+        Assert.Equal("value", button.Value);
+        Assert.Equal(ButtonStyle.Danger, button.Style);
+        Assert.Same(confirm, button.Confirm);
+        Assert.Equal("Accessible", button.AccessibilityLabel);
+    }
+
+    [Fact]
+    public void WithMethods_ReturnCopyAndLeaveOriginalUnchanged()
+    {
+        var original = new ButtonElement("Click", "action", "value");
+
+        var changed = original.WithValue("other");
+
+        Assert.NotSame(original, changed);
+        Assert.Equal("value", original.Value);
+        Assert.Equal("other", changed.Value);
+        Assert.Equal("action", changed.ActionId);
+    }
+
+    [Fact]
+    public void WithMethods_AcceptNullToClearOptionalProperties()
+    {
+        var button = new ButtonElement(new PlainTextObject("Click"), "action", "value", "https://example.com",
+                ButtonStyle.Primary, Confirm(), "Accessible")
+            .WithValue(null)
+            .WithUrl(null)
+            .WithStyle(null)
+            .WithConfirm(null)
+            .WithAccessibilityLabel(null);
+
+        AssertProperties(ToJson(button), "type", "text", "action_id");
+    }
+
+    [Fact]
+    public void PrimaryAndDanger_SetStyle()
+    {
+        var button = new ButtonElement("Click");
+
+        Assert.Equal(ButtonStyle.Primary, button.Primary().Style);
+        Assert.Equal(ButtonStyle.Danger, button.Danger().Style);
+    }
+
+    [Fact]
+    public void WithConfirm_Strings_CreatesDialog()
+    {
+        var button = new ButtonElement("Delete").WithConfirm("Sure?", "This can't be undone.", "Delete", "Keep",
+            ConfirmationDialogStyle.Danger);
+
+        Assert.Equal("Sure?", button.Confirm!.Title.Text);
+        Assert.Equal("This can't be undone.", button.Confirm.Text.Text);
+        Assert.Equal("Delete", button.Confirm.Confirm.Text);
+        Assert.Equal("Keep", button.Confirm.Deny.Text);
+        Assert.Equal(ConfirmationDialogStyle.Danger, button.Confirm.Style);
+    }
+
+    [Fact]
+    public void WithText_ThrowsWhenTooLong()
+    {
+        Assert.Throws<ArgumentException>(() => new ButtonElement("Click").WithText(Chars(76)));
+    }
+
+    [Fact]
+    public void WithUrl_ThrowsWhenEmpty()
+    {
+        Assert.Throws<ArgumentException>(() => new ButtonElement("Click").WithUrl(""));
+    }
+
+    [Fact]
+    public void WithValue_ThrowsWhenTooLong()
+    {
+        Assert.Throws<ArgumentException>(() => new ButtonElement("Click").WithValue(Chars(2001)));
+    }
+
+    [Fact]
+    public void WithAccessibilityLabel_ThrowsWhenTooLong()
+    {
+        Assert.Throws<ArgumentException>(() => new ButtonElement("Click").WithAccessibilityLabel(Chars(76)));
+    }
 }

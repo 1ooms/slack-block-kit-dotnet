@@ -43,17 +43,34 @@ public record RichTextInputElement : ActionElement, IActionsElement, IInputEleme
         init => field = ThrowIfExceedsLength(value, MaxPlaceholderLength);
     }
 
+    public RichTextInputElement WithPlaceholder(PlainTextObject? placeholder)
+    {
+        return this with { Placeholder = placeholder };
+    }
+
     [JsonPropertyName("initial_value")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public RichTextBlock? InitialValue { get; init; }
+
+    public RichTextInputElement WithInitialValue(RichTextBlock? initialValue)
+    {
+        return this with { InitialValue = initialValue };
+    }
 
     [JsonPropertyName("dispatch_action_config")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public DispatchActionConfigurationObject? DispatchActionConfig { get; init; }
 
+    public RichTextInputElement WithDispatchActionConfig(DispatchActionConfigurationObject? dispatchActionConfig)
+    {
+        return this with { DispatchActionConfig = dispatchActionConfig };
+    }
+
     [JsonPropertyName("focus_on_load")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public bool? FocusOnLoad { get; init; }
+
+    public RichTextInputElement WithFocusOnLoad(bool? focusOnLoad = true) => this with { FocusOnLoad = focusOnLoad };
 
     /// <remarks>
     /// Deliberately not validated against <see cref="MaxLines"/>:
@@ -73,6 +90,8 @@ public record RichTextInputElement : ActionElement, IActionsElement, IInputEleme
         }
     }
 
+    public RichTextInputElement WithMinLines(int? minLines) => this with { MinLines = minLines };
+
     /// <remarks>
     /// Deliberately not validated against <see cref="MinLines"/>:
     /// the Slack API accepts a minimum number of lines greater than the maximum number of lines.
@@ -90,4 +109,6 @@ public record RichTextInputElement : ActionElement, IActionsElement, IInputEleme
             field = value;
         }
     }
+
+    public RichTextInputElement WithMaxLines(int? maxLines) => this with { MaxLines = maxLines };
 }

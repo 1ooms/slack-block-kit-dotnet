@@ -55,12 +55,16 @@ public record ConfirmationDialogObject : CompositionObject
         init => field = ThrowIfNullOrExceedsLength(value, MaxTitleLength);
     }
 
+    public ConfirmationDialogObject WithTitle(PlainTextObject title) => this with { Title = title };
+
     [JsonPropertyName("text")]
     public TextObject Text
     {
         get;
         init => field = ThrowIfNullOrExceedsLength(value, MaxTextLength);
     }
+
+    public ConfirmationDialogObject WithText(TextObject text) => this with { Text = text };
 
     [JsonPropertyName("confirm")]
     public PlainTextObject Confirm
@@ -69,6 +73,8 @@ public record ConfirmationDialogObject : CompositionObject
         init => field = ThrowIfNullOrExceedsLength(value, MaxButtonTextLength);
     }
 
+    public ConfirmationDialogObject WithConfirm(PlainTextObject confirm) => this with { Confirm = confirm };
+
     [JsonPropertyName("deny")]
     public PlainTextObject Deny
     {
@@ -76,7 +82,11 @@ public record ConfirmationDialogObject : CompositionObject
         init => field = ThrowIfNullOrExceedsLength(value, MaxButtonTextLength);
     }
 
+    public ConfirmationDialogObject WithDeny(PlainTextObject deny) => this with { Deny = deny };
+
     [JsonPropertyName("style")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public ConfirmationDialogStyle? Style { get; init; }
+
+    public ConfirmationDialogObject WithStyle(ConfirmationDialogStyle? style) => this with { Style = style };
 }

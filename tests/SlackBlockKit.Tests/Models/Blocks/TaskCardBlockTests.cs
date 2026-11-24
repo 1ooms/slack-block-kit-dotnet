@@ -62,4 +62,23 @@ public class TaskCardBlockTests
         Assert.Throws<ArgumentNullException>(() => new TaskCardBlock(null!, "Task", TaskCardStatus.Complete));
         Assert.Throws<ArgumentNullException>(() => new TaskCardBlock("t1", null!, TaskCardStatus.Complete));
     }
+
+    [Fact]
+    public void DetailsAndOutput_WrapTextInRichTextBlocks()
+    {
+        var task = new TaskCardBlock("t1", "Build", TaskCardStatus.Complete)
+            .WithDetails("Compiled")
+            .WithOutput("Done");
+
+        var details = Assert.IsType<RichTextSectionElement>(Assert.Single(task.Details!.Elements));
+        var output = Assert.IsType<RichTextSectionElement>(Assert.Single(task.Output!.Elements));
+        Assert.Equal("Compiled", Assert.IsType<TextElement>(Assert.Single(details.Elements)).Text);
+        Assert.Equal("Done", Assert.IsType<TextElement>(Assert.Single(output.Elements)).Text);
+    }
+
+    [Fact]
+    public void WithOutput_Text_WrapsTextInRichTextBlock()
+    {
+        Assert.Single(new TaskCardBlock("t1", "Build", TaskCardStatus.Error).WithOutput("Failed").Output!.Elements);
+    }
 }

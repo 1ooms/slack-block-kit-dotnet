@@ -101,4 +101,28 @@ public class RadioButtonGroupElementTests
 
         Assert.Equal("b", element!.InitialOption!.Value);
     }
+
+    [Fact]
+    public void WithInitialOption_Value_SelectsMatchingOption()
+    {
+        var radios = new RadioButtonGroupElement([TextOption("s"), TextOption("l")], "size").WithInitialOption("l");
+
+        Assert.Equal("l", radios.InitialOption!.Value);
+    }
+
+    [Fact]
+    public void WithInitialOption_UnknownValue_Throws()
+    {
+        var radios = new RadioButtonGroupElement([TextOption("s")], "size");
+
+        Assert.Throws<InvalidOperationException>(() => radios.WithInitialOption("xl"));
+    }
+
+    [Fact]
+    public void WithConfirm_Strings_CreatesDialog()
+    {
+        var radios = new RadioButtonGroupElement([TextOption("s")], "size").WithConfirm("Sure?", "Really?");
+
+        Assert.Equal("Sure?", radios.Confirm!.Title.Text);
+    }
 }

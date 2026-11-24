@@ -20,6 +20,8 @@ public record RawTextCell : ITableCell, IDataTableCell, IActionCellFallbackObjec
         init => field = ThrowIfNullOrEmpty(value);
     }
 
+    public RawTextCell WithText(string text) => this with { Text = text };
+
     [JsonIgnore] public string Type => "raw_text";
 
     public static implicit operator RawTextCell(string text) => new(text);

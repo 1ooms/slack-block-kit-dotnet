@@ -61,4 +61,15 @@ public class RichTextSectionElementTests
         Assert.IsType<ChannelElement>(section.Elements[1]);
         Assert.IsType<UsergroupElement>(section.Elements[2]);
     }
+
+    [Fact]
+    public void Add_AppendsElementAndLeavesOriginalUnchanged()
+    {
+        var original = new RichTextSectionElement([]);
+
+        var changed = original.Add(new TextElement("A"));
+
+        Assert.Empty(original.Elements);
+        Assert.Single(changed.Elements);
+    }
 }

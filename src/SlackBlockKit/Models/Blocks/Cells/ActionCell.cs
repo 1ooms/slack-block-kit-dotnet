@@ -22,9 +22,13 @@ public record ActionCell : IDataTableCell
         init => field = ThrowIfNull(value);
     }
 
+    public ActionCell WithElement(ButtonElement element) => this with { Element = element };
+
     [JsonPropertyName("fallback")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public IActionCellFallbackObject? Fallback { get; init; }
+
+    public ActionCell WithFallback(IActionCellFallbackObject? fallback) => this with { Fallback = fallback };
 
     [JsonIgnore] public string Type => "action_cell";
 }

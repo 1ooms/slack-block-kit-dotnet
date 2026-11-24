@@ -33,15 +33,32 @@ public record ConversationsSelect : SelectMenuBase
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? InitialConversation { get; init; }
 
+    public ConversationsSelect WithInitialConversation(string? initialConversation)
+    {
+        return this with { InitialConversation = initialConversation };
+    }
+
     [JsonPropertyName("default_to_current_conversation")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public bool? DefaultToCurrentConversation { get; init; }
+
+    public ConversationsSelect WithDefaultToCurrentConversation(bool? defaultToCurrentConversation = true)
+    {
+        return this with { DefaultToCurrentConversation = defaultToCurrentConversation };
+    }
 
     [JsonPropertyName("filter")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public ConversationFilterObject? Filter { get; init; }
 
+    public ConversationsSelect WithFilter(ConversationFilterObject? filter) => this with { Filter = filter };
+
     [JsonPropertyName("response_url_enabled")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public bool? ResponseUrlEnabled { get; init; }
+
+    public ConversationsSelect WithResponseUrlEnabled(bool? responseUrlEnabled = true)
+    {
+        return this with { ResponseUrlEnabled = responseUrlEnabled };
+    }
 }

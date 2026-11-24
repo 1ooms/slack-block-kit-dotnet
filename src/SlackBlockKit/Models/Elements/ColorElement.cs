@@ -22,9 +22,13 @@ public record ColorElement : Element, IRichTextSubElement
         init => field = ThrowIfNullOrEmpty(value);
     }
 
+    public ColorElement WithValue(string value) => this with { Value = value };
+
     [JsonPropertyName("style")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public RichTextStyle? Style { get; init; }
+
+    public ColorElement WithStyle(RichTextStyle? style) => this with { Style = style };
 
     public override string Type => "color";
 }

@@ -23,6 +23,8 @@ public record ChartSegment
         init => field = ThrowIfNullOrEmptyOrExceedsLength(value, MaxLabelLength);
     }
 
+    public ChartSegment WithLabel(string label) => this with { Label = label };
+
     /// <remarks>
     /// Must be zero or positive: a pie chart segment can't have a negative size (zero is allowed).
     /// </remarks>
@@ -36,4 +38,6 @@ public record ChartSegment
             field = value;
         }
     }
+
+    public ChartSegment WithValue(double value) => this with { Value = value };
 }

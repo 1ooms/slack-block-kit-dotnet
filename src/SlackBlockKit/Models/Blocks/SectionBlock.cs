@@ -54,6 +54,12 @@ public record SectionBlock : Block, IMessageBlock, IModalBlock, IHomeBlock
         }
     }
 
+    public SectionBlock WithText(TextObject? text) => this with { Text = text };
+
+    public SectionBlock WithText(string markdownText) => WithText(new MarkdownTextObject(markdownText));
+
+    public SectionBlock WithPlainText(string text, bool? emoji = null) => WithText(new PlainTextObject(text, emoji));
+
     /// <remarks>
     /// At least one of <see cref="Text"/> or <see cref="Fields"/> must be set; both may be set.
     /// </remarks>
@@ -80,13 +86,29 @@ public record SectionBlock : Block, IMessageBlock, IModalBlock, IHomeBlock
         }
     }
 
+    public SectionBlock WithFields(IEnumerable<TextObject?>? fields) => this with { Fields = fields.WhereNotNull() };
+
+    public SectionBlock WithFields(params TextObject?[]? fields)
+    {
+        return WithFields((IEnumerable<TextObject?>?)fields);
+    }
+
+    public SectionBlock WithFields(params string[] markdownFields)
+    {
+        return WithFields(markdownFields.Select(TextObject (field) => new MarkdownTextObject(field)));
+    }
+
     [JsonPropertyName("accessory")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public ISectionElement? Accessory { get; init; }
 
+    public SectionBlock WithAccessory(ISectionElement? accessory) => this with { Accessory = accessory };
+
     [JsonPropertyName("expand")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public bool? Expand { get; init; }
+
+    public SectionBlock WithExpand(bool? expand = true) => this with { Expand = expand };
 
     private static void ValidateContent(TextObject? text, IReadOnlyList<TextObject>? fields)
     {

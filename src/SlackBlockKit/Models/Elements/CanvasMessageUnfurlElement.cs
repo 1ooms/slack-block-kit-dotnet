@@ -26,6 +26,11 @@ public record CanvasMessageUnfurlElement : Element, IRichTextSubElement
         init => field = ThrowIfNullOrEmpty(value);
     }
 
+    public CanvasMessageUnfurlElement WithRootMessageTs(string rootMessageTs)
+    {
+        return this with { RootMessageTs = rootMessageTs };
+    }
+
     [JsonPropertyName("root_message_channel")]
     public string RootMessageChannel
     {
@@ -33,9 +38,16 @@ public record CanvasMessageUnfurlElement : Element, IRichTextSubElement
         init => field = ThrowIfNullOrEmpty(value);
     }
 
+    public CanvasMessageUnfurlElement WithRootMessageChannel(string rootMessageChannel)
+    {
+        return this with { RootMessageChannel = rootMessageChannel };
+    }
+
     [JsonPropertyName("style")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public RichTextStyle? Style { get; init; }
+
+    public CanvasMessageUnfurlElement WithStyle(RichTextStyle? style) => this with { Style = style };
 
     public override string Type => "canvas_message_unfurl";
 }

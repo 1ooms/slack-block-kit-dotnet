@@ -30,4 +30,19 @@ public record CarouselBlock : Block, IMessageBlock, IHomeBlock
         get;
         init => field = ThrowIfNullOrEmptyOrExceedsCount(Freeze(value), MaxCards);
     }
+
+    public CarouselBlock WithElements(IEnumerable<CardBlock?> elements)
+    {
+        return this with { Elements = elements.WhereNotNull() };
+    }
+
+    public CarouselBlock WithElements(params CardBlock?[] elements)
+    {
+        return WithElements((IEnumerable<CardBlock?>)elements);
+    }
+
+    public CarouselBlock Add(params CardBlock?[] cards)
+    {
+        return this with { Elements = [..Elements, ..cards.WhereNotNull()] };
+    }
 }

@@ -26,6 +26,8 @@ public record CanvasUserMentionElement : Element, IRichTextSubElement
         init => field = ThrowIfNullOrEmpty(value);
     }
 
+    public CanvasUserMentionElement WithUserId(string userId) => this with { UserId = userId };
+
     [JsonPropertyName("thread_id")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? ThreadId
@@ -34,9 +36,13 @@ public record CanvasUserMentionElement : Element, IRichTextSubElement
         init => field = ThrowIfEmpty(value);
     }
 
+    public CanvasUserMentionElement WithThreadId(string? threadId) => this with { ThreadId = threadId };
+
     [JsonPropertyName("style")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public RichTextStyle? Style { get; init; }
+
+    public CanvasUserMentionElement WithStyle(RichTextStyle? style) => this with { Style = style };
 
     public override string Type => "canvas_user_mention";
 }

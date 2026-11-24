@@ -42,17 +42,39 @@ public record MultiConversationsSelect : MultiSelectMenuBase
         }
     }
 
+    public MultiConversationsSelect WithInitialConversations(IEnumerable<string?>? initialConversations)
+    {
+        return this with { InitialConversations = initialConversations.WhereNotNull() };
+    }
+
+    public MultiConversationsSelect WithInitialConversations(params string?[]? initialConversations)
+    {
+        return WithInitialConversations((IEnumerable<string?>?)initialConversations);
+    }
+
     protected override int? InitialSelectionCount => InitialConversations?.Count;
 
     [JsonPropertyName("default_to_current_conversation")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public bool? DefaultToCurrentConversation { get; init; }
 
+    public MultiConversationsSelect WithDefaultToCurrentConversation(bool? defaultToCurrentConversation = true)
+    {
+        return this with { DefaultToCurrentConversation = defaultToCurrentConversation };
+    }
+
     [JsonPropertyName("filter")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public ConversationFilterObject? Filter { get; init; }
 
+    public MultiConversationsSelect WithFilter(ConversationFilterObject? filter) => this with { Filter = filter };
+
     [JsonPropertyName("focus_on_load")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public bool? FocusOnLoad { get; init; }
+
+    public MultiConversationsSelect WithFocusOnLoad(bool? focusOnLoad = true)
+    {
+        return this with { FocusOnLoad = focusOnLoad };
+    }
 }

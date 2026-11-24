@@ -29,7 +29,14 @@ public record ChannelsSelect : SelectMenuBase
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? InitialChannel { get; init; }
 
+    public ChannelsSelect WithInitialChannel(string? initialChannel) => this with { InitialChannel = initialChannel };
+
     [JsonPropertyName("response_url_enabled")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public bool? ResponseUrlEnabled { get; init; }
+
+    public ChannelsSelect WithResponseUrlEnabled(bool? responseUrlEnabled = true)
+    {
+        return this with { ResponseUrlEnabled = responseUrlEnabled };
+    }
 }

@@ -35,6 +35,8 @@ public record MessageSurface
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? Text { get; init; }
 
+    public MessageSurface WithText(string? text) => this with { Text = text };
+
     [JsonPropertyName("blocks")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public IReadOnlyList<IMessageBlock>? Blocks
@@ -43,11 +45,31 @@ public record MessageSurface
         init => field = ThrowIfExceedsCount(Freeze(value), MaxBlocks);
     }
 
+    public MessageSurface WithBlocks(IEnumerable<IMessageBlock?>? blocks)
+    {
+        return this with { Blocks = blocks.WhereNotNull() };
+    }
+
+    public MessageSurface WithBlocks(params IMessageBlock?[]? blocks)
+    {
+        return WithBlocks((IEnumerable<IMessageBlock?>?)blocks);
+    }
+
+    /// <summary>Returns a copy with <paramref name="blocks"/> appended to <see cref="Blocks"/>, skipping <c>null</c> items.</summary>
+    public MessageSurface Add(params IMessageBlock?[] blocks)
+    {
+        return this with { Blocks = [..Blocks ?? Array.Empty<IMessageBlock>(), ..blocks.WhereNotNull()] };
+    }
+
     [JsonPropertyName("thread_ts")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? ThreadTs { get; init; }
 
+    public MessageSurface WithThreadTs(string? threadTs) => this with { ThreadTs = threadTs };
+
     [JsonPropertyName("mrkdwn")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public bool? Mrkdwn { get; init; }
+
+    public MessageSurface WithMrkdwn(bool? mrkdwn = true) => this with { Mrkdwn = mrkdwn };
 }

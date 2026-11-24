@@ -24,9 +24,13 @@ public record TextElement : Element, IRichTextPreformattedSubElement
         init => field = ThrowIfNull(value);
     }
 
+    public TextElement WithText(string text) => this with { Text = text };
+
     [JsonPropertyName("style")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public RichTextStyle? Style { get; init; }
+
+    public TextElement WithStyle(RichTextStyle? style) => this with { Style = style };
 
     public override string Type => "text";
 }

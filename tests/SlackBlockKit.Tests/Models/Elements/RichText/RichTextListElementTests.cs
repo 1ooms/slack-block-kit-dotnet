@@ -1,3 +1,4 @@
+
 namespace SlackBlockKit.Tests.Models.Elements.RichText;
 
 public class RichTextListElementTests

@@ -44,6 +44,8 @@ public record AttachmentMentionElement : Element, IRichTextSubElement
         init => field = ThrowIfNullOrEmpty(value);
     }
 
+    public AttachmentMentionElement WithUrl(string url) => this with { Url = url };
+
     [JsonPropertyName("text")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? Text
@@ -51,6 +53,8 @@ public record AttachmentMentionElement : Element, IRichTextSubElement
         get;
         init => field = ThrowIfEmpty(value);
     }
+
+    public AttachmentMentionElement WithText(string? text) => this with { Text = text };
 
     [JsonPropertyName("app_id")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
@@ -60,6 +64,8 @@ public record AttachmentMentionElement : Element, IRichTextSubElement
         init => field = ThrowIfEmpty(value);
     }
 
+    public AttachmentMentionElement WithAppId(string? appId) => this with { AppId = appId };
+
     [JsonPropertyName("entity_id")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? EntityId
@@ -67,6 +73,8 @@ public record AttachmentMentionElement : Element, IRichTextSubElement
         get;
         init => field = ThrowIfEmpty(value);
     }
+
+    public AttachmentMentionElement WithEntityId(string? entityId) => this with { EntityId = entityId };
 
     [JsonPropertyName("icon_url")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
@@ -76,6 +84,8 @@ public record AttachmentMentionElement : Element, IRichTextSubElement
         init => field = ThrowIfEmpty(value);
     }
 
+    public AttachmentMentionElement WithIconUrl(string? iconUrl) => this with { IconUrl = iconUrl };
+
     [JsonPropertyName("channel_id")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? ChannelId
@@ -83,6 +93,8 @@ public record AttachmentMentionElement : Element, IRichTextSubElement
         get;
         init => field = ThrowIfEmpty(value);
     }
+
+    public AttachmentMentionElement WithChannelId(string? channelId) => this with { ChannelId = channelId };
 
     [JsonPropertyName("ts")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
@@ -92,9 +104,16 @@ public record AttachmentMentionElement : Element, IRichTextSubElement
         init => field = ThrowIfEmpty(value);
     }
 
+    public AttachmentMentionElement WithTs(string? ts) => this with { Ts = ts };
+
     [JsonPropertyName("full_size_preview_enabled")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public bool? FullSizePreviewEnabled { get; init; }
+
+    public AttachmentMentionElement WithFullSizePreviewEnabled(bool? fullSizePreviewEnabled = true)
+    {
+        return this with { FullSizePreviewEnabled = fullSizePreviewEnabled };
+    }
 
     [JsonPropertyName("icon_name")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
@@ -104,12 +123,19 @@ public record AttachmentMentionElement : Element, IRichTextSubElement
         init => field = ThrowIfEmpty(value);
     }
 
+    public AttachmentMentionElement WithIconName(string? iconName) => this with { IconName = iconName };
+
     [JsonPropertyName("reference_object_type")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? ReferenceObjectType
     {
         get;
         init => field = ThrowIfEmpty(value);
+    }
+
+    public AttachmentMentionElement WithReferenceObjectType(string? referenceObjectType)
+    {
+        return this with { ReferenceObjectType = referenceObjectType };
     }
 
     [JsonPropertyName("product_name")]
@@ -120,9 +146,13 @@ public record AttachmentMentionElement : Element, IRichTextSubElement
         init => field = ThrowIfEmpty(value);
     }
 
+    public AttachmentMentionElement WithProductName(string? productName) => this with { ProductName = productName };
+
     [JsonPropertyName("style")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public RichTextStyle? Style { get; init; }
+
+    public AttachmentMentionElement WithStyle(RichTextStyle? style) => this with { Style = style };
 
     public override string Type => "attachment_mention";
 }

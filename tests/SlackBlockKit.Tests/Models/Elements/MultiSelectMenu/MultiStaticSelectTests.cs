@@ -188,4 +188,21 @@ public class MultiStaticSelectTests
             };
         Assert.Equal(2, select.MaxSelectedItems);
     }
+
+    [Fact]
+    public void WithInitialOptions_Values_SearchesOptionsAndGroups()
+    {
+        var select = new MultiStaticSelect("tags",
+                optionGroups: [new OptionGroupObject("A", [Option("a")]), new OptionGroupObject("B", [Option("b")])])
+            .WithInitialOptions("b", "a");
+
+        Assert.Equal(["b", "a"], select.InitialOptions!.Select(o => o.Value));
+    }
+
+    [Fact]
+    public void WithInitialOptions_UnknownValue_Throws()
+    {
+        Assert.Throws<InvalidOperationException>(() =>
+            new MultiStaticSelect("tags", [Option("a")]).WithInitialOptions("missing"));
+    }
 }

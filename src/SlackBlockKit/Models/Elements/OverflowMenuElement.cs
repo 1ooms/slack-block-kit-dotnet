@@ -30,7 +30,26 @@ public record OverflowMenuElement : ActionElement, IActionsElement, ISectionElem
         init => field = ThrowIfNullOrEmptyOrExceedsCount(Freeze(value), MaxOptions);
     }
 
+    public OverflowMenuElement WithOptions(IEnumerable<OverflowOptionObject?> options)
+    {
+        return this with { Options = options.WhereNotNull() };
+    }
+
+    public OverflowMenuElement WithOptions(params OverflowOptionObject?[] options)
+    {
+        return WithOptions((IEnumerable<OverflowOptionObject?>)options);
+    }
+
     [JsonPropertyName("confirm")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public ConfirmationDialogObject? Confirm { get; init; }
+
+    public OverflowMenuElement WithConfirm(ConfirmationDialogObject? confirm) => this with { Confirm = confirm };
+
+    public OverflowMenuElement WithConfirm(string title, string text, string confirm = "Confirm",
+        string deny = "Cancel",
+        ConfirmationDialogStyle? style = null)
+    {
+        return WithConfirm(new ConfirmationDialogObject(title, text, confirm, deny, style));
+    }
 }

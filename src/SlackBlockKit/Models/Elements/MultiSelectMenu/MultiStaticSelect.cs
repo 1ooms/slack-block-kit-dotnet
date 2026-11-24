@@ -46,6 +46,16 @@ public record MultiStaticSelect : MultiSelectMenuBase
         }
     }
 
+    public MultiStaticSelect WithOptions(IEnumerable<PlainTextOptionObject?>? options)
+    {
+        return this with { Options = options.WhereNotNull() };
+    }
+
+    public MultiStaticSelect WithOptions(params PlainTextOptionObject?[]? options)
+    {
+        return WithOptions((IEnumerable<PlainTextOptionObject?>?)options);
+    }
+
     [JsonPropertyName("option_groups")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public IReadOnlyList<OptionGroupObject>? OptionGroups
@@ -59,6 +69,16 @@ public record MultiStaticSelect : MultiSelectMenuBase
             OptionValidation.ValidateInitialOptions(Options, value, InitialOptions);
             field = value;
         }
+    }
+
+    public MultiStaticSelect WithOptionGroups(IEnumerable<OptionGroupObject?>? optionGroups)
+    {
+        return this with { OptionGroups = optionGroups.WhereNotNull() };
+    }
+
+    public MultiStaticSelect WithOptionGroups(params OptionGroupObject?[]? optionGroups)
+    {
+        return WithOptionGroups((IEnumerable<OptionGroupObject?>?)optionGroups);
     }
 
     [JsonPropertyName("initial_options")]
@@ -76,9 +96,31 @@ public record MultiStaticSelect : MultiSelectMenuBase
         }
     }
 
+    public MultiStaticSelect WithInitialOptions(IEnumerable<PlainTextOptionObject?>? initialOptions)
+    {
+        return this with { InitialOptions = initialOptions.WhereNotNull() };
+    }
+
+    public MultiStaticSelect WithInitialOptions(params PlainTextOptionObject?[]? initialOptions)
+    {
+        return WithInitialOptions((IEnumerable<PlainTextOptionObject?>?)initialOptions);
+    }
+
+    /// <summary>
+    /// Returns a copy with the options whose values are <paramref name="values"/> selected initially, searched in
+    /// <see cref="Options"/> and <see cref="OptionGroups"/>. Add the options first.
+    /// </summary>
+    /// <exception cref="InvalidOperationException">Thrown when a value matches none of the options.</exception>
+    public MultiStaticSelect WithInitialOptions(params string[] values)
+    {
+        return WithInitialOptions(OptionValidation.FindAll(OptionValidation.All(Options, OptionGroups), values));
+    }
+
     protected override int? InitialSelectionCount => InitialOptions?.Count;
 
     [JsonPropertyName("focus_on_load")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public bool? FocusOnLoad { get; init; }
+
+    public MultiStaticSelect WithFocusOnLoad(bool? focusOnLoad = true) => this with { FocusOnLoad = focusOnLoad };
 }

@@ -34,12 +34,19 @@ public record OverflowOptionObject : OptionObject
         init => field = ThrowIfNullOrExceedsLength(value, MaxTextLength);
     }
 
+    public OverflowOptionObject WithText(PlainTextObject text) => this with { Text = text };
+
     [JsonPropertyName("description")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public PlainTextObject? Description
     {
         get;
         init => field = ThrowIfExceedsLength(value, MaxDescriptionLength);
+    }
+
+    public OverflowOptionObject WithDescription(PlainTextObject? description)
+    {
+        return this with { Description = description };
     }
 
     [JsonPropertyName("url")]
@@ -49,6 +56,8 @@ public record OverflowOptionObject : OptionObject
         get;
         init => field = ThrowIfEmptyOrExceedsLength(value, MaxUrlLength);
     }
+
+    public OverflowOptionObject WithUrl(string? url) => this with { Url = url };
 
     internal override TextObject OptionText => Text;
 

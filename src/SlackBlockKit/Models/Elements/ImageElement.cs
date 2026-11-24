@@ -22,13 +22,14 @@ public record ImageElement : Element, IContextElement, ISectionElement
 
     public override string Type => "image";
 
-
     [JsonPropertyName("alt_text")]
     public string AltText
     {
         get;
         init => field = ThrowIfNull(value);
     }
+
+    public ImageElement WithAltText(string altText) => this with { AltText = altText };
 
     [JsonPropertyName("image_url")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
@@ -38,9 +39,13 @@ public record ImageElement : Element, IContextElement, ISectionElement
         init => field = ThrowIfEmptyOrExceedsLength(value, MaxImageUrlLength);
     }
 
+    public ImageElement WithImageUrl(string? imageUrl) => this with { ImageUrl = imageUrl };
+
     [JsonPropertyName("slack_file")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public SlackFileObject? SlackFile { get; init; }
+
+    public ImageElement WithSlackFile(SlackFileObject? slackFile) => this with { SlackFile = slackFile };
 
     public static ImageElement FromImageUrl(string altText, string imageUrl)
     {

@@ -44,6 +44,16 @@ public record CheckboxesElement : ActionElement, IActionsElement, IInputElement,
         }
     }
 
+    public CheckboxesElement WithOptions(IEnumerable<TextOptionObject?> options)
+    {
+        return this with { Options = options.WhereNotNull() };
+    }
+
+    public CheckboxesElement WithOptions(params TextOptionObject?[] options)
+    {
+        return WithOptions((IEnumerable<TextOptionObject?>)options);
+    }
+
     [JsonPropertyName("initial_options")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public IReadOnlyList<TextOptionObject>? InitialOptions
@@ -57,13 +67,38 @@ public record CheckboxesElement : ActionElement, IActionsElement, IInputElement,
         }
     }
 
+    public CheckboxesElement WithInitialOptions(IEnumerable<TextOptionObject?>? initialOptions)
+    {
+        return this with { InitialOptions = initialOptions.WhereNotNull() };
+    }
+
+    public CheckboxesElement WithInitialOptions(params TextOptionObject?[]? initialOptions)
+    {
+        return WithInitialOptions((IEnumerable<TextOptionObject?>?)initialOptions);
+    }
+
+    public CheckboxesElement WithInitialOptions(params string[] values)
+    {
+        return WithInitialOptions(OptionValidation.FindAll(Options, values));
+    }
+
     [JsonPropertyName("confirm")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public ConfirmationDialogObject? Confirm { get; init; }
 
+    public CheckboxesElement WithConfirm(ConfirmationDialogObject? confirm) => this with { Confirm = confirm };
+
+    public CheckboxesElement WithConfirm(string title, string text, string confirm = "Confirm", string deny = "Cancel",
+        ConfirmationDialogStyle? style = null)
+    {
+        return WithConfirm(new ConfirmationDialogObject(title, text, confirm, deny, style));
+    }
+
     [JsonPropertyName("focus_on_load")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public bool? FocusOnLoad { get; init; }
+
+    public CheckboxesElement WithFocusOnLoad(bool? focusOnLoad = true) => this with { FocusOnLoad = focusOnLoad };
 
     [JsonPropertyName("visible_to_user_ids")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
@@ -71,6 +106,16 @@ public record CheckboxesElement : ActionElement, IActionsElement, IInputElement,
     {
         get;
         init => field = Freeze(value);
+    }
+
+    public CheckboxesElement WithVisibleToUserIds(IEnumerable<string?>? visibleToUserIds)
+    {
+        return this with { VisibleToUserIds = visibleToUserIds.WhereNotNull() };
+    }
+
+    public CheckboxesElement WithVisibleToUserIds(params string?[]? visibleToUserIds)
+    {
+        return WithVisibleToUserIds((IEnumerable<string?>?)visibleToUserIds);
     }
 
     private static void ValidateInitialOptions(IReadOnlyList<TextOptionObject> options,

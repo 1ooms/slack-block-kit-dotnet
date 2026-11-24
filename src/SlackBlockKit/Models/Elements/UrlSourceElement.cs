@@ -23,10 +23,14 @@ public record UrlSourceElement : Element
         init => field = ThrowIfNull(value);
     }
 
+    public UrlSourceElement WithUrl(string url) => this with { Url = url };
+
     [JsonPropertyName("text")]
     public string Text
     {
         get;
         init => field = ThrowIfNull(value);
     }
+
+    public UrlSourceElement WithText(string text) => this with { Text = text };
 }

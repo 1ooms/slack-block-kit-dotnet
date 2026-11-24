@@ -16,7 +16,7 @@ public class DeserializationConstructorTests
     public void TypesWithSeveralPublicConstructors_DesignateOneForDeserialization()
     {
         var offenders = typeof(SlackSerializer).Assembly.GetExportedTypes()
-            .Where(type => type is { IsClass: true, IsAbstract: false, Namespace: not "SlackBlockKit.Builders" })
+            .Where(type => type is { IsClass: true, IsAbstract: false })
             .Where(type => type.GetConstructors().Length > 1)
             .Where(type => type.GetConstructors(AnyInstance).Count(HasJsonConstructor) != 1)
             .Select(type => type.FullName)

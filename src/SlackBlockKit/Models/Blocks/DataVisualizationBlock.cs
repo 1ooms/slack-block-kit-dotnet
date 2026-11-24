@@ -27,10 +27,14 @@ public record DataVisualizationBlock : Block, IMessageBlock, IHomeBlock
         init => field = ThrowIfNullOrEmptyOrExceedsLength(value, MaxTitleLength);
     }
 
+    public DataVisualizationBlock WithTitle(string title) => this with { Title = title };
+
     [JsonPropertyName("chart")]
     public Chart Chart
     {
         get;
         init => field = ThrowIfNull(value);
     }
+
+    public DataVisualizationBlock WithChart(Chart chart) => this with { Chart = chart };
 }

@@ -30,6 +30,8 @@ public record TextOptionObject : OptionObject
         init => field = ThrowIfNullOrExceedsLength(value, MaxTextLength);
     }
 
+    public TextOptionObject WithText(TextObject text) => this with { Text = text };
+
     [JsonPropertyName("description")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public TextObject? Description
@@ -37,6 +39,8 @@ public record TextOptionObject : OptionObject
         get;
         init => field = ThrowIfExceedsLength(value, MaxDescriptionLength);
     }
+
+    public TextOptionObject WithDescription(TextObject? description) => this with { Description = description };
 
     internal override TextObject OptionText => Text;
 

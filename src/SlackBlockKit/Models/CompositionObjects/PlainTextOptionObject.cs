@@ -29,12 +29,19 @@ public record PlainTextOptionObject : OptionObject
         init => field = ThrowIfNullOrExceedsLength(value, MaxTextLength);
     }
 
+    public PlainTextOptionObject WithText(PlainTextObject text) => this with { Text = text };
+
     [JsonPropertyName("description")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public PlainTextObject? Description
     {
         get;
         init => field = ThrowIfExceedsLength(value, MaxDescriptionLength);
+    }
+
+    public PlainTextOptionObject WithDescription(PlainTextObject? description)
+    {
+        return this with { Description = description };
     }
 
     internal override TextObject OptionText => Text;

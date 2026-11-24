@@ -56,6 +56,8 @@ public record InputBlock : Block, IMessageBlock, IModalBlock, IHomeBlock
         init => field = ThrowIfNullOrExceedsLength(value, MaxLabelLength);
     }
 
+    public InputBlock WithLabel(PlainTextObject label) => this with { Label = label };
+
     [JsonPropertyName("element")]
     public IInputElement Element
     {
@@ -63,9 +65,13 @@ public record InputBlock : Block, IMessageBlock, IModalBlock, IHomeBlock
         init => field = ThrowIfNull(value);
     }
 
+    public InputBlock WithElement(IInputElement element) => this with { Element = element };
+
     [JsonPropertyName("dispatch_action")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public bool? DispatchAction { get; init; }
+
+    public InputBlock WithDispatchAction(bool? dispatchAction = true) => this with { DispatchAction = dispatchAction };
 
     [JsonPropertyName("hint")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
@@ -75,7 +81,11 @@ public record InputBlock : Block, IMessageBlock, IModalBlock, IHomeBlock
         init => field = ThrowIfExceedsLength(value, MaxHintLength);
     }
 
+    public InputBlock WithHint(PlainTextObject? hint) => this with { Hint = hint };
+
     [JsonPropertyName("optional")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public bool? Optional { get; init; }
+
+    public InputBlock WithOptional(bool? optional = true) => this with { Optional = optional };
 }

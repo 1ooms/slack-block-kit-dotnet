@@ -32,10 +32,21 @@ public record PlanBlock : Block, IMessageBlock
         init => field = ThrowIfNull(value);
     }
 
+    public PlanBlock WithTitle(string title) => this with { Title = title };
+
     [JsonPropertyName("tasks")]
     public IReadOnlyList<TaskCardBlock> Tasks
     {
         get;
         init => field = ThrowIfNullOrExceedsCount(Freeze(value), MaxTasks);
     }
+
+    public PlanBlock WithTasks(IEnumerable<TaskCardBlock?> tasks) => this with { Tasks = tasks.WhereNotNull() };
+
+    public PlanBlock WithTasks(params TaskCardBlock?[] tasks)
+    {
+        return WithTasks((IEnumerable<TaskCardBlock?>)tasks);
+    }
+
+    public PlanBlock Add(params TaskCardBlock?[] tasks) => this with { Tasks = [..Tasks, ..tasks.WhereNotNull()] };
 }

@@ -107,4 +107,39 @@ public class CheckboxesElementTests
         };
         Assert.Single(cleared.Options);
     }
+
+    [Fact]
+    public void WithInitialOptions_Values_SelectsMatchingOptionsInOrderWithoutDuplicates()
+    {
+        var checkboxes = new CheckboxesElement([TextOption("a"), TextOption("b")], "c")
+            .WithInitialOptions("b", "a", "b");
+
+        Assert.Equal(["b", "a"], checkboxes.InitialOptions!.Select(o => o.Value));
+    }
+
+    [Fact]
+    public void WithInitialOptions_NoValues_ClearsSelection()
+    {
+        var checkboxes = new CheckboxesElement([TextOption("a")], "c").WithInitialOptions("a")
+            .WithInitialOptions(Array.Empty<string>());
+
+        Assert.Null(checkboxes.InitialOptions);
+    }
+
+    [Fact]
+    public void WithInitialOptions_UnknownValue_Throws()
+    {
+        var checkboxes = new CheckboxesElement([TextOption("a")], "c");
+
+        Assert.Throws<InvalidOperationException>(() => checkboxes.WithInitialOptions("missing"));
+    }
+
+    [Fact]
+    public void WithVisibleToUserIdsAndWithConfirm_SetProperties()
+    {
+        var checkboxes = new CheckboxesElement([TextOption("a")], "c").WithVisibleToUserIds("U1").WithConfirm("T", "X");
+
+        Assert.Equal(["U1"], checkboxes.VisibleToUserIds!);
+        Assert.Equal("T", checkboxes.Confirm!.Title.Text);
+    }
 }

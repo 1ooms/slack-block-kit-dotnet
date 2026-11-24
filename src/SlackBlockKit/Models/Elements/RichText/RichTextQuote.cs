@@ -27,7 +27,19 @@ public record RichTextQuoteElement : RichTextElement
         init => field = ThrowIfNull(Freeze(value));
     }
 
+    public RichTextQuoteElement WithElements(IEnumerable<IRichTextSubElement?> elements)
+    {
+        return this with { Elements = elements.WhereNotNull() };
+    }
+
+    public RichTextQuoteElement WithElements(params IRichTextSubElement?[] elements)
+    {
+        return WithElements((IEnumerable<IRichTextSubElement?>)elements);
+    }
+
     [JsonIgnore] public bool? Border { get; init; }
+
+    public RichTextQuoteElement WithBorder(bool? border = true) => this with { Border = border };
 
     /// <summary>
     /// <see cref="Border"/> as <c>0</c> or <c>1</c>, which is how Slack represents it.
@@ -42,4 +54,9 @@ public record RichTextQuoteElement : RichTextElement
     }
 
     public override string Type => "rich_text_quote";
+
+    public RichTextQuoteElement Add(params IRichTextSubElement?[] elements)
+    {
+        return this with { Elements = [..Elements, ..elements.WhereNotNull()] };
+    }
 }

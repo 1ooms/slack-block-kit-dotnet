@@ -1,3 +1,4 @@
+
 namespace SlackBlockKit.Tests.Models.Blocks;
 
 public class SectionBlockTests
@@ -152,5 +153,31 @@ public class SectionBlockTests
         Assert.Equal("go", Assert.IsType<ButtonElement>(block.Accessory).ActionId);
         Assert.True(block.Expand);
         Assert.Equal("section_1", block.BlockId);
+    }
+
+    [Fact]
+    public void WithTextAndWithPlainText_SetTextType()
+    {
+        var section = new SectionBlock("Text").WithPlainText("Plain", true);
+
+        Assert.True(Assert.IsType<PlainTextObject>(section.Text).Emoji);
+        Assert.IsType<MarkdownTextObject>(section.WithText("*Bold*").Text);
+    }
+
+    [Fact]
+    public void WithFields_Strings_SetsMarkdownFields()
+    {
+        var section = new SectionBlock("Details").WithFields("*Version*", "*Duration*");
+
+        Assert.All(section.Fields!, field => Assert.IsType<MarkdownTextObject>(field));
+        Assert.Equal(["*Version*", "*Duration*"], section.Fields!.Select(f => f.Text));
+    }
+
+    [Fact]
+    public void WithFields_TextObjects_SkipsNulls()
+    {
+        var section = new SectionBlock("Details").WithFields(new PlainTextObject("A"), null);
+
+        Assert.Single(section.Fields!);
     }
 }

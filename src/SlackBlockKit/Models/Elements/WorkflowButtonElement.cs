@@ -46,6 +46,8 @@ public record WorkflowButtonElement : ActionElement, IActionsElement, ISectionEl
         init => field = ThrowIfNullOrExceedsLength(value, MaxTextLength);
     }
 
+    public WorkflowButtonElement WithText(PlainTextObject text) => this with { Text = text };
+
     [JsonPropertyName("workflow")]
     public WorkflowObject Workflow
     {
@@ -53,9 +55,13 @@ public record WorkflowButtonElement : ActionElement, IActionsElement, ISectionEl
         init => field = ThrowIfNull(value);
     }
 
+    public WorkflowButtonElement WithWorkflow(WorkflowObject workflow) => this with { Workflow = workflow };
+
     [JsonPropertyName("style")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public ButtonStyle? Style { get; init; }
+
+    public WorkflowButtonElement WithStyle(ButtonStyle? style) => this with { Style = style };
 
     [JsonPropertyName("accessibility_label")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
@@ -63,5 +69,10 @@ public record WorkflowButtonElement : ActionElement, IActionsElement, ISectionEl
     {
         get;
         init => field = ThrowIfExceedsLength(value, MaxAccessibilityLabelLength);
+    }
+
+    public WorkflowButtonElement WithAccessibilityLabel(string? accessibilityLabel)
+    {
+        return this with { AccessibilityLabel = accessibilityLabel };
     }
 }

@@ -1,3 +1,4 @@
+
 namespace SlackBlockKit.Tests.Models.Surfaces;
 
 public class ModalSurfaceTests
@@ -118,5 +119,29 @@ public class ModalSurfaceTests
         Assert.Equal("Title", modal.Title.Text);
         Assert.IsType<DividerBlock>(Assert.Single(modal.Blocks));
         Assert.Equal("callback", modal.CallbackId);
+    }
+
+    [Fact]
+    public void TitleConstructor_StartsWithoutBlocks()
+    {
+        var modal = new ModalSurface("Feedback");
+
+        Assert.Equal("Feedback", modal.Title.Text);
+        Assert.Empty(modal.Blocks);
+    }
+
+    [Fact]
+    public void FluentChain_SetsButtonsAndBlocks()
+    {
+        var modal = new ModalSurface("Feedback")
+            .WithSubmit("Send")
+            .WithClose("Cancel")
+            .WithCallbackId("feedback")
+            .WithNotifyOnClose()
+            .Add(new InputBlock("Comments", new PlainTextInputElement("comments")), new DividerBlock());
+
+        Assert.Equal(("Send", "Cancel", "feedback"), (modal.Submit!.Text, modal.Close!.Text, modal.CallbackId));
+        Assert.True(modal.NotifyOnClose);
+        Assert.Equal(2, modal.Blocks.Count);
     }
 }

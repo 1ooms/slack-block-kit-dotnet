@@ -29,4 +29,14 @@ public record DispatchActionConfigurationObject : CompositionObject
         get;
         init => field = ThrowIfNullOrEmpty(Freeze(value));
     }
+
+    public DispatchActionConfigurationObject WithTriggerActionsOn(IEnumerable<TriggerActions> triggerActionsOn)
+    {
+        return this with { TriggerActionsOn = triggerActionsOn.ToList() };
+    }
+
+    public DispatchActionConfigurationObject WithTriggerActionsOn(params TriggerActions[] triggerActionsOn)
+    {
+        return WithTriggerActionsOn((IEnumerable<TriggerActions>)triggerActionsOn);
+    }
 }

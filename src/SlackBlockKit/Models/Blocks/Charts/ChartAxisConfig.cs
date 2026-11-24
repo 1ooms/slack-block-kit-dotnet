@@ -41,6 +41,16 @@ public record ChartAxisConfig
         }
     }
 
+    public ChartAxisConfig WithCategories(IEnumerable<string?> categories)
+    {
+        return this with { Categories = categories.WhereNotNull() };
+    }
+
+    public ChartAxisConfig WithCategories(params string?[] categories)
+    {
+        return WithCategories((IEnumerable<string?>)categories);
+    }
+
     [JsonPropertyName("x_label")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? XLabel
@@ -49,6 +59,8 @@ public record ChartAxisConfig
         init => field = ThrowIfExceedsLength(value, MaxLabelLength);
     }
 
+    public ChartAxisConfig WithXLabel(string? xLabel) => this with { XLabel = xLabel };
+
     [JsonPropertyName("y_label")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? YLabel
@@ -56,4 +68,6 @@ public record ChartAxisConfig
         get;
         init => field = ThrowIfExceedsLength(value, MaxLabelLength);
     }
+
+    public ChartAxisConfig WithYLabel(string? yLabel) => this with { YLabel = yLabel };
 }

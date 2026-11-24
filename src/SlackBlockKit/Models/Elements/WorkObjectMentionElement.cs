@@ -36,6 +36,8 @@ public record WorkObjectMentionElement : Element, IRichTextSubElement
         init => field = ThrowIfNullOrEmpty(value);
     }
 
+    public WorkObjectMentionElement WithEntityId(string entityId) => this with { EntityId = entityId };
+
     [JsonPropertyName("app_id")]
     public string AppId
     {
@@ -43,12 +45,16 @@ public record WorkObjectMentionElement : Element, IRichTextSubElement
         init => field = ThrowIfNullOrEmpty(value);
     }
 
+    public WorkObjectMentionElement WithAppId(string appId) => this with { AppId = appId };
+
     [JsonPropertyName("text")]
     public string Text
     {
         get;
         init => field = ThrowIfNullOrEmpty(value);
     }
+
+    public WorkObjectMentionElement WithText(string text) => this with { Text = text };
 
     [JsonPropertyName("url")]
     public string Url
@@ -61,6 +67,8 @@ public record WorkObjectMentionElement : Element, IRichTextSubElement
         }
     }
 
+    public WorkObjectMentionElement WithUrl(string url) => this with { Url = url };
+
     [JsonPropertyName("icon_url")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? IconUrl
@@ -69,9 +77,16 @@ public record WorkObjectMentionElement : Element, IRichTextSubElement
         init => field = ThrowIfEmpty(value);
     }
 
+    public WorkObjectMentionElement WithIconUrl(string? iconUrl) => this with { IconUrl = iconUrl };
+
     [JsonPropertyName("full_size_preview_enabled")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public bool? FullSizePreviewEnabled { get; init; }
+
+    public WorkObjectMentionElement WithFullSizePreviewEnabled(bool? fullSizePreviewEnabled = true)
+    {
+        return this with { FullSizePreviewEnabled = fullSizePreviewEnabled };
+    }
 
     [JsonPropertyName("product_name")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
@@ -81,9 +96,13 @@ public record WorkObjectMentionElement : Element, IRichTextSubElement
         init => field = ThrowIfEmpty(value);
     }
 
+    public WorkObjectMentionElement WithProductName(string? productName) => this with { ProductName = productName };
+
     [JsonPropertyName("style")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public RichTextStyle? Style { get; init; }
+
+    public WorkObjectMentionElement WithStyle(RichTextStyle? style) => this with { Style = style };
 
     public override string Type => "work_object_mention";
 }

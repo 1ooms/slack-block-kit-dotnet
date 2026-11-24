@@ -24,9 +24,13 @@ public record UsergroupElement : Element, IRichTextSubElement
         init => field = ThrowIfNullOrEmpty(value);
     }
 
+    public UsergroupElement WithUsergroupId(string usergroupId) => this with { UsergroupId = usergroupId };
+
     [JsonPropertyName("style")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public RichTextStyle? Style { get; init; }
+
+    public UsergroupElement WithStyle(RichTextStyle? style) => this with { Style = style };
 
     public override string Type => "usergroup";
 }

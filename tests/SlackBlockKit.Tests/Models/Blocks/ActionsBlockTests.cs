@@ -1,3 +1,4 @@
+
 namespace SlackBlockKit.Tests.Models.Blocks;
 
 public class ActionsBlockTests
@@ -24,6 +25,12 @@ public class ActionsBlockTests
     }
 
     [Fact]
+    public void ParamsConstructor_ThrowsWhenEmpty()
+    {
+        Assert.Throws<ArgumentException>(() => new ActionsBlock());
+    }
+
+    [Fact]
     public void Serialize_WritesElementsWithDiscriminators()
     {
         var json = ToJson(new ActionsBlock([
@@ -47,7 +54,7 @@ public class ActionsBlockTests
     public void Elements_ThrowsWhenNullOrEmpty()
     {
         Assert.Throws<ArgumentNullException>(() => new ActionsBlock((List<IActionsElement>)null!));
-        Assert.Throws<ArgumentException>(() => new ActionsBlock());
+        Assert.Throws<ArgumentException>(() => new ActionsBlock(new List<IActionsElement>()));
     }
 
     [Fact]
@@ -69,5 +76,74 @@ public class ActionsBlockTests
         var button = Assert.IsType<ButtonElement>(Assert.Single(block.Elements));
         Assert.Equal("go", button.ActionId);
         Assert.Equal("actions_1", block.BlockId);
+    }
+
+    [Fact]
+    public void Add_AppendsElementAndLeavesOriginalUnchanged()
+    {
+        var original = new ActionsBlock(new ButtonElement("A"));
+
+        var changed = original.Add(new DatePickerElement());
+
+        Assert.Single(original.Elements);
+        Assert.Equal(2, changed.Elements.Count);
+        Assert.IsType<DatePickerElement>(changed.Elements[1]);
+    }
+
+    [Fact]
+    public void Add_ThrowsWhenExceeding25Elements()
+    {
+        var block = new ActionsBlock(Enumerable.Range(0, 25).Select(IActionsElement (i) => new ButtonElement($"{i}"))
+            .ToList());
+
+        Assert.Throws<ArgumentException>(() => block.Add(new ButtonElement("26")));
+    }
+
+    [Fact]
+    public void Add_ElementsListCannotBeMutatedThroughCast()
+    {
+        var block = new ActionsBlock(new ButtonElement("A")).Add(new ButtonElement("B"));
+
+        Assert.ThrowsAny<NotSupportedException>(() =>
+            ((ICollection<IActionsElement>)block.Elements).Add(new ButtonElement("C")));
+    }
+
+    [Fact]
+    public void FluentChain_SerializesLikeConstructor()
+    {
+        var fluent = new ActionsBlock(new ButtonElement("Approve", "approve").Primary())
+            .Add(new ButtonElement("Roll back", "rollback").Danger())
+            .WithBlockId("deploy_actions");
+        var constructed = new ActionsBlock([
+            new ButtonElement("Approve", "approve", style: ButtonStyle.Primary),
+            new ButtonElement("Roll back", "rollback", style: ButtonStyle.Danger)
+        ], "deploy_actions");
+
+        Assert.Equal(SlackSerializer.Serialize(constructed), SlackSerializer.Serialize(fluent));
+    }
+
+    [Fact]
+    public void Add_AppendsElementsAndSkipsNulls()
+    {
+        var block = new ActionsBlock(new ButtonElement("A", "a"))
+            .Add(new ButtonElement("B", "b"), null, new ButtonElement("C", "c"));
+
+        Assert.Equal(["a", "b", "c"], block.Elements.Cast<ActionElement>().Select(e => e.ActionId));
+    }
+
+    [Fact]
+    public void WithElements_Params_ReplacesElementsAndSkipsNulls()
+    {
+        var block = new ActionsBlock(new ButtonElement("A", "a")).WithElements(null, new ButtonElement("B", "b"));
+
+        Assert.Equal("b", Assert.IsType<ButtonElement>(Assert.Single(block.Elements)).ActionId);
+    }
+
+    [Fact]
+    public void WithElements_OnlyNulls_Throws()
+    {
+        var block = new ActionsBlock(new ButtonElement("A", "a"));
+
+        Assert.Throws<ArgumentException>(() => block.WithElements((IActionsElement?)null));
     }
 }

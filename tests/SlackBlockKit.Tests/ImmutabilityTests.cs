@@ -2,7 +2,6 @@
 using System.Collections.ObjectModel;
 using System.Reflection;
 using System.Runtime.CompilerServices;
-using SlackBlockKit.Builders;
 
 namespace SlackBlockKit.Tests;
 
@@ -91,18 +90,6 @@ public class ImmutabilityTests
 
         Assert.Single(block.Rows);
         Assert.Single(block.Rows[0]);
-    }
-
-    [Fact]
-    public void Builder_UsedAfterBuildDoesNotChangeTheBuiltBlock()
-    {
-        var builder = new ActionsBuilder().Button("Go", "go");
-        var first = builder.Build();
-
-        builder.Button("Other", "other");
-
-        Assert.Single(first.Elements);
-        Assert.Equal(2, builder.Build().Elements.Count);
     }
 
     private static IEnumerable<object> SampleModels() =>
@@ -204,8 +191,7 @@ public class ImmutabilityTests
     private static IEnumerable<PropertyInfo> ModelProperties()
     {
         return typeof(SlackSerializer).Assembly.GetExportedTypes()
-            .Where(type => type.IsClass && !(type.IsAbstract && type.IsSealed) &&
-                           type.Namespace != "SlackBlockKit.Builders")
+            .Where(type => type.IsClass && !(type.IsAbstract && type.IsSealed))
             .SelectMany(type => type.GetProperties(DeclaredInstance));
     }
 
@@ -236,5 +222,15 @@ public class ImmutabilityTests
     private static string NameOf(PropertyInfo property)
     {
         return $"{property.DeclaringType!.Name}.{property.Name}";
+    }
+
+    [Fact]
+    public void FluentChaining_DoesNotMutateOriginalInstance()
+    {
+        var original = new ActionsBlock(new ButtonElement("Go", "go"));
+        var modified = original.Add(new ButtonElement("Other", "other"));
+
+        Assert.Single(original.Elements);
+        Assert.Equal(2, modified.Elements.Count);
     }
 }

@@ -31,4 +31,19 @@ public record ContextActionsBlock : Block, IMessageBlock
         get;
         init => field = ThrowIfNullOrEmptyOrExceedsCount(Freeze(value), MaxElements);
     }
+
+    public ContextActionsBlock WithElements(IEnumerable<IContextActionsElement?> elements)
+    {
+        return this with { Elements = elements.WhereNotNull() };
+    }
+
+    public ContextActionsBlock WithElements(params IContextActionsElement?[] elements)
+    {
+        return WithElements((IEnumerable<IContextActionsElement?>)elements);
+    }
+
+    public ContextActionsBlock Add(params IContextActionsElement?[] elements)
+    {
+        return this with { Elements = [..Elements, ..elements.WhereNotNull()] };
+    }
 }

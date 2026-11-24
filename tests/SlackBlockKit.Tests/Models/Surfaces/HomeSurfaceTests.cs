@@ -1,3 +1,4 @@
+
 namespace SlackBlockKit.Tests.Models.Surfaces;
 
 public class HomeSurfaceTests
@@ -78,5 +79,16 @@ public class HomeSurfaceTests
 
         Assert.IsType<DividerBlock>(Assert.Single(home.Blocks));
         Assert.Equal("metadata", home.PrivateMetadata);
+    }
+
+    [Fact]
+    public void FluentChain_AddsBlocks()
+    {
+        var home = new HomeSurface()
+            .WithCallbackId("home")
+            .Add(new HeaderBlock("Welcome"), new DividerBlock());
+
+        Assert.Equal("home", home.CallbackId);
+        Assert.Equal(2, home.Blocks.Count);
     }
 }

@@ -20,6 +20,8 @@ public record SlackIconObject : CompositionObject
     [JsonConverter(typeof(SlackIconConverter))]
     public SlackIcon Name { get; init; }
 
+    public SlackIconObject WithName(SlackIcon name) => this with { Name = name };
+
     public static implicit operator SlackIconObject(SlackIcon name) => new(name);
 }
 

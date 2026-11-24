@@ -23,5 +23,20 @@ public record RichTextBlock : Block, IMessageBlock, IModalBlock, IHomeBlock, ITa
         init => field = ThrowIfNull(Freeze(value));
     }
 
+    public RichTextBlock WithElements(IEnumerable<RichTextElement?> elements)
+    {
+        return this with { Elements = elements.WhereNotNull() };
+    }
+
+    public RichTextBlock WithElements(params RichTextElement?[] elements)
+    {
+        return WithElements((IEnumerable<RichTextElement?>)elements);
+    }
+
     public override string Type => "rich_text";
+
+    public RichTextBlock Add(params RichTextElement?[] elements)
+    {
+        return this with { Elements = [..Elements, ..elements.WhereNotNull()] };
+    }
 }

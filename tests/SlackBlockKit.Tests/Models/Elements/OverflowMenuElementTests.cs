@@ -49,4 +49,13 @@ public class OverflowMenuElementTests
         options.Add(OverflowOption("extra"));
         Assert.Throws<ArgumentException>(() => new OverflowMenuElement(options));
     }
+
+    [Fact]
+    public void WithConfirm_Strings_CreatesDialog()
+    {
+        var menu = new OverflowMenuElement([OverflowOption()]).WithConfirm("Sure?", "Really?");
+
+        Assert.Equal(("Sure?", "Confirm", "Cancel"), (menu.Confirm!.Title.Text, menu.Confirm.Confirm.Text,
+            menu.Confirm.Deny.Text));
+    }
 }

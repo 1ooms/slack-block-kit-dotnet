@@ -37,9 +37,13 @@ public record FileCitationDetails : CitationDetails
         init => field = ThrowIfNull(value);
     }
 
+    public FileCitationDetails WithFileId(string fileId) => this with { FileId = fileId };
+
     [JsonPropertyName("descriptor")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? Descriptor { get; init; }
+
+    public FileCitationDetails WithDescriptor(string? descriptor) => this with { Descriptor = descriptor };
 }
 
 /// <summary>
@@ -62,6 +66,8 @@ public record ExternalCitationDetails : CitationDetails
         init => field = ThrowIfNull(value);
     }
 
+    public ExternalCitationDetails WithAppName(string appName) => this with { AppName = appName };
+
     [JsonPropertyName("app_icon_url")]
     public string AppIconUrl
     {
@@ -72,6 +78,8 @@ public record ExternalCitationDetails : CitationDetails
             field = value;
         }
     }
+
+    public ExternalCitationDetails WithAppIconUrl(string appIconUrl) => this with { AppIconUrl = appIconUrl };
 }
 
 /// <summary>
@@ -95,13 +103,19 @@ public record WebCitationDetails : CitationDetails
         init => field = ThrowIfNull(value);
     }
 
+    public WebCitationDetails WithDisplayName(string displayName) => this with { DisplayName = displayName };
+
     [JsonPropertyName("title")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? Title { get; init; }
 
+    public WebCitationDetails WithTitle(string? title) => this with { Title = title };
+
     [JsonPropertyName("snippet")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? Snippet { get; init; }
+
+    public WebCitationDetails WithSnippet(string? snippet) => this with { Snippet = snippet };
 }
 
 /// <summary>
@@ -124,12 +138,16 @@ public record MessageCitationDetails : CitationDetails
         init => field = ThrowIfNull(value);
     }
 
+    public MessageCitationDetails WithChannel(string channel) => this with { Channel = channel };
+
     [JsonPropertyName("message_ts")]
     public string MessageTs
     {
         get;
         init => field = ThrowIfNull(value);
     }
+
+    public MessageCitationDetails WithMessageTs(string messageTs) => this with { MessageTs = messageTs };
 }
 
 /// <summary>
@@ -150,4 +168,6 @@ public record MemoryCitationDetails : CitationDetails
         get;
         init => field = ThrowIfNull(value);
     }
+
+    public MemoryCitationDetails WithMemoryId(string memoryId) => this with { MemoryId = memoryId };
 }

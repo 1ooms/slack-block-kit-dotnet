@@ -31,7 +31,19 @@ public record RichTextPreformattedElement : RichTextElement
         init => field = ThrowIfNull(Freeze(value));
     }
 
+    public RichTextPreformattedElement WithElements(IEnumerable<IRichTextPreformattedSubElement?> elements)
+    {
+        return this with { Elements = elements.WhereNotNull() };
+    }
+
+    public RichTextPreformattedElement WithElements(params IRichTextPreformattedSubElement?[] elements)
+    {
+        return WithElements((IEnumerable<IRichTextPreformattedSubElement?>)elements);
+    }
+
     [JsonIgnore] public bool? Border { get; init; }
+
+    public RichTextPreformattedElement WithBorder(bool? border = true) => this with { Border = border };
 
     /// <summary>
     /// <see cref="Border"/> as <c>0</c> or <c>1</c>, which is how Slack represents it.
@@ -49,5 +61,12 @@ public record RichTextPreformattedElement : RichTextElement
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? Language { get; init; }
 
+    public RichTextPreformattedElement WithLanguage(string? language) => this with { Language = language };
+
     public override string Type => "rich_text_preformatted";
+
+    public RichTextPreformattedElement Add(params IRichTextPreformattedSubElement?[] elements)
+    {
+        return this with { Elements = [..Elements, ..elements.WhereNotNull()] };
+    }
 }

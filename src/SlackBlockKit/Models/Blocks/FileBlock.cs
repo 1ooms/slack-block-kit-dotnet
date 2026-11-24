@@ -24,10 +24,14 @@ public record FileBlock : Block, IMessageBlock
         init => field = ThrowIfNull(value);
     }
 
+    public FileBlock WithExternalId(string externalId) => this with { ExternalId = externalId };
+
     [JsonPropertyName("source")]
     public string Source
     {
         get;
         init => field = ThrowIfNull(value);
     }
+
+    public FileBlock WithSource(string source) => this with { Source = source };
 }

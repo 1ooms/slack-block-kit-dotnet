@@ -30,6 +30,16 @@ public record FileInputElement : ActionElement, IInputElement
         init => field = Freeze(value);
     }
 
+    public FileInputElement WithFiletypes(IEnumerable<string?>? filetypes)
+    {
+        return this with { Filetypes = filetypes.WhereNotNull() };
+    }
+
+    public FileInputElement WithFiletypes(params string?[]? filetypes)
+    {
+        return WithFiletypes((IEnumerable<string?>?)filetypes);
+    }
+
     [JsonPropertyName("max_files")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public int? MaxFiles
@@ -42,4 +52,6 @@ public record FileInputElement : ActionElement, IInputElement
             field = value;
         }
     }
+
+    public FileInputElement WithMaxFiles(int? maxFiles) => this with { MaxFiles = maxFiles };
 }

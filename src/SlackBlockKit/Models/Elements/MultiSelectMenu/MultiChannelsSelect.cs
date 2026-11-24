@@ -38,9 +38,21 @@ public record MultiChannelsSelect : MultiSelectMenuBase
         }
     }
 
+    public MultiChannelsSelect WithInitialChannels(IEnumerable<string?>? initialChannels)
+    {
+        return this with { InitialChannels = initialChannels.WhereNotNull() };
+    }
+
+    public MultiChannelsSelect WithInitialChannels(params string?[]? initialChannels)
+    {
+        return WithInitialChannels((IEnumerable<string?>?)initialChannels);
+    }
+
     protected override int? InitialSelectionCount => InitialChannels?.Count;
 
     [JsonPropertyName("focus_on_load")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public bool? FocusOnLoad { get; init; }
+
+    public MultiChannelsSelect WithFocusOnLoad(bool? focusOnLoad = true) => this with { FocusOnLoad = focusOnLoad };
 }

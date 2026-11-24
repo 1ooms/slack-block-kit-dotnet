@@ -24,10 +24,19 @@ public record ChartDataSeries
         init => field = ThrowIfNullOrEmptyOrExceedsLength(value, MaxNameLength);
     }
 
+    public ChartDataSeries WithName(string name) => this with { Name = name };
+
     [JsonPropertyName("data")]
     public IReadOnlyList<ChartDataPoint> Data
     {
         get;
         init => field = ThrowIfNullOrEmptyOrExceedsCount(Freeze(value), MaxDataPoints);
+    }
+
+    public ChartDataSeries WithData(IEnumerable<ChartDataPoint?> data) => this with { Data = data.WhereNotNull() };
+
+    public ChartDataSeries WithData(params ChartDataPoint?[] data)
+    {
+        return WithData((IEnumerable<ChartDataPoint?>)data);
     }
 }

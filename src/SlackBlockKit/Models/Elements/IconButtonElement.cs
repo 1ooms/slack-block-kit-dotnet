@@ -42,12 +42,16 @@ public record IconButtonElement : ActionElement, IContextActionsElement
 
     [JsonPropertyName("icon")] public IconButtonIcon Icon { get; init; }
 
+    public IconButtonElement WithIcon(IconButtonIcon icon) => this with { Icon = icon };
+
     [JsonPropertyName("text")]
     public PlainTextObject Text
     {
         get;
         init => field = ThrowIfNull(value);
     }
+
+    public IconButtonElement WithText(PlainTextObject text) => this with { Text = text };
 
     [JsonPropertyName("value")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
@@ -57,9 +61,19 @@ public record IconButtonElement : ActionElement, IContextActionsElement
         init => field = ThrowIfEmpty(value);
     }
 
+    public IconButtonElement WithValue(string? value) => this with { Value = value };
+
     [JsonPropertyName("confirm")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public ConfirmationDialogObject? Confirm { get; init; }
+
+    public IconButtonElement WithConfirm(ConfirmationDialogObject? confirm) => this with { Confirm = confirm };
+
+    public IconButtonElement WithConfirm(string title, string text, string confirm = "Confirm", string deny = "Cancel",
+        ConfirmationDialogStyle? style = null)
+    {
+        return WithConfirm(new ConfirmationDialogObject(title, text, confirm, deny, style));
+    }
 
     [JsonPropertyName("accessibility_label")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
@@ -69,11 +83,26 @@ public record IconButtonElement : ActionElement, IContextActionsElement
         init => field = ThrowIfExceedsLength(value, MaxAccessibilityLabelLength);
     }
 
+    public IconButtonElement WithAccessibilityLabel(string? accessibilityLabel)
+    {
+        return this with { AccessibilityLabel = accessibilityLabel };
+    }
+
     [JsonPropertyName("visible_to_user_ids")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public IReadOnlyList<string>? VisibleToUserIds
     {
         get;
         init => field = Freeze(value);
+    }
+
+    public IconButtonElement WithVisibleToUserIds(IEnumerable<string?>? visibleToUserIds)
+    {
+        return this with { VisibleToUserIds = visibleToUserIds.WhereNotNull() };
+    }
+
+    public IconButtonElement WithVisibleToUserIds(params string?[]? visibleToUserIds)
+    {
+        return WithVisibleToUserIds((IEnumerable<string?>?)visibleToUserIds);
     }
 }

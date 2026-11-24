@@ -35,6 +35,8 @@ public record HeaderBlock : Block, IMessageBlock, IModalBlock, IHomeBlock
         init => field = ThrowIfNullOrExceedsLength(value, MaxTextLength);
     }
 
+    public HeaderBlock WithText(PlainTextObject text) => this with { Text = text };
+
     [JsonPropertyName("level")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public int? Level
@@ -42,4 +44,6 @@ public record HeaderBlock : Block, IMessageBlock, IModalBlock, IHomeBlock
         get;
         init => field = ThrowIfNotBetween(value, MinLevel, MaxLevel);
     }
+
+    public HeaderBlock WithLevel(int? level) => this with { Level = level };
 }

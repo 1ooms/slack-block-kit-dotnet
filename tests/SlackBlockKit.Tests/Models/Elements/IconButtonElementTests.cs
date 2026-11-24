@@ -57,4 +57,18 @@ public class IconButtonElementTests
         Assert.Throws<ArgumentException>(() =>
             new IconButtonElement(IconButtonIcon.Trash, "Delete", accessibilityLabel: Chars(76)));
     }
+
+    [Fact]
+    public void FluentMethods_SetIconConfirmAndVisibleUsers()
+    {
+        var button = new IconButtonElement(IconButtonIcon.Trash, new PlainTextObject("Delete"), "delete")
+            .WithConfirm("Sure?", "Gone for good.", "Delete", "Keep", ConfirmationDialogStyle.Danger)
+            .WithVisibleToUserIds("U1", "U2")
+            .WithIcon(IconButtonIcon.Trash);
+
+        Assert.Equal(IconButtonIcon.Trash, button.Icon);
+        Assert.Equal(("Sure?", "Delete", ConfirmationDialogStyle.Danger),
+            (button.Confirm!.Title.Text, button.Confirm.Confirm.Text, button.Confirm.Style!.Value));
+        Assert.Equal(["U1", "U2"], button.VisibleToUserIds!);
+    }
 }

@@ -30,6 +30,8 @@ public record FileElement : Element, IRichTextSubElement
         init => field = ThrowIfNull(value);
     }
 
+    public FileElement WithFileId(string fileId) => this with { FileId = fileId };
+
     [JsonPropertyName("text")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? Text
@@ -37,6 +39,8 @@ public record FileElement : Element, IRichTextSubElement
         get;
         init => field = ThrowIfEmpty(value);
     }
+
+    public FileElement WithText(string? text) => this with { Text = text };
 
     [JsonPropertyName("url")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
@@ -46,13 +50,22 @@ public record FileElement : Element, IRichTextSubElement
         init => field = ThrowIfEmpty(value);
     }
 
+    public FileElement WithUrl(string? url) => this with { Url = url };
+
     [JsonPropertyName("is_skill_invocation")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public bool? IsSkillInvocation { get; init; }
 
+    public FileElement WithIsSkillInvocation(bool? isSkillInvocation = true)
+    {
+        return this with { IsSkillInvocation = isSkillInvocation };
+    }
+
     [JsonPropertyName("style")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public RichTextStyle? Style { get; init; }
+
+    public FileElement WithStyle(RichTextStyle? style) => this with { Style = style };
 
     public override string Type => "file";
 }

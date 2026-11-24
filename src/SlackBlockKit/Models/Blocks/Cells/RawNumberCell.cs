@@ -17,12 +17,16 @@ public record RawNumberCell : ITableCell, IDataTableCell, IActionCellFallbackObj
 
     [JsonPropertyName("value")] public double Value { get; init; }
 
+    public RawNumberCell WithValue(double value) => this with { Value = value };
+
     [JsonPropertyName("text")]
     public string Text
     {
         get;
         init => field = ThrowIfNullOrEmpty(value);
     }
+
+    public RawNumberCell WithText(string text) => this with { Text = text };
 
     [JsonIgnore] public string Type => "raw_number";
 }

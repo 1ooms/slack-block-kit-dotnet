@@ -24,9 +24,13 @@ public record TeamElement : Element, IRichTextSubElement
         init => field = ThrowIfNull(value);
     }
 
+    public TeamElement WithTeamId(string teamId) => this with { TeamId = teamId };
+
     [JsonPropertyName("style")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public RichTextStyle? Style { get; init; }
+
+    public TeamElement WithStyle(RichTextStyle? style) => this with { Style = style };
 
     public override string Type => "team";
 }

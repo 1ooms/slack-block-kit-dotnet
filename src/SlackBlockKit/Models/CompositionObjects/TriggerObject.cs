@@ -29,12 +29,20 @@ public record TriggerObject : CompositionObject
         init => field = ThrowIfNullOrEmpty(value);
     }
 
+    public TriggerObject WithUrl(string url) => this with { Url = url };
+
     [JsonPropertyName("customizable_input_parameters")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public IReadOnlyList<CustomizableInputParameter>? CustomizableInputParameters
     {
         get;
         init => field = ThrowIfEmptyOrExceedsCount(Freeze(value), MaxParameters);
+    }
+
+    public TriggerObject WithCustomizableInputParameters(
+        IReadOnlyList<CustomizableInputParameter>? customizableInputParameters)
+    {
+        return this with { CustomizableInputParameters = customizableInputParameters };
     }
 }
 
@@ -56,10 +64,14 @@ public record CustomizableInputParameter
         init => field = ThrowIfNullOrEmpty(value);
     }
 
+    public CustomizableInputParameter WithName(string name) => this with { Name = name };
+
     [JsonPropertyName("value")]
     public string Value
     {
         get;
         init => field = ThrowIfNullOrEmpty(value);
     }
+
+    public CustomizableInputParameter WithValue(string value) => this with { Value = value };
 }

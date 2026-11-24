@@ -43,13 +43,19 @@ public record TagElement : Element, IRichTextSubElement
         init => field = ThrowIfNull(value);
     }
 
+    public TagElement WithText(string text) => this with { Text = text };
+
     [JsonPropertyName("color")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public TagColor? Color { get; init; }
 
+    public TagElement WithColor(TagColor? color) => this with { Color = color };
+
     [JsonPropertyName("style")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public RichTextStyle? Style { get; init; }
+
+    public TagElement WithStyle(RichTextStyle? style) => this with { Style = style };
 
     public override string Type => "tag";
 }

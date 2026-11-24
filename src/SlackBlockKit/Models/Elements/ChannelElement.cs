@@ -28,6 +28,8 @@ public record ChannelElement : Element, IRichTextSubElement
         init => field = ThrowIfNull(value);
     }
 
+    public ChannelElement WithChannelId(string channelId) => this with { ChannelId = channelId };
+
     [JsonPropertyName("tab_id")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? TabId
@@ -36,13 +38,19 @@ public record ChannelElement : Element, IRichTextSubElement
         init => field = ThrowIfEmpty(value);
     }
 
+    public ChannelElement WithTabId(string? tabId) => this with { TabId = tabId };
+
     [JsonPropertyName("style")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public RichTextStyle? Style { get; init; }
 
+    public ChannelElement WithStyle(RichTextStyle? style) => this with { Style = style };
+
     [JsonPropertyName("from_llm")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public bool? FromLlm { get; init; }
+
+    public ChannelElement WithFromLlm(bool? fromLlm = true) => this with { FromLlm = fromLlm };
 
     public override string Type => "channel";
 }

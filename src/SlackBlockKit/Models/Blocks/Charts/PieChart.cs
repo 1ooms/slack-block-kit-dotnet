@@ -22,5 +22,20 @@ public record PieChart : Chart
         init => field = ThrowIfNullOrEmptyOrExceedsCount(Freeze(value), MaxSegments);
     }
 
+    public PieChart WithSegments(IEnumerable<ChartSegment?> segments)
+    {
+        return this with { Segments = segments.WhereNotNull() };
+    }
+
+    public PieChart WithSegments(params ChartSegment?[] segments)
+    {
+        return WithSegments((IEnumerable<ChartSegment?>)segments);
+    }
+
     public override string Type => "pie";
+
+    public PieChart Add(params ChartSegment?[] segments)
+    {
+        return this with { Segments = [..Segments, ..segments.WhereNotNull()] };
+    }
 }

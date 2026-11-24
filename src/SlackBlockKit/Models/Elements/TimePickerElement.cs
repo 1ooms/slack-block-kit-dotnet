@@ -33,6 +33,8 @@ public record TimePickerElement : ActionElement, IActionsElement, IInputElement,
 
     [JsonIgnore] public TimeOnly? InitialTime { get; init; }
 
+    public TimePickerElement WithInitialTime(TimeOnly? initialTime) => this with { InitialTime = initialTime };
+
     [JsonPropertyName("initial_time")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonInclude]
@@ -43,6 +45,8 @@ public record TimePickerElement : ActionElement, IActionsElement, IInputElement,
     }
 
     [JsonIgnore] public TimeZoneInfo? Timezone { get; init; }
+
+    public TimePickerElement WithTimezone(TimeZoneInfo? timezone) => this with { Timezone = timezone };
 
     [JsonPropertyName("timezone")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
@@ -75,9 +79,13 @@ public record TimePickerElement : ActionElement, IActionsElement, IInputElement,
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public ConfirmationDialogObject? Confirm { get; init; }
 
+    public TimePickerElement WithConfirm(ConfirmationDialogObject? confirm) => this with { Confirm = confirm };
+
     [JsonPropertyName("focus_on_load")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public bool? FocusOnLoad { get; init; }
+
+    public TimePickerElement WithFocusOnLoad(bool? focusOnLoad = true) => this with { FocusOnLoad = focusOnLoad };
 
     [JsonPropertyName("placeholder")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
@@ -86,4 +94,6 @@ public record TimePickerElement : ActionElement, IActionsElement, IInputElement,
         get;
         init => field = ThrowIfExceedsLength(value, MaxPlaceholderLength);
     }
+
+    public TimePickerElement WithPlaceholder(PlainTextObject? placeholder) => this with { Placeholder = placeholder };
 }

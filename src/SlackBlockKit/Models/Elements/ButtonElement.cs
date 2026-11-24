@@ -48,6 +48,8 @@ public record ButtonElement : ActionElement, IActionsElement, ISectionElement
         init => field = ThrowIfNullOrExceedsLength(value, MaxTextLength);
     }
 
+    public ButtonElement WithText(string text) => this with { Text = new PlainTextObject(text) };
+    
     [JsonPropertyName("url")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? Url
@@ -55,6 +57,8 @@ public record ButtonElement : ActionElement, IActionsElement, ISectionElement
         get;
         init => field = ThrowIfEmptyOrExceedsLength(value, MaxUrlLength);
     }
+
+    public ButtonElement WithUrl(string? url) => this with { Url = url };
 
     [JsonPropertyName("value")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
@@ -64,14 +68,30 @@ public record ButtonElement : ActionElement, IActionsElement, ISectionElement
         init => field = ThrowIfEmptyOrExceedsLength(value, MaxValueLength);
     }
 
+    public ButtonElement WithValue(string? value) => this with { Value = value };
+
     [JsonPropertyName("style")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public ButtonStyle? Style { get; init; }
+
+    public ButtonElement WithStyle(ButtonStyle? style) => this with { Style = style };
+
+    public ButtonElement Primary() => WithStyle(ButtonStyle.Primary);
+
+    public ButtonElement Danger() => WithStyle(ButtonStyle.Danger);
 
     [JsonPropertyName("confirm")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public ConfirmationDialogObject? Confirm { get; init; }
 
+    public ButtonElement WithConfirm(ConfirmationDialogObject? confirm) => this with { Confirm = confirm };
+
+    public ButtonElement WithConfirm(string title, string text, string confirm = "Confirm", string deny = "Cancel",
+        ConfirmationDialogStyle? style = null)
+    {
+        return WithConfirm(new ConfirmationDialogObject(title, text, confirm, deny, style));
+    }
+    
     [JsonPropertyName("accessibility_label")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? AccessibilityLabel
@@ -79,6 +99,8 @@ public record ButtonElement : ActionElement, IActionsElement, ISectionElement
         get;
         init => field = ThrowIfExceedsLength(value, MaxAccessibilityLabelLength);
     }
+
+    public ButtonElement WithAccessibilityLabel(string? label) => this with { AccessibilityLabel = label };
 }
 
 /// <summary>

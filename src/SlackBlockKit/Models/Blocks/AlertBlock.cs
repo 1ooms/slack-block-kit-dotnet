@@ -33,7 +33,11 @@ public record AlertBlock : Block, IModalBlock, IHomeBlock
         init => field = ThrowIfNullOrExceedsLength(value, MaxTextLength);
     }
 
+    public AlertBlock WithText(TextObject text) => this with { Text = text };
+
     [JsonPropertyName("level")] public AlertLevel Level { get; init; }
+
+    public AlertBlock WithLevel(AlertLevel level) => this with { Level = level };
 }
 
 /// <summary>

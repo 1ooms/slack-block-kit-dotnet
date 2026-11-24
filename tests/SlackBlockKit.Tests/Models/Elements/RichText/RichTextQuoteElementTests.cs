@@ -62,4 +62,10 @@ public class RichTextQuoteElementTests
 
         Assert.False(new RichTextQuoteElement([new TextElement("a")], true) { BorderInt = 0 }.Border);
     }
+
+    [Fact]
+    public void Add_AppendsElement()
+    {
+        Assert.Single(new RichTextQuoteElement([]).Add(new UserElement("U1")).Elements);
+    }
 }

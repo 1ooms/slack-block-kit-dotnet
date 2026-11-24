@@ -26,5 +26,20 @@ public record RichTextSectionElement : RichTextElement
         init => field = ThrowIfNull(Freeze(value));
     }
 
+    public RichTextSectionElement WithElements(IEnumerable<IRichTextSubElement?> elements)
+    {
+        return this with { Elements = elements.WhereNotNull() };
+    }
+
+    public RichTextSectionElement WithElements(params IRichTextSubElement?[] elements)
+    {
+        return WithElements((IEnumerable<IRichTextSubElement?>)elements);
+    }
+
     public override string Type => "rich_text_section";
+
+    public RichTextSectionElement Add(params IRichTextSubElement?[] elements)
+    {
+        return this with { Elements = [..Elements, ..elements.WhereNotNull()] };
+    }
 }

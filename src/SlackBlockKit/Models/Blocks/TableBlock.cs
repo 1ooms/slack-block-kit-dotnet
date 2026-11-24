@@ -43,12 +43,32 @@ public record TableBlock : Block, IMessageBlock, IHomeBlock
         }
     }
 
+    public TableBlock WithRows(IEnumerable<IReadOnlyList<ITableCell>?> rows)
+    {
+        return this with { Rows = rows.WhereNotNull() };
+    }
+
+    public TableBlock WithRows(params IReadOnlyList<ITableCell>?[] rows)
+    {
+        return WithRows((IEnumerable<IReadOnlyList<ITableCell>?>)rows);
+    }
+
     [JsonPropertyName("column_settings")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public IReadOnlyList<ColumnSetting>? ColumnSettings
     {
         get;
         init => field = ThrowIfExceedsCount(Freeze(value), MaxColumns);
+    }
+
+    public TableBlock WithColumnSettings(IEnumerable<ColumnSetting?>? columnSettings)
+    {
+        return this with { ColumnSettings = columnSettings.WhereNotNull() };
+    }
+
+    public TableBlock WithColumnSettings(params ColumnSetting?[]? columnSettings)
+    {
+        return WithColumnSettings((IEnumerable<ColumnSetting?>?)columnSettings);
     }
 
     /// <summary>
@@ -67,9 +87,13 @@ public record TableBlock : Block, IMessageBlock, IHomeBlock
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
         public ColumnAlignment? Align { get; init; }
 
+        public ColumnSetting WithAlign(ColumnAlignment? align) => this with { Align = align };
+
         [JsonPropertyName("is_wrapped")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
         public bool? IsWrapped { get; init; }
+
+        public ColumnSetting WithIsWrapped(bool? isWrapped = true) => this with { IsWrapped = isWrapped };
     }
 }
 
