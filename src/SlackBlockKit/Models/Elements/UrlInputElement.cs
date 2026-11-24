@@ -8,7 +8,7 @@ namespace SlackBlockKit.Models.Elements;
 /// Represents a URL input element that allows users to enter a URL into a single-line field.
 /// </summary>
 /// <seealso href="https://docs.slack.dev/reference/block-kit/block-elements/url-input-element">Slack URL Input Element Documentation</seealso>
-public class UrlInputElement : ActionElement, IInputElement
+public record UrlInputElement : ActionElement, IInputElement
 {
     private const int MaxPlaceholderLength = 150;
 

@@ -6,7 +6,7 @@ namespace SlackBlockKit.Models.Elements;
 /// Represents a file input element that allows users to upload files.
 /// </summary>
 /// <seealso href="https://docs.slack.dev/reference/block-kit/block-elements/file-input-element">Slack File Input Element Documentation</seealso>
-public class FileInputElement : ActionElement, IInputElement
+public record FileInputElement : ActionElement, IInputElement
 {
     private const int MaxAllowedFiles = 10;
 

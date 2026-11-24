@@ -6,7 +6,7 @@ namespace SlackBlockKit.Models.Blocks.Charts;
 /// Configures categories and axis titles for a chart.
 /// </summary>
 /// <seealso href="https://docs.slack.dev/reference/block-kit/blocks/data-visualization-block#axis-config">Slack Data Visualization Block Documentation</seealso>
-public class ChartAxisConfig
+public record ChartAxisConfig
 {
     private const int MaxLabelLength = 50;
     private const int MaxCategoryLength = 20;

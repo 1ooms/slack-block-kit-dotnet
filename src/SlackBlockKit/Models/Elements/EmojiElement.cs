@@ -8,7 +8,7 @@ namespace SlackBlockKit.Models.Elements;
 /// Represents an emoji element that displays an emoji.
 /// </summary>
 /// <seealso href="https://docs.slack.dev/reference/block-kit/block-elements/emoji-element">Slack Emoji Element Documentation</seealso>
-public partial class EmojiElement : Element, IRichTextSubElement
+public partial record EmojiElement : Element, IRichTextSubElement
 {
     public EmojiElement(string name, string? unicode = null)
     {

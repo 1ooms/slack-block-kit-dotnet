@@ -12,7 +12,7 @@ namespace SlackBlockKit.Models.Elements;
 [JsonDerivedType(typeof(WebCitationDetails), "web")]
 [JsonDerivedType(typeof(MessageCitationDetails), "message")]
 [JsonDerivedType(typeof(MemoryCitationDetails), "memory")]
-public abstract class CitationDetails
+public abstract record CitationDetails
 {
     [JsonIgnore] public abstract string CitationType { get; }
 }
@@ -20,7 +20,7 @@ public abstract class CitationDetails
 /// <summary>
 /// Represents file citation details for an AI citation element.
 /// </summary>
-public class FileCitationDetails : CitationDetails
+public record FileCitationDetails : CitationDetails
 {
     public FileCitationDetails(string fileId, string? descriptor = null)
     {
@@ -45,7 +45,7 @@ public class FileCitationDetails : CitationDetails
 /// <summary>
 /// Represents external application citation details for an AI citation element.
 /// </summary>
-public class ExternalCitationDetails : CitationDetails
+public record ExternalCitationDetails : CitationDetails
 {
     public ExternalCitationDetails(string appName, string appIconUrl)
     {
@@ -77,7 +77,7 @@ public class ExternalCitationDetails : CitationDetails
 /// <summary>
 /// Represents web source citation details for an AI citation element.
 /// </summary>
-public class WebCitationDetails : CitationDetails
+public record WebCitationDetails : CitationDetails
 {
     public WebCitationDetails(string displayName, string? title = null, string? snippet = null)
     {
@@ -107,7 +107,7 @@ public class WebCitationDetails : CitationDetails
 /// <summary>
 /// Represents message citation details for an AI citation element.
 /// </summary>
-public class MessageCitationDetails : CitationDetails
+public record MessageCitationDetails : CitationDetails
 {
     public MessageCitationDetails(string channel, string messageTs)
     {
@@ -135,7 +135,7 @@ public class MessageCitationDetails : CitationDetails
 /// <summary>
 /// Represents memory citation details for an AI citation element.
 /// </summary>
-public class MemoryCitationDetails : CitationDetails
+public record MemoryCitationDetails : CitationDetails
 {
     public MemoryCitationDetails(string memoryId)
     {

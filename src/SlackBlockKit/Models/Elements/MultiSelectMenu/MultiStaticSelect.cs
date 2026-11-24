@@ -8,7 +8,7 @@ namespace SlackBlockKit.Models.Elements.MultiSelectMenu;
 /// Represents a multi-select menu element with a static list of options.
 /// </summary>
 /// <seealso href="https://docs.slack.dev/reference/block-kit/block-elements/multi-select-menu-element#static_multi_select">Slack Multi-Select Menu Static Options Documentation</seealso>
-public class MultiStaticSelect : MultiSelectMenuBase
+public record MultiStaticSelect : MultiSelectMenuBase
 {
     public MultiStaticSelect(
         string? actionId = null,

@@ -7,7 +7,7 @@ namespace SlackBlockKit.Models.Elements;
 /// Represents a work object mention element that renders as a Work Object reference.
 /// </summary>
 /// <seealso href="https://docs.slack.dev/reference/block-kit/block-elements/work-object-mention-element">Slack Work Object Mention Element Documentation</seealso>
-public class WorkObjectMentionElement : Element, IRichTextSubElement
+public record WorkObjectMentionElement : Element, IRichTextSubElement
 {
     public WorkObjectMentionElement(
         string entityId,

@@ -10,7 +10,7 @@ namespace SlackBlockKit.Models.Elements;
 /// Represents a number input element that allows users to enter numeric data into a single-line field.
 /// </summary>
 /// <seealso href="https://docs.slack.dev/reference/block-kit/block-elements/number-input-element">Slack Number Input Element Documentation</seealso>
-public partial class NumberInputElement : ActionElement, IInputElement
+public partial record NumberInputElement : ActionElement, IInputElement
 {
     private const int MaxPlaceholderLength = 150;
 

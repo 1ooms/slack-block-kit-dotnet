@@ -36,7 +36,7 @@ public class ActionElementTests
         AssertNoProperty(ToJson(new ButtonElement("Click")), "action_id");
     }
 
-    private class TestActionElement : ActionElement
+    private record TestActionElement : ActionElement
     {
         public override string Type => "test";
     }

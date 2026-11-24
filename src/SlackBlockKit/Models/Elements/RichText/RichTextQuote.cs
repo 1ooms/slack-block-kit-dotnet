@@ -6,7 +6,7 @@ namespace SlackBlockKit.Models.Elements.RichText;
 /// Represents a rich text quote element that displays a block quote.
 /// </summary>
 /// <seealso href="https://docs.slack.dev/reference/block-kit/block-elements/rich-text-quote-element">Slack Rich Text Quote Element Documentation</seealso>
-public class RichTextQuoteElement : RichTextElement
+public record RichTextQuoteElement : RichTextElement
 {
     [JsonConstructor]
     public RichTextQuoteElement(IReadOnlyList<IRichTextSubElement> elements, bool? border = null)

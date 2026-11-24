@@ -29,7 +29,7 @@ namespace SlackBlockKit.Models.Blocks;
 [JsonDerivedType(typeof(TableBlock), "table")]
 [JsonDerivedType(typeof(TaskCardBlock), "task_card")]
 [JsonDerivedType(typeof(VideoBlock), "video")]
-public abstract class Block
+public abstract record Block
 {
     private const int MaxBlockIdLength = 255;
 

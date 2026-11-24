@@ -6,7 +6,7 @@ namespace SlackBlockKit.Models.Blocks.Charts;
 /// Base class for charts that plot one or more data series against categories (bar, area and line charts).
 /// </summary>
 /// <seealso href="https://docs.slack.dev/reference/block-kit/blocks/data-visualization-block">Slack Data Visualization Block Documentation</seealso>
-public abstract class SeriesChart : Chart
+public abstract record SeriesChart : Chart
 {
     private const int MaxSeries = 12;
 

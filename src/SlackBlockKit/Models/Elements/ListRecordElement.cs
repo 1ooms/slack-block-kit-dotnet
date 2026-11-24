@@ -7,7 +7,7 @@ namespace SlackBlockKit.Models.Elements;
 /// Represents a list record element that renders as a link to a Slack list record.
 /// </summary>
 /// <seealso href="https://docs.slack.dev/reference/block-kit/block-elements/list-record-element">Slack List Record Element Documentation</seealso>
-public class ListRecordElement : Element, IRichTextSubElement
+public record ListRecordElement : Element, IRichTextSubElement
 {
     public ListRecordElement(
         string fileId,

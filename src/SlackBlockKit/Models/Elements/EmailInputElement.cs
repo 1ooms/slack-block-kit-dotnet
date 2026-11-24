@@ -9,7 +9,7 @@ namespace SlackBlockKit.Models.Elements;
 /// Represents an email input element that allows users to enter an email address into a single-line field.
 /// </summary>
 /// <seealso href="https://docs.slack.dev/reference/block-kit/block-elements/email-input-element">Slack Email Input Element Documentation</seealso>
-public partial class EmailInputElement : ActionElement, IInputElement
+public partial record EmailInputElement : ActionElement, IInputElement
 {
     private const int MaxPlaceholderLength = 150;
 

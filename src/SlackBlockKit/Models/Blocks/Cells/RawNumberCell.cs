@@ -7,7 +7,7 @@ namespace SlackBlockKit.Models.Blocks.Cells;
 /// </summary>
 /// <seealso href="https://docs.slack.dev/reference/block-kit/blocks/data-table-block/#schema-raw-number">Slack Raw Number Cell Reference</seealso>
 /// <remarks>This type of cell seems to be currently broken in the Slack API (29/10/2026).</remarks>
-public class RawNumberCell : ITableCell, IDataTableCell, IActionCellFallbackObject
+public record RawNumberCell : ITableCell, IDataTableCell, IActionCellFallbackObject
 {
     public RawNumberCell(double value, string text)
     {

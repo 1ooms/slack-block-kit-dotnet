@@ -12,7 +12,7 @@ namespace SlackBlockKit.Models.CompositionObjects;
 /// and <see cref="TextOptionObject"/> for checkboxes and radio buttons, which also support <c>mrkdwn</c>.
 /// </remarks>
 /// <seealso href="https://docs.slack.dev/reference/block-kit/composition-objects/option-object">Slack Option Object Documentation</seealso>
-public abstract class OptionObject : CompositionObject
+public abstract record OptionObject : CompositionObject
 {
     protected const int MaxTextLength = 75;
     protected const int MaxDescriptionLength = 75;

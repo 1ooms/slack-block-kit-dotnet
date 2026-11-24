@@ -6,45 +6,57 @@ namespace SlackBlockKit.Models.Elements.RichText;
 /// Defines formatting styles (bold, italic, strike, highlight, underline, unlink, code) for rich text elements.
 /// </summary>
 /// <seealso href="https://docs.slack.dev/reference/block-kit/block-elements/text-element">Slack Text Element Documentation</seealso>
-public class RichTextStyle(
-    bool? bold = null,
-    bool? italic = null,
-    bool? strike = null,
-    bool? highlight = null,
-    bool? clientHighlight = null,
-    bool? underline = null,
-    bool? unlink = null,
-    bool? code = null)
+public record RichTextStyle
 {
+    public RichTextStyle(
+        bool? bold = null,
+        bool? italic = null,
+        bool? strike = null,
+        bool? highlight = null,
+        bool? clientHighlight = null,
+        bool? underline = null,
+        bool? unlink = null,
+        bool? code = null)
+    {
+        Bold = bold;
+        Italic = italic;
+        Strike = strike;
+        Highlight = highlight;
+        ClientHighlight = clientHighlight;
+        Underline = underline;
+        Unlink = unlink;
+        Code = code;
+    }
+
     [JsonPropertyName("bold")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public bool? Bold { get; init; } = bold;
+    public bool? Bold { get; init; }
 
     [JsonPropertyName("italic")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public bool? Italic { get; init; } = italic;
+    public bool? Italic { get; init; }
 
     [JsonPropertyName("strike")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public bool? Strike { get; init; } = strike;
+    public bool? Strike { get; init; }
 
     [JsonPropertyName("highlight")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public bool? Highlight { get; init; } = highlight;
+    public bool? Highlight { get; init; }
 
     [JsonPropertyName("client_highlight")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public bool? ClientHighlight { get; init; } = clientHighlight;
+    public bool? ClientHighlight { get; init; }
 
     [JsonPropertyName("underline")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public bool? Underline { get; init; } = underline;
+    public bool? Underline { get; init; }
 
     [JsonPropertyName("unlink")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public bool? Unlink { get; init; } = unlink;
+    public bool? Unlink { get; init; }
 
     [JsonPropertyName("code")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public bool? Code { get; init; } = code;
+    public bool? Code { get; init; }
 }

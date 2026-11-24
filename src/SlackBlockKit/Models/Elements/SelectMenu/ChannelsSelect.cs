@@ -8,7 +8,7 @@ namespace SlackBlockKit.Models.Elements.SelectMenu;
 /// Represents a select menu element that allows selecting from a list of public channels in the workspace.
 /// </summary>
 /// <seealso href="https://docs.slack.dev/reference/block-kit/block-elements/select-menu-element#channels_select">Slack Channels Select Menu Documentation</seealso>
-public class ChannelsSelect : SelectMenuBase
+public record ChannelsSelect : SelectMenuBase
 {
     public ChannelsSelect(
         string? actionId = null,

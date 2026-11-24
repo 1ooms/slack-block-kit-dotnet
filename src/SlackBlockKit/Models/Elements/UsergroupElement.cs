@@ -7,7 +7,7 @@ namespace SlackBlockKit.Models.Elements;
 /// Represents a usergroup element that renders as a mention of a Slack user group.
 /// </summary>
 /// <seealso href="https://docs.slack.dev/reference/block-kit/block-elements/usergroup-element">Slack Usergroup Element Documentation</seealso>
-public class UsergroupElement : Element, IRichTextSubElement
+public record UsergroupElement : Element, IRichTextSubElement
 {
     public UsergroupElement(
         string usergroupId,

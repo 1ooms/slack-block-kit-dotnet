@@ -7,7 +7,7 @@ namespace SlackBlockKit.Models.CompositionObjects;
 /// Represents an option in a select or multi-select menu. These menus only support <c>plain_text</c>.
 /// </summary>
 /// <seealso href="https://docs.slack.dev/reference/block-kit/composition-objects/option-object">Slack Option Object Documentation</seealso>
-public class PlainTextOptionObject : OptionObject
+public record PlainTextOptionObject : OptionObject
 {
     [JsonConstructor]
     public PlainTextOptionObject(PlainTextObject text, string value, PlainTextObject? description = null)

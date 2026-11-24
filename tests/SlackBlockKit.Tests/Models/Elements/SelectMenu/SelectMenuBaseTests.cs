@@ -2,8 +2,12 @@ namespace SlackBlockKit.Tests.Models.Elements.SelectMenu;
 
 public class SelectMenuBaseTests
 {
-    private class TestSelect(PlainTextObject? placeholder = null) : SelectMenuBase("action", placeholder, null, true)
+    private record TestSelect : SelectMenuBase
     {
+        public TestSelect(PlainTextObject? placeholder = null) : base("action", placeholder, null, true)
+        {
+        }
+
         public override string Type => "test_select";
     }
 

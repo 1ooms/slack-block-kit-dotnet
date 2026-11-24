@@ -17,7 +17,7 @@ public enum BroadcastRange
 /// Represents a broadcast element that displays a broadcast mention such as @here, @channel, or @everyone.
 /// </summary>
 /// <seealso href="https://docs.slack.dev/reference/block-kit/block-elements/broadcast-element">Slack Broadcast Element Documentation</seealso>
-public class BroadcastElement : Element, IRichTextSubElement
+public record BroadcastElement : Element, IRichTextSubElement
 {
     [JsonConstructor]
     public BroadcastElement(BroadcastRange range, RichTextStyle? style = null)

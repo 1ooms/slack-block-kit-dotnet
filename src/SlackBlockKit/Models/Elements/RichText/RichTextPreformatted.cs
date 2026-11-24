@@ -6,7 +6,7 @@ namespace SlackBlockKit.Models.Elements.RichText;
 /// Represents a rich text preformatted code element.
 /// </summary>
 /// <seealso href="https://docs.slack.dev/reference/block-kit/block-elements/rich-text-preformatted-element">Slack Rich Text Preformatted Element Documentation</seealso>
-public class RichTextPreformattedElement : RichTextElement
+public record RichTextPreformattedElement : RichTextElement
 {
     [JsonConstructor]
     public RichTextPreformattedElement(

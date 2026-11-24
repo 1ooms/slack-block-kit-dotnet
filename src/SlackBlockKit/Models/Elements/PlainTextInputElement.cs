@@ -8,7 +8,7 @@ namespace SlackBlockKit.Models.Elements;
 /// Represents a plain-text input element that allows users to enter freeform text data into a single-line or multi-line field.
 /// </summary>
 /// <seealso href="https://docs.slack.dev/reference/block-kit/block-elements/plain-text-input-element">Slack Plain-Text Input Element Documentation</seealso>
-public class PlainTextInputElement : ActionElement, IInputElement
+public record PlainTextInputElement : ActionElement, IInputElement
 {
     private const int MaxPlaceholderLength = 150;
     private const int MinMinLength = 0;

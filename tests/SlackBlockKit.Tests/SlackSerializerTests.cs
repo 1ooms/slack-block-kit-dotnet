@@ -11,7 +11,7 @@ public class SlackSerializerTests
 
     public class DefaultDiscriminatorDerived : DefaultDiscriminatorBase;
 
-    public class UnregisteredBlock : Block
+    public record UnregisteredBlock : Block
     {
         public override string Type => "unregistered";
     }

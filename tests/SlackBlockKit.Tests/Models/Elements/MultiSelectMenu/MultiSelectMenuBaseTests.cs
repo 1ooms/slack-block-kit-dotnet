@@ -2,9 +2,13 @@ namespace SlackBlockKit.Tests.Models.Elements.MultiSelectMenu;
 
 public class MultiSelectMenuBaseTests
 {
-    private class TestMultiSelect(PlainTextObject? placeholder = null, int? maxSelectedItems = null)
-        : MultiSelectMenuBase("action", placeholder, null, maxSelectedItems)
+    private record TestMultiSelect : MultiSelectMenuBase
     {
+        public TestMultiSelect(PlainTextObject? placeholder = null, int? maxSelectedItems = null)
+            : base("action", placeholder, null, maxSelectedItems)
+        {
+        }
+
         public override string Type => "test_multi_select";
     }
 

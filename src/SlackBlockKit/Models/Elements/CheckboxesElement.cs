@@ -7,7 +7,7 @@ namespace SlackBlockKit.Models.Elements;
 /// Represents a checkboxes element that allows users to choose multiple items from a list of options.
 /// </summary>
 /// <seealso href="https://docs.slack.dev/reference/block-kit/block-elements/checkboxes-element">Slack Checkboxes Element Documentation</seealso>
-public class CheckboxesElement : ActionElement, IActionsElement, IInputElement, ISectionElement
+public record CheckboxesElement : ActionElement, IActionsElement, IInputElement, ISectionElement
 {
     private const int MaxOptions = 10;
 

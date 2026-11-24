@@ -11,7 +11,7 @@ namespace SlackBlockKit.Models.Blocks.Charts;
 [JsonDerivedType(typeof(BarChart), "bar")]
 [JsonDerivedType(typeof(AreaChart), "area")]
 [JsonDerivedType(typeof(LineChart), "line")]
-public abstract class Chart
+public abstract record Chart
 {
     [JsonIgnore] public abstract string Type { get; }
 }

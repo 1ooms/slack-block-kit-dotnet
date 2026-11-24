@@ -8,7 +8,7 @@ namespace SlackBlockKit.Models.Elements;
 /// Represents a workflow button element that allows users to run a link trigger with customizable inputs.
 /// </summary>
 /// <seealso href="https://docs.slack.dev/reference/block-kit/block-elements/workflow-button-element">Slack Workflow Button Element Documentation</seealso>
-public class WorkflowButtonElement : ActionElement, IActionsElement, ISectionElement
+public record WorkflowButtonElement : ActionElement, IActionsElement, ISectionElement
 {
     private const int MaxTextLength = 75;
     private const int MaxAccessibilityLabelLength = 75;

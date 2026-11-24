@@ -7,7 +7,7 @@ namespace SlackBlockKit.Models.Elements;
 /// Represents an attachment mention element that renders as a rich app attachment or entity reference.
 /// </summary>
 /// <seealso href="https://docs.slack.dev/reference/block-kit/block-elements/attachment-mention-element">Slack Attachment Mention Element Documentation</seealso>
-public class AttachmentMentionElement : Element, IRichTextSubElement
+public record AttachmentMentionElement : Element, IRichTextSubElement
 {
     public AttachmentMentionElement(
         string url,

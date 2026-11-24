@@ -7,7 +7,7 @@ namespace SlackBlockKit.Models.Elements;
 /// Represents a channel element that renders as a mention of a Slack channel.
 /// </summary>
 /// <seealso href="https://docs.slack.dev/reference/block-kit/block-elements/channel-element">Slack Channel Element Documentation</seealso>
-public class ChannelElement : Element, IRichTextSubElement
+public record ChannelElement : Element, IRichTextSubElement
 {
     public ChannelElement(
         string channelId,

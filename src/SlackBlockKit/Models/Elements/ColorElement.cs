@@ -7,7 +7,7 @@ namespace SlackBlockKit.Models.Elements;
 /// Represents a color element that displays a color swatch from a hex value.
 /// </summary>
 /// <seealso href="https://docs.slack.dev/reference/block-kit/block-elements/color-element">Slack Color Element Documentation</seealso>
-public class ColorElement : Element, IRichTextSubElement
+public record ColorElement : Element, IRichTextSubElement
 {
     public ColorElement(string value, RichTextStyle? style = null)
     {

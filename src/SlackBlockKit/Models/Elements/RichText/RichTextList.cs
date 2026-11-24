@@ -12,7 +12,7 @@ public enum RichTextListStyle
 /// Represents a rich text list element that displays an ordered or bulleted list of rich text items.
 /// </summary>
 /// <seealso href="https://docs.slack.dev/reference/block-kit/block-elements/rich-text-list-element">Slack Rich Text List Element Documentation</seealso>
-public class RichTextListElement : RichTextElement
+public record RichTextListElement : RichTextElement
 {
     private const int MinIndent = 0;
     private const int MaxIndent = 8;

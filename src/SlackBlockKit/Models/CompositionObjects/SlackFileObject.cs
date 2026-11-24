@@ -7,7 +7,7 @@ namespace SlackBlockKit.Models.CompositionObjects;
 /// Defines an object containing Slack file information to be used in an image block or element.
 /// </summary>
 /// <seealso href="https://docs.slack.dev/reference/block-kit/composition-objects/slack-file-object">Slack File Object Documentation</seealso>
-public partial class SlackFileObject : CompositionObject
+public partial record SlackFileObject : CompositionObject
 {
     public SlackFileObject(string? id = null, string? url = null)
     {

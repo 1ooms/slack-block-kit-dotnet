@@ -8,7 +8,7 @@ namespace SlackBlockKit.Models.Elements;
 /// Represents an interactive button element that allows users a direct path to performing basic actions.
 /// </summary>
 /// <seealso href="https://docs.slack.dev/reference/block-kit/block-elements/button-element">Slack Button Element Documentation</seealso>
-public class ButtonElement : ActionElement, IActionsElement, ISectionElement
+public record ButtonElement : ActionElement, IActionsElement, ISectionElement
 {
     private const int MaxValueLength = 2000;
     private const int MaxUrlLength = 3000;

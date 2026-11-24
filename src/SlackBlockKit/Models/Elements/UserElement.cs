@@ -7,7 +7,7 @@ namespace SlackBlockKit.Models.Elements;
 /// Represents a user element that renders as a mention of a Slack user.
 /// </summary>
 /// <seealso href="https://docs.slack.dev/reference/block-kit/block-elements/user-element">Slack User Element Documentation</seealso>
-public class UserElement : Element, IRichTextSubElement
+public record UserElement : Element, IRichTextSubElement
 {
     public UserElement(
         string userId,

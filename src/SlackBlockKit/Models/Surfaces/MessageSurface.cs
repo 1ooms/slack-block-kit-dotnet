@@ -9,7 +9,7 @@ namespace SlackBlockKit.Models.Surfaces;
 /// </summary>
 /// <remarks>Messages have no <c>"type"</c> property, so none is written.</remarks>
 /// <seealso href="https://docs.slack.dev/messaging/#payloads">Slack Message Payload Documentation</seealso>
-public class MessageSurface
+public record MessageSurface
 {
     private const int MaxBlocks = 50;
 

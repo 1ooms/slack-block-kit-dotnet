@@ -8,7 +8,7 @@ namespace SlackBlockKit.Models.Elements.MultiSelectMenu;
 /// Represents a multi-select menu element with an external data source dynamically loaded via typeahead.
 /// </summary>
 /// <seealso href="https://docs.slack.dev/reference/block-kit/block-elements/multi-select-menu-element#external_multi_select">Slack Multi-Select Menu External Data Source Documentation</seealso>
-public class MultiExternalSelect : MultiSelectMenuBase
+public record MultiExternalSelect : MultiSelectMenuBase
 {
     public MultiExternalSelect(
         string? actionId = null,

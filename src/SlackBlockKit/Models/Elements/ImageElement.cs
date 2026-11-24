@@ -7,7 +7,7 @@ namespace SlackBlockKit.Models.Elements;
 /// Represents an image element that displays an image as part of a larger block of content.
 /// </summary>
 /// <seealso href="https://docs.slack.dev/reference/block-kit/block-elements/image-element">Slack Image Element Documentation</seealso>
-public class ImageElement : Element, IContextElement, ISectionElement
+public record ImageElement : Element, IContextElement, ISectionElement
 {
     private const int MaxImageUrlLength = 3000;
 

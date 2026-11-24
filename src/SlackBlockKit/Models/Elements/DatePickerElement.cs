@@ -9,7 +9,7 @@ namespace SlackBlockKit.Models.Elements;
 /// Represents a date picker element that allows users to select a date from a calendar-style UI.
 /// </summary>
 /// <seealso href="https://docs.slack.dev/reference/block-kit/block-elements/date-picker-element">Slack Date Picker Element Documentation</seealso>
-public class DatePickerElement : ActionElement, IActionsElement, IInputElement, ISectionElement
+public record DatePickerElement : ActionElement, IActionsElement, IInputElement, ISectionElement
 {
     private const int MaxPlaceholderLength = 150;
 

@@ -7,7 +7,7 @@ namespace SlackBlockKit.Models.Elements;
 /// Represents a canvas user mention element that renders as a user mention in canvas content.
 /// </summary>
 /// <seealso href="https://docs.slack.dev/reference/block-kit/block-elements/canvas-user-mention-element">Slack Canvas User Mention Element Documentation</seealso>
-public class CanvasUserMentionElement : Element, IRichTextSubElement
+public record CanvasUserMentionElement : Element, IRichTextSubElement
 {
     public CanvasUserMentionElement(
         string userId,

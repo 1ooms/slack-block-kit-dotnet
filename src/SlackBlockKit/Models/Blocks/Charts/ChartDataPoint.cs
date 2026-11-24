@@ -2,7 +2,7 @@ using System.Text.Json.Serialization;
 
 namespace SlackBlockKit.Models.Blocks.Charts;
 
-public class ChartDataPoint
+public record ChartDataPoint
 {
     private const int MaxLabelLength = 20;
 

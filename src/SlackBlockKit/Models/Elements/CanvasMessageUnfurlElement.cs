@@ -7,7 +7,7 @@ namespace SlackBlockKit.Models.Elements;
 /// Represents a canvas message unfurl element that renders as an inline preview of a message inside a canvas.
 /// </summary>
 /// <seealso href="https://docs.slack.dev/reference/block-kit/block-elements/canvas-message-unfurl-element">Slack Canvas Message Unfurl Element Documentation</seealso>
-public class CanvasMessageUnfurlElement : Element, IRichTextSubElement
+public record CanvasMessageUnfurlElement : Element, IRichTextSubElement
 {
     public CanvasMessageUnfurlElement(
         string rootMessageTs,

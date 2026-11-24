@@ -6,7 +6,7 @@ namespace SlackBlockKit.Models.CompositionObjects;
 /// Defines an object containing workflow information for a workflow button.
 /// </summary>
 /// <seealso href="https://docs.slack.dev/reference/block-kit/composition-objects/workflow-object">Slack Workflow Object Documentation</seealso>
-public class WorkflowObject : CompositionObject
+public record WorkflowObject : CompositionObject
 {
     [JsonConstructor]
     public WorkflowObject(TriggerObject trigger)

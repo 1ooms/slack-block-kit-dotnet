@@ -8,7 +8,7 @@ namespace SlackBlockKit.Models.Elements.MultiSelectMenu;
 /// Represents a multi-select menu element that allows selecting multiple conversations (channels, DMs, MPIMs).
 /// </summary>
 /// <seealso href="https://docs.slack.dev/reference/block-kit/block-elements/multi-select-menu-element#conversation_multi_select">Slack Multi-Select Menu Conversations Documentation</seealso>
-public class MultiConversationsSelect : MultiSelectMenuBase
+public record MultiConversationsSelect : MultiSelectMenuBase
 {
     public MultiConversationsSelect(
         string? actionId = null,

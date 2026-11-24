@@ -10,7 +10,7 @@ namespace SlackBlockKit.Models.Surfaces;
 /// </summary>
 /// <seealso href="https://docs.slack.dev/surfaces/modals">Slack Modals Documentation</seealso>
 /// <seealso href="https://docs.slack.dev/reference/views/modal-views">Slack Modal View Reference</seealso>
-public class ModalSurface
+public record ModalSurface
 {
     private const int MaxTitleLength = 24;
     private const int MaxButtonTextLength = 24;

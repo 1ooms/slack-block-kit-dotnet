@@ -8,7 +8,7 @@ namespace SlackBlockKit.Models.Elements.MultiSelectMenu;
 /// Represents a multi-select menu element that allows selecting multiple workspace users.
 /// </summary>
 /// <seealso href="https://docs.slack.dev/reference/block-kit/block-elements/multi-select-menu-element#users_multi_select">Slack Multi-Select Menu Users Documentation</seealso>
-public class MultiUsersSelect : MultiSelectMenuBase
+public record MultiUsersSelect : MultiSelectMenuBase
 {
     public MultiUsersSelect(
         string? actionId = null,

@@ -62,7 +62,7 @@ namespace SlackBlockKit.Models.Elements;
 [JsonDerivedType(typeof(UsersSelect), "users_select")]
 [JsonDerivedType(typeof(ConversationsSelect), "conversations_select")]
 [JsonDerivedType(typeof(ChannelsSelect), "channels_select")]
-public abstract class Element
+public abstract record Element
 {
     [JsonIgnore] public abstract string Type { get; }
 }
@@ -70,7 +70,7 @@ public abstract class Element
 /// <summary>
 /// Base class for Slack Block Kit interactive and input elements that define an action_id.
 /// </summary>
-public abstract class ActionElement : Element
+public abstract record ActionElement : Element
 {
     private const int MaxActionIdLength = 255;
 

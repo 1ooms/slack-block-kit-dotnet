@@ -7,7 +7,7 @@ namespace SlackBlockKit.Models.Elements;
 /// Represents a rich text text element that displays text, optionally with styling.
 /// </summary>
 /// <seealso href="https://docs.slack.dev/reference/block-kit/block-elements/text-element">Slack Text Element Documentation</seealso>
-public class TextElement : Element, IRichTextPreformattedSubElement
+public record TextElement : Element, IRichTextPreformattedSubElement
 {
     public TextElement(
         string text,

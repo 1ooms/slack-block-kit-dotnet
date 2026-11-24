@@ -7,13 +7,18 @@ namespace SlackBlockKit.Models.CompositionObjects;
 /// Defines an object containing Slack icon information to be used within a card block.
 /// </summary>
 /// <seealso href="https://docs.slack.dev/reference/block-kit/composition-objects/slack-icon-object">Slack Icon Object Documentation</seealso>
-public class SlackIconObject(SlackIcon name) : CompositionObject
+public record SlackIconObject : CompositionObject
 {
+    public SlackIconObject(SlackIcon name)
+    {
+        Name = name;
+    }
+
     [JsonPropertyName("type")] public string Type => "icon";
 
     [JsonPropertyName("name")]
     [JsonConverter(typeof(SlackIconConverter))]
-    public SlackIcon Name { get; init; } = name;
+    public SlackIcon Name { get; init; }
 
     public static implicit operator SlackIconObject(SlackIcon name) => new(name);
 }

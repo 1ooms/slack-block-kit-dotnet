@@ -10,7 +10,7 @@ namespace SlackBlockKit.Models.CompositionObjects.TextObjects;
 [JsonPolymorphic(TypeDiscriminatorPropertyName = "type")]
 [JsonDerivedType(typeof(PlainTextObject), "plain_text")]
 [JsonDerivedType(typeof(MarkdownTextObject), "mrkdwn")]
-public abstract class TextObject : IContextElement
+public abstract record TextObject : IContextElement
 {
     private const int DefaultMaxLength = 3000;
 
@@ -31,7 +31,8 @@ public abstract class TextObject : IContextElement
 
     [JsonIgnore] public abstract string Type { get; }
 
-    public override string ToString()
+    // Sealed so derived records don't replace it with the generated "MarkdownTextObject { ... }" format.
+    public sealed override string ToString()
     {
         return Text;
     }

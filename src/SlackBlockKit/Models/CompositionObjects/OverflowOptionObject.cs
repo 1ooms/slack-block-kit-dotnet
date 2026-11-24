@@ -8,7 +8,7 @@ namespace SlackBlockKit.Models.CompositionObjects;
 /// but unlike other menus their options can have a URL.
 /// </summary>
 /// <seealso href="https://docs.slack.dev/reference/block-kit/composition-objects/option-object">Slack Option Object Documentation</seealso>
-public class OverflowOptionObject : OptionObject
+public record OverflowOptionObject : OptionObject
 {
     private const int MaxUrlLength = 3000;
 

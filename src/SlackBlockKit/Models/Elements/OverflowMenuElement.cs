@@ -7,7 +7,7 @@ namespace SlackBlockKit.Models.Elements;
 /// Represents an overflow menu element that allows users to press a button to view a list of options.
 /// </summary>
 /// <seealso href="https://docs.slack.dev/reference/block-kit/block-elements/overflow-menu-element">Slack Overflow Menu Element Documentation</seealso>
-public class OverflowMenuElement : ActionElement, IActionsElement, ISectionElement
+public record OverflowMenuElement : ActionElement, IActionsElement, ISectionElement
 {
     private const int MaxOptions = 5;
 

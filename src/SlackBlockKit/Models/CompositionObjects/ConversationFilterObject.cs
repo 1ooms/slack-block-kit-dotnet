@@ -18,7 +18,7 @@ public enum ConversationType
 /// <para>At least one filter property must be supplied.</para>
 /// </summary>
 /// <seealso href="https://docs.slack.dev/reference/block-kit/composition-objects/conversation-filter-object">Slack Conversation Filter Documentation</seealso>
-public class ConversationFilterObject : CompositionObject
+public record ConversationFilterObject : CompositionObject
 {
     public ConversationFilterObject(
         IReadOnlyList<ConversationType>? include = null,

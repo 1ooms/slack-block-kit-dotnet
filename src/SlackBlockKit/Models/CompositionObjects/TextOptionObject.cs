@@ -8,7 +8,7 @@ namespace SlackBlockKit.Models.CompositionObjects;
 /// Its text and description can be <c>plain_text</c> or <c>mrkdwn</c>.
 /// </summary>
 /// <seealso href="https://docs.slack.dev/reference/block-kit/composition-objects/option-object">Slack Option Object Documentation</seealso>
-public class TextOptionObject : OptionObject
+public record TextOptionObject : OptionObject
 {
     [JsonConstructor]
     public TextOptionObject(TextObject text, string value, TextObject? description = null)

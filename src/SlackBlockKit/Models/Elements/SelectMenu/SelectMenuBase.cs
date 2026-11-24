@@ -8,7 +8,7 @@ namespace SlackBlockKit.Models.Elements.SelectMenu;
 /// Abstract base class for all single-select menu elements in Slack Block Kit.
 /// </summary>
 /// <seealso href="https://docs.slack.dev/reference/block-kit/block-elements/select-menu-element">Slack Select Menu Documentation</seealso>
-public abstract class SelectMenuBase : ActionElement, IActionsElement, IInputElement, ISectionElement
+public abstract record SelectMenuBase : ActionElement, IActionsElement, IInputElement, ISectionElement
 {
     private const int MaxPlaceholderLength = 150;
 

@@ -7,7 +7,7 @@ namespace SlackBlockKit.Models.Elements;
 /// Represents a workflow mention element that renders as a link to a workflow.
 /// </summary>
 /// <seealso href="https://docs.slack.dev/reference/block-kit/block-elements/workflow-mention-element">Slack Workflow Mention Element Documentation</seealso>
-public class WorkflowMentionElement : Element, IRichTextSubElement
+public record WorkflowMentionElement : Element, IRichTextSubElement
 {
     public WorkflowMentionElement(
         string workflowId,

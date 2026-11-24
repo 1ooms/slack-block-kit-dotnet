@@ -6,7 +6,7 @@ namespace SlackBlockKit.Models.Blocks.Charts;
 /// Represents a named series of numerical data points in a chart.
 /// </summary>
 /// <seealso href="https://docs.slack.dev/reference/block-kit/blocks/data-visualization-block#data-series">Slack Data Visualization Block Documentation</seealso>
-public class ChartDataSeries
+public record ChartDataSeries
 {
     private const int MaxNameLength = 20;
     private const int MaxDataPoints = 20;

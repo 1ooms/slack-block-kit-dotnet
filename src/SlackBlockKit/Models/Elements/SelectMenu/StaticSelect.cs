@@ -8,7 +8,7 @@ namespace SlackBlockKit.Models.Elements.SelectMenu;
 /// Represents a select menu element with a static list of options.
 /// </summary>
 /// <seealso href="https://docs.slack.dev/reference/block-kit/block-elements/select-menu-element#static_select">Slack Static Select Menu Documentation</seealso>
-public class StaticSelect : SelectMenuBase
+public record StaticSelect : SelectMenuBase
 {
     public StaticSelect(
         string? actionId = null,

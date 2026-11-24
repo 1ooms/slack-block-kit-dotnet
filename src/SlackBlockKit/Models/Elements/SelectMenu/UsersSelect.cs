@@ -8,7 +8,7 @@ namespace SlackBlockKit.Models.Elements.SelectMenu;
 /// Represents a select menu element that allows selecting from a list of workspace users.
 /// </summary>
 /// <seealso href="https://docs.slack.dev/reference/block-kit/block-elements/select-menu-element#users_select">Slack Users Select Menu Documentation</seealso>
-public class UsersSelect : SelectMenuBase
+public record UsersSelect : SelectMenuBase
 {
     public UsersSelect(
         string? actionId = null,

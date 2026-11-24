@@ -7,7 +7,7 @@ namespace SlackBlockKit.Models.Elements;
 /// Represents a canvas element that renders as a link to a Slack canvas.
 /// </summary>
 /// <seealso href="https://docs.slack.dev/reference/block-kit/block-elements/canvas-element">Slack Canvas Element Documentation</seealso>
-public class CanvasElement : Element, IRichTextSubElement
+public record CanvasElement : Element, IRichTextSubElement
 {
     public CanvasElement(
         string fileId,

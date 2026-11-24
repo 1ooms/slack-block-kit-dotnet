@@ -2,7 +2,7 @@ namespace SlackBlockKit.Tests.Models.Blocks;
 
 public class BlockTests
 {
-    private class TestBlock : Block
+    private record TestBlock : Block
     {
         public override string Type => "test";
     }

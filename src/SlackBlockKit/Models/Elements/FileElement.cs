@@ -7,7 +7,7 @@ namespace SlackBlockKit.Models.Elements;
 /// Represents a file element that renders as a link to a Slack file.
 /// </summary>
 /// <seealso href="https://docs.slack.dev/reference/block-kit/block-elements/file-element">Slack File Element Documentation</seealso>
-public class FileElement : Element, IRichTextSubElement
+public record FileElement : Element, IRichTextSubElement
 {
     public FileElement(
         string fileId,

@@ -82,7 +82,7 @@ public static class DateFormat
 /// Represents a date element that displays a formatted, localized date.
 /// </summary>
 /// <seealso href="https://docs.slack.dev/reference/block-kit/block-elements/date-element">Slack Date Element Documentation</seealso>
-public class DateElement : Element, IRichTextSubElement
+public record DateElement : Element, IRichTextSubElement
 {
     [JsonConstructor]
     public DateElement(

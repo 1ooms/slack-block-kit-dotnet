@@ -7,7 +7,7 @@ namespace SlackBlockKit.Models.Elements;
 /// Represents a datetime picker element that allows users to select both a date and a time of day.
 /// </summary>
 /// <seealso href="https://docs.slack.dev/reference/block-kit/block-elements/datetime-picker-element">Slack Datetime Picker Element Documentation</seealso>
-public class DateTimePickerElement : ActionElement, IActionsElement, IInputElement
+public record DateTimePickerElement : ActionElement, IActionsElement, IInputElement
 {
     public DateTimePickerElement(
         string? actionId = null,

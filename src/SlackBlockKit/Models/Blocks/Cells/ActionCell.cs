@@ -7,7 +7,7 @@ namespace SlackBlockKit.Models.Blocks.Cells;
 /// Represents an action cell within a data table block containing an interactive element.
 /// </summary>
 /// <seealso href="https://docs.slack.dev/reference/block-kit/blocks/data-table-block#schema-action-cell">Slack Action Cell Documentation</seealso>
-public class ActionCell : IDataTableCell
+public record ActionCell : IDataTableCell
 {
     public ActionCell(ButtonElement element, IActionCellFallbackObject? fallback = null)
     {

@@ -23,7 +23,7 @@ public enum TagColor
 /// Represents a tag element that renders as a colored tag or pill.
 /// </summary>
 /// <seealso href="https://docs.slack.dev/reference/block-kit/block-elements/tag-element">Slack Tag Element Documentation</seealso>
-public class TagElement : Element, IRichTextSubElement
+public record TagElement : Element, IRichTextSubElement
 {
     [JsonConstructor]
     public TagElement(

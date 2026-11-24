@@ -7,7 +7,7 @@ namespace SlackBlockKit.Models.Elements;
 /// Represents a Salesforce data field element that renders as a Salesforce data field reference.
 /// </summary>
 /// <seealso href="https://docs.slack.dev/reference/block-kit/block-elements/salesforce-data-field-element">Slack Salesforce Data Field Element Documentation</seealso>
-public class SalesforceDataFieldElement : Element, IRichTextSubElement
+public record SalesforceDataFieldElement : Element, IRichTextSubElement
 {
     public SalesforceDataFieldElement(
         string salesforceRecordId,

@@ -8,7 +8,7 @@ namespace SlackBlockKit.Models.Elements.MultiSelectMenu;
 /// Represents a multi-select menu element that allows selecting multiple public channels in the workspace.
 /// </summary>
 /// <seealso href="https://docs.slack.dev/reference/block-kit/block-elements/multi-select-menu-element#channel_multi_select">Slack Multi-Select Menu Channels Documentation</seealso>
-public class MultiChannelsSelect : MultiSelectMenuBase
+public record MultiChannelsSelect : MultiSelectMenuBase
 {
     public MultiChannelsSelect(
         string? actionId = null,

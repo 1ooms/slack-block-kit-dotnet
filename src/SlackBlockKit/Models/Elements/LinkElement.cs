@@ -7,7 +7,7 @@ namespace SlackBlockKit.Models.Elements;
 /// Represents a link element that displays an inline hyperlink.
 /// </summary>
 /// <seealso href="https://docs.slack.dev/reference/block-kit/block-elements/link-element">Slack Link Element Documentation</seealso>
-public class LinkElement : Element, IRichTextPreformattedSubElement
+public record LinkElement : Element, IRichTextPreformattedSubElement
 {
     public LinkElement(
         string url,

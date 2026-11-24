@@ -7,7 +7,7 @@ namespace SlackBlockKit.Models.Elements;
 /// Represents a radio button group element that allows users to choose one item from a list of possible options.
 /// </summary>
 /// <seealso href="https://docs.slack.dev/reference/block-kit/block-elements/radio-button-group-element">Slack Radio Button Group Element Documentation</seealso>
-public class RadioButtonGroupElement : ActionElement, IActionsElement, IInputElement, ISectionElement
+public record RadioButtonGroupElement : ActionElement, IActionsElement, IInputElement, ISectionElement
 {
     private const int MaxOptions = 10;
 

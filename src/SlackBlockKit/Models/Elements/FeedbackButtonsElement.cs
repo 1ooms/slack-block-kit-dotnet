@@ -7,7 +7,7 @@ namespace SlackBlockKit.Models.Elements;
 /// Represents feedback buttons that allow users to indicate positive or negative feedback.
 /// </summary>
 /// <seealso href="https://docs.slack.dev/reference/block-kit/block-elements/feedback-buttons-element">Slack Feedback Buttons Element Documentation</seealso>
-public class FeedbackButtonsElement : ActionElement, IContextActionsElement
+public record FeedbackButtonsElement : ActionElement, IContextActionsElement
 {
     public FeedbackButtonsElement(
         FeedbackButtonObject positiveButton,
@@ -40,7 +40,7 @@ public class FeedbackButtonsElement : ActionElement, IContextActionsElement
 /// Represents an individual button configuration within a feedback buttons element.
 /// </summary>
 /// <seealso href="https://docs.slack.dev/reference/block-kit/block-elements/feedback-buttons-element">Slack Feedback Buttons Element Documentation</seealso>
-public class FeedbackButtonObject
+public record FeedbackButtonObject
 {
     private const int MaxTextLength = 75;
     private const int MaxValueLength = 2000;

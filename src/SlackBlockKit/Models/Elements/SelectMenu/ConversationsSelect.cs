@@ -8,7 +8,7 @@ namespace SlackBlockKit.Models.Elements.SelectMenu;
 /// Represents a select menu element that allows selecting from a list of public/private channels, DMs, or MPIMs.
 /// </summary>
 /// <seealso href="https://docs.slack.dev/reference/block-kit/block-elements/select-menu-element#conversations_select">Slack Conversations Select Menu Documentation</seealso>
-public class ConversationsSelect : SelectMenuBase
+public record ConversationsSelect : SelectMenuBase
 {
     public ConversationsSelect(
         string? actionId = null,

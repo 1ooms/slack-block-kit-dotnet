@@ -8,7 +8,7 @@ namespace SlackBlockKit.Models.Elements.MultiSelectMenu;
 /// Abstract base class for all multi-select menu elements in Slack Block Kit.
 /// </summary>
 /// <seealso href="https://docs.slack.dev/reference/block-kit/block-elements/multi-select-menu-element">Slack Multi-Select Menu Documentation</seealso>
-public abstract class MultiSelectMenuBase : ActionElement, IActionsElement, IInputElement, ISectionElement
+public abstract record MultiSelectMenuBase : ActionElement, IActionsElement, IInputElement, ISectionElement
 {
     private const int MaxPlaceholderLength = 150;
 

@@ -7,7 +7,7 @@ namespace SlackBlockKit.Models.Elements;
 /// Represents a citation element that renders as an AI citation referencing a file, external app, web page, message, or memory.
 /// </summary>
 /// <seealso href="https://docs.slack.dev/reference/block-kit/block-elements/citation-element">Slack Citation Element Documentation</seealso>
-public class CitationElement : Element, IRichTextSubElement
+public record CitationElement : Element, IRichTextSubElement
 {
     public CitationElement(
         string url,

@@ -7,7 +7,7 @@ namespace SlackBlockKit.Models.Elements;
 /// Represents a team element that renders as a mention of a workspace or team.
 /// </summary>
 /// <seealso href="https://docs.slack.dev/reference/block-kit/block-elements/team-element">Slack Team Element Documentation</seealso>
-public class TeamElement : Element, IRichTextSubElement
+public record TeamElement : Element, IRichTextSubElement
 {
     public TeamElement(
         string teamId,

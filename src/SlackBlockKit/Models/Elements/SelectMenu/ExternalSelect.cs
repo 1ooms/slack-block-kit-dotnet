@@ -8,7 +8,7 @@ namespace SlackBlockKit.Models.Elements.SelectMenu;
 /// Represents a select menu element with an external data source dynamically loaded via typeahead.
 /// </summary>
 /// <seealso href="https://docs.slack.dev/reference/block-kit/block-elements/select-menu-element#external_select">Slack External Select Menu Documentation</seealso>
-public class ExternalSelect : SelectMenuBase
+public record ExternalSelect : SelectMenuBase
 {
     public ExternalSelect(
         string? actionId = null,

@@ -16,7 +16,7 @@ public enum IconButtonIcon
 /// Represents an icon button element used to perform contextual actions.
 /// </summary>
 /// <seealso href="https://docs.slack.dev/reference/block-kit/block-elements/icon-button-element">Slack Icon Button Element Documentation</seealso>
-public class IconButtonElement : ActionElement, IContextActionsElement
+public record IconButtonElement : ActionElement, IContextActionsElement
 {
     private const int MaxAccessibilityLabelLength = 75;
 

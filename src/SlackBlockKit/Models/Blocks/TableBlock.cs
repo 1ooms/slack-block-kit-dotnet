@@ -7,7 +7,7 @@ namespace SlackBlockKit.Models.Blocks;
 /// Represents a Slack Table block (<c>type: "table"</c>).
 /// </summary>
 /// <seealso href="https://docs.slack.dev/reference/block-kit/blocks/table-block">Slack Table Block Documentation</seealso>
-public class TableBlock : Block, IMessageBlock, IHomeBlock
+public record TableBlock : Block, IMessageBlock, IHomeBlock
 {
     private const int MaxRows = 100;
     private const int MaxColumns = 20;
@@ -55,7 +55,7 @@ public class TableBlock : Block, IMessageBlock, IHomeBlock
     /// Configures column alignment and wrapping for a table block.
     /// </summary>
     /// <seealso href="https://docs.slack.dev/reference/block-kit/blocks/table-block/#schema-for-column_settings">Slack Table Column Settings Reference</seealso>
-    public class ColumnSetting
+    public record ColumnSetting
     {
         public ColumnSetting(ColumnAlignment? align = null, bool? isWrapped = null)
         {

@@ -7,7 +7,7 @@ namespace SlackBlockKit.Models.Elements;
 /// Represents a message mention element that renders as a link to a Slack message.
 /// </summary>
 /// <seealso href="https://docs.slack.dev/reference/block-kit/block-elements/message-mention-element">Slack Message Mention Element Documentation</seealso>
-public class MessageMentionElement : Element, IRichTextSubElement
+public record MessageMentionElement : Element, IRichTextSubElement
 {
     public MessageMentionElement(
         string channelId,

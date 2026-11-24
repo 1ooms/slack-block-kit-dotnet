@@ -6,7 +6,7 @@ namespace SlackBlockKit.Models.Blocks.Charts;
 /// Represents a pie chart in a data visualization block.
 /// </summary>
 /// <seealso href="https://docs.slack.dev/reference/block-kit/blocks/data-visualization-block#pie">Slack Data Visualization Block Documentation</seealso>
-public class PieChart : Chart
+public record PieChart : Chart
 {
     private const int MaxSegments = 12;
 

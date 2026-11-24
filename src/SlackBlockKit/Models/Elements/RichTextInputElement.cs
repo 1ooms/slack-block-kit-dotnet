@@ -9,7 +9,7 @@ namespace SlackBlockKit.Models.Elements;
 /// Represents a rich text input element that allows users to enter formatted text in a WYSIWYG composer.
 /// </summary>
 /// <seealso href="https://docs.slack.dev/reference/block-kit/block-elements/rich-text-input-element">Slack Rich Text Input Element Documentation</seealso>
-public class RichTextInputElement : ActionElement, IActionsElement, IInputElement
+public record RichTextInputElement : ActionElement, IActionsElement, IInputElement
 {
     private const int MaxPlaceholderLength = 150;
     private const int MinMinAndMaxLines = 1;

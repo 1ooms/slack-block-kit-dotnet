@@ -8,7 +8,7 @@ namespace SlackBlockKit.Models.Surfaces;
 /// </summary>
 /// <seealso href="https://docs.slack.dev/surfaces/app-home">Slack App Home Documentation</seealso>
 /// <seealso href="https://docs.slack.dev/reference/views/home-tab-views">Slack Home Tab View Reference</seealso>
-public class HomeSurface
+public record HomeSurface
 {
     private const int MaxBlocks = 100;
     private const int MaxPrivateMetadataLength = 3000;

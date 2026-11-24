@@ -9,7 +9,7 @@ namespace SlackBlockKit.Models.Elements;
 /// Represents a time picker element that allows users to select a time of day from an interactive UI.
 /// </summary>
 /// <seealso href="https://docs.slack.dev/reference/block-kit/block-elements/time-picker-element">Slack Time Picker Element Documentation</seealso>
-public class TimePickerElement : ActionElement, IActionsElement, IInputElement, ISectionElement
+public record TimePickerElement : ActionElement, IActionsElement, IInputElement, ISectionElement
 {
     private const int MaxPlaceholderLength = 150;
 

@@ -11,7 +11,7 @@ namespace SlackBlockKit.Models.Elements.RichText;
 [JsonDerivedType(typeof(RichTextListElement), "rich_text_list")]
 [JsonDerivedType(typeof(RichTextPreformattedElement), "rich_text_preformatted")]
 [JsonDerivedType(typeof(RichTextQuoteElement), "rich_text_quote")]
-public abstract class RichTextElement
+public abstract record RichTextElement
 {
     [JsonIgnore] public abstract string Type { get; }
 }
