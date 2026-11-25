@@ -1,4 +1,3 @@
-
 namespace SlackBlockKit.Tests.Models.Surfaces;
 
 public class HomeSurfaceTests
@@ -90,5 +89,13 @@ public class HomeSurfaceTests
 
         Assert.Equal("home", home.CallbackId);
         Assert.Equal(2, home.Blocks.Count);
+    }
+
+    [Fact]
+    public void ToJson_MatchesSlackSerializer()
+    {
+        var home = new HomeSurface(new HeaderBlock("Welcome"));
+
+        Assert.Equal(SlackSerializer.Serialize(home), home.ToJson());
     }
 }

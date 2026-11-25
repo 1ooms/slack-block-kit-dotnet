@@ -1,4 +1,3 @@
-
 namespace SlackBlockKit.Tests.Models.Surfaces;
 
 public class MessageSurfaceTests
@@ -113,6 +112,14 @@ public class MessageSurfaceTests
         Assert.Equal(("Fallback", "123.456"), (message.Text, message.ThreadTs));
         Assert.True(message.Mrkdwn);
         Assert.Single(message.Blocks!);
+    }
+
+    [Fact]
+    public void ToJson_MatchesSlackSerializer()
+    {
+        var message = new MessageSurface().WithText("Fallback").Add(new DividerBlock());
+
+        Assert.Equal(SlackSerializer.Serialize(message, indented: true), message.ToJson(indented: true));
     }
 
     [Fact]

@@ -35,8 +35,6 @@ public record MessageSurface
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? Text { get; init; }
 
-    public MessageSurface WithText(string? text) => this with { Text = text };
-
     [JsonPropertyName("blocks")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public IReadOnlyList<IMessageBlock>? Blocks
@@ -44,6 +42,16 @@ public record MessageSurface
         get;
         init => field = ThrowIfExceedsCount(Freeze(value), MaxBlocks);
     }
+
+    [JsonPropertyName("thread_ts")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? ThreadTs { get; init; }
+
+    [JsonPropertyName("mrkdwn")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public bool? Mrkdwn { get; init; }
+
+    public MessageSurface WithText(string? text) => this with { Text = text };
 
     public MessageSurface WithBlocks(IEnumerable<IMessageBlock?>? blocks)
     {
@@ -58,18 +66,13 @@ public record MessageSurface
     /// <summary>Returns a copy with <paramref name="blocks"/> appended to <see cref="Blocks"/>, skipping <c>null</c> items.</summary>
     public MessageSurface Add(params IMessageBlock?[] blocks)
     {
-        return this with { Blocks = [..Blocks ?? Array.Empty<IMessageBlock>(), ..blocks.WhereNotNull()] };
+        return this with { Blocks = [.. Blocks ?? Array.Empty<IMessageBlock>(), .. blocks.WhereNotNull()] };
     }
-
-    [JsonPropertyName("thread_ts")]
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public string? ThreadTs { get; init; }
 
     public MessageSurface WithThreadTs(string? threadTs) => this with { ThreadTs = threadTs };
 
-    [JsonPropertyName("mrkdwn")]
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public bool? Mrkdwn { get; init; }
-
     public MessageSurface WithMrkdwn(bool? mrkdwn = true) => this with { Mrkdwn = mrkdwn };
+
+    /// <summary>Serializes the message to the JSON Slack expects, with <see cref="SlackSerializer"/>.</summary>
+    public string ToJson(bool indented = false) => SlackSerializer.Serialize(this, indented);
 }

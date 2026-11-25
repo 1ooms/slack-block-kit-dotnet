@@ -1,4 +1,3 @@
-
 namespace SlackBlockKit.Tests.Models.Surfaces;
 
 public class ModalSurfaceTests
@@ -143,5 +142,13 @@ public class ModalSurfaceTests
         Assert.Equal(("Send", "Cancel", "feedback"), (modal.Submit!.Text, modal.Close!.Text, modal.CallbackId));
         Assert.True(modal.NotifyOnClose);
         Assert.Equal(2, modal.Blocks.Count);
+    }
+
+    [Fact]
+    public void ToJson_MatchesSlackSerializer()
+    {
+        var modal = new ModalSurface("Feedback").Add(new DividerBlock());
+
+        Assert.Equal(SlackSerializer.Serialize(modal, indented: true), modal.ToJson(indented: true));
     }
 }
