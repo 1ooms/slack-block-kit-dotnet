@@ -4,8 +4,8 @@ using System.Runtime.CompilerServices;
 namespace SlackBlockKit.Tests;
 
 /// <summary>
-/// Guards the rule that replaced the separate builder classes: every settable model property has a fluent
-/// <c>With{Property}</c> method, so the model is all a caller needs.
+/// Checks that every settable model property has a <c>With{Property}</c> method, either on the model itself or as an
+/// extension method for a property of an abstract base record, so any model can be built and changed fluently.
 /// </summary>
 public class FluentMethodTests
 {
@@ -22,7 +22,8 @@ public class FluentMethodTests
 
         var missing = Library.GetExportedTypes()
             .Where(type => type.IsClass && !(type.IsAbstract && type.IsSealed))
-            .SelectMany(type => type.GetProperties(BindingFlags.Public | BindingFlags.Instance | BindingFlags.DeclaredOnly)
+            .SelectMany(type => type
+                .GetProperties(BindingFlags.Public | BindingFlags.Instance | BindingFlags.DeclaredOnly)
                 .Where(property => property.SetMethod?.IsPublic == true)
                 .Where(property => !HasWithMethod(type, property, extensionMethods))
                 .Select(property => $"{type.Name}.{property.Name}"))
