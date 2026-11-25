@@ -76,7 +76,7 @@ public interface IHomeBlock;
 /// without repeating every <see cref="JsonDerivedTypeAttribute"/> on each interface. Reading a block that isn't
 /// available in the surface throws a <see cref="JsonException"/>.
 /// </remarks>
-public class InterfaceBlockConverter<T> : JsonConverter<T> where T : class
+internal class InterfaceBlockConverter<T> : JsonConverter<T> where T : class
 {
     public override T? Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
     {

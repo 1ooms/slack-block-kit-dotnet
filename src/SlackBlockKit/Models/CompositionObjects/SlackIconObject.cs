@@ -25,7 +25,7 @@ public record SlackIconObject : CompositionObject
     public static implicit operator SlackIconObject(SlackIcon name) => new(name);
 }
 
-public class SlackIconConverter() : JsonStringEnumConverter<SlackIcon>(JsonNamingPolicy.KebabCaseLower);
+internal class SlackIconConverter() : JsonStringEnumConverter<SlackIcon>(JsonNamingPolicy.KebabCaseLower);
 
 /// <summary>
 /// Defines the valid Slack icons.
