@@ -1,3 +1,5 @@
+using System.Reflection;
+
 namespace SlackBlockKit.Tests;
 
 /// <summary>
@@ -55,4 +57,28 @@ public static class TestHelpers
 
     public static RichTextBlock RichTextBlockOf(string text = "text") =>
         new([new RichTextSectionElement(new TextElement(text))]);
+
+    /// <summary>
+    /// Asserts that a public static method of <paramref name="factory"/> returns each concrete model type matching
+    /// <paramref name="isModel"/>, except the types in <paramref name="leftOut"/>. Also fails when a left-out type does
+    /// have a factory method, so the list stays accurate.
+    /// </summary>
+    public static void AssertEveryModelHasAFactoryMethod(Type factory, Func<Type, bool> isModel, params Type[] leftOut)
+    {
+        var created = factory.GetMethods(BindingFlags.Public | BindingFlags.Static)
+            .Select(method => method.ReturnType)
+            .ToHashSet();
+        var models = typeof(SlackSerializer).Assembly.GetExportedTypes()
+            .Where(type => type is { IsClass: true, IsAbstract: false } && isModel(type))
+            .ToList();
+
+        var missing = models
+            .Where(type => !created.Contains(type) && !leftOut.Contains(type))
+            .Select(type => type.Name);
+        var stale = leftOut.Where(created.Contains).Select(type => type.Name);
+
+        Assert.True(!missing.Any(), $"No {factory.Name} method creates: {string.Join(", ", missing)}");
+        Assert.True(!stale.Any(), $"{factory.Name} now creates these, so remove them from the left-out list: " +
+                                  string.Join(", ", stale));
+    }
 }

@@ -1,0 +1,188 @@
+namespace SlackBlockKit.Tests;
+
+public class BlocksTests
+{
+    [Fact]
+    public void Actions_CollectsElementsAndSkipsNulls()
+    {
+        var block = Blocks.Actions(Elements.Button("Go", "go"), null, Elements.DatePicker("date"));
+
+        Assert.Equal(["go", "date"], block.Elements.Cast<ActionElement>().Select(e => e.ActionId));
+    }
+
+    [Fact]
+    public void Actions_WithoutElements_ThrowsAtTheCallSite()
+    {
+        Assert.Throws<ArgumentException>(() => Blocks.Actions());
+        Assert.Throws<ArgumentException>(() => Blocks.Actions((IActionsElement?)null));
+    }
+
+    [Fact]
+    public void Actions_AcceptsASpreadList()
+    {
+        List<IActionsElement> elements = [Elements.Button("Go", "go")];
+
+        Assert.Single(Blocks.Actions([.. elements]).Elements);
+    }
+
+    [Fact]
+    public void Alert_SetsMarkdownTextAndLevel()
+    {
+        var alert = Blocks.Alert("*Degraded*", AlertLevel.Error);
+
+        Assert.IsType<MarkdownTextObject>(alert.Text);
+        Assert.Equal(AlertLevel.Error, alert.Level);
+    }
+
+    [Fact]
+    public void Card_SetsContent()
+    {
+        var card = Blocks.Card(title: CompositionObjects.MarkdownText("*Release*"), actions: [Elements.Button("Open", "open")]);
+
+        Assert.Equal("*Release*", card.Title!.Text);
+        Assert.Single(card.Actions!);
+    }
+
+    [Fact]
+    public void Carousel_CollectsCardsAndSkipsNulls()
+    {
+        var card = Blocks.Card(title: CompositionObjects.MarkdownText("One"));
+
+        Assert.Single(Blocks.Carousel(card, null).Elements);
+        Assert.Throws<ArgumentException>(() => Blocks.Carousel());
+    }
+
+    [Fact]
+    public void Container_SetsTitleAndChildBlocks()
+    {
+        var container = Blocks.Container("Details", Blocks.Section("Up"), null, Blocks.Divider());
+
+        Assert.Equal("Details", container.Title!.Text);
+        Assert.Equal(2, container.ChildBlocks.Count);
+        Assert.Throws<ArgumentException>(() => Blocks.Container("Empty"));
+    }
+
+    [Fact]
+    public void Context_CollectsElementsAndSkipsNulls()
+    {
+        var context = Blocks.Context(CompositionObjects.MarkdownText("Deployed"), null, CompositionObjects.PlainText("by CI"));
+
+        Assert.Equal(2, context.Elements.Count);
+        Assert.Throws<ArgumentException>(() => Blocks.Context());
+    }
+
+    [Fact]
+    public void ContextActions_CollectsElements()
+    {
+        var block = Blocks.ContextActions(Elements.FeedbackButtons("feedback", "Good", "good", "Bad", "bad"));
+
+        Assert.Single(block.Elements);
+        Assert.Throws<ArgumentException>(() => Blocks.ContextActions());
+    }
+
+    [Fact]
+    public void DataTable_SetsCaptionAndRows()
+    {
+        var table = Blocks.DataTable("Builds", [new RawTextCell("Name")], null, [new RawTextCell("api")]);
+
+        Assert.Equal("Builds", table.Caption);
+        Assert.Equal(2, table.Rows.Count);
+        Assert.Throws<ArgumentException>(() => Blocks.DataTable("Empty"));
+    }
+
+    [Fact]
+    public void DataVisualization_SetsTitleAndChart()
+    {
+        var chart = new PieChart([new ChartSegment("Done", 3)]);
+
+        var block = Blocks.DataVisualization("Tickets", chart);
+
+        Assert.Equal("Tickets", block.Title);
+        Assert.Same(chart, block.Chart);
+    }
+
+    [Fact]
+    public void SimpleBlocks_SetTheirProperties()
+    {
+        Assert.Equal("divider_1", Blocks.Divider("divider_1").BlockId);
+        Assert.Equal(("F123", "remote"), (Blocks.RemoteFile("F123").ExternalId, Blocks.RemoteFile("F123").Source));
+        Assert.Equal(("Hello", "header_1"), (Blocks.Header("Hello", "header_1").Text.Text,
+            Blocks.Header("Hello", "header_1").BlockId));
+        Assert.Equal("# Notes", Blocks.Markdown("# Notes").Text);
+        Assert.Equal(("t1", TaskCardStatus.Complete),
+            (Blocks.TaskCard("t1", "Build", TaskCardStatus.Complete).TaskId,
+                Blocks.TaskCard("t1", "Build", TaskCardStatus.Complete).Status));
+    }
+
+    [Fact]
+    public void Image_SetsUrlAltTextAndTitle()
+    {
+        var image = Blocks.Image("https://example.com/a.png", "A chart", "Chart");
+
+        Assert.Equal(("https://example.com/a.png", "A chart", "Chart"),
+            (image.ImageUrl, image.AltText, image.Title!.Text));
+    }
+
+    [Fact]
+    public void Input_SetsLabelAndElement()
+    {
+        var element = Elements.PlainTextInput("comment");
+
+        var input = Blocks.Input("Comment", element);
+
+        Assert.Equal("Comment", input.Label.Text);
+        Assert.Same(element, input.Element);
+    }
+
+    [Fact]
+    public void Plan_CollectsTasksAndSkipsNulls()
+    {
+        var plan = Blocks.Plan("Deploy", Blocks.TaskCard("t1", "Build", TaskCardStatus.Complete), null);
+
+        Assert.Equal("Deploy", plan.Title);
+        Assert.Single(plan.Tasks);
+    }
+
+    [Fact]
+    public void RichText_CollectsElementsAndSkipsNulls()
+    {
+        var block = Blocks.RichText(new RichTextSectionElement(new TextElement("Hi")), null);
+
+        Assert.Single(block.Elements);
+    }
+
+    [Fact]
+    public void Section_String_UsesMarkdown()
+    {
+        Assert.IsType<MarkdownTextObject>(Blocks.Section("*Status*").Text);
+    }
+
+    [Fact]
+    public void Section_TextObject_KeepsTheTextObject()
+    {
+        Assert.IsType<PlainTextObject>(Blocks.Section(CompositionObjects.PlainText("Status")).Text);
+    }
+
+    [Fact]
+    public void Table_CollectsRowsAndSkipsNulls()
+    {
+        var table = Blocks.Table([new RawTextCell("a"), new RawTextCell("b")], null);
+
+        Assert.Single(table.Rows);
+        Assert.Equal(2, table.Rows[0].Count);
+    }
+
+    [Fact]
+    public void Video_SetsRequiredProperties()
+    {
+        var video = Blocks.Video("Demo", "Product demo", "https://example.com/t.png", "https://example.com/v");
+
+        Assert.Equal(("Demo", "Product demo"), (video.AltText, video.Title.Text));
+    }
+
+    [Fact]
+    public void EveryBlock_HasAFactoryMethod()
+    {
+        AssertEveryModelHasAFactoryMethod(typeof(Blocks), type => type.IsSubclassOf(typeof(Block)));
+    }
+}

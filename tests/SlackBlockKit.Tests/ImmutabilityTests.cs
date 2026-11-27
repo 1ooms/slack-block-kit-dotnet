@@ -227,8 +227,8 @@ public class ImmutabilityTests
     [Fact]
     public void FluentChaining_DoesNotMutateOriginalInstance()
     {
-        var original = new ActionsBlock(new ButtonElement("Go", "go"));
-        var modified = original.Add(new ButtonElement("Other", "other"));
+        var original = Blocks.Actions(Elements.Button("Go", "go"));
+        var modified = original.Add(Elements.Button("Other", "other"));
 
         Assert.Single(original.Elements);
         Assert.Equal(2, modified.Elements.Count);
