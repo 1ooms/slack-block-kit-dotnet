@@ -10,5 +10,11 @@ public record BarChart : SeriesChart
     {
     }
 
+    internal override SeriesChart CreateWith(ChartAxisConfig axisConfig,
+        IReadOnlyList<ChartDataSeries> series)
+    {
+        return new BarChart(series, axisConfig);
+    }
+
     public override string Type => "bar";
 }

@@ -21,4 +21,16 @@ public static class SeriesChartExtensions
     {
         return (T)((SeriesChart)seriesChart with { AxisConfig = axisConfig });
     }
+
+    public static T WithAxisConfigAndSeries<T>(this T seriesChart, ChartAxisConfig axisConfig,
+        IEnumerable<ChartDataSeries?> series) where T : SeriesChart
+    {
+        return (T)seriesChart.CreateWith(axisConfig, series.WhereNotNull());
+    }
+
+    public static T WithAxisConfigAndSeries<T>(this T seriesChart, ChartAxisConfig axisConfig,
+        params ChartDataSeries?[] series) where T : SeriesChart
+    {
+        return seriesChart.WithAxisConfigAndSeries(axisConfig, (IEnumerable<ChartDataSeries?>)series);
+    }
 }

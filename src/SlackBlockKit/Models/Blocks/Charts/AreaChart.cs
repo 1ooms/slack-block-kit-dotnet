@@ -10,5 +10,11 @@ public record AreaChart : SeriesChart
     {
     }
 
+    internal override SeriesChart CreateWith(ChartAxisConfig axisConfig,
+        IReadOnlyList<ChartDataSeries> series)
+    {
+        return new AreaChart(series, axisConfig);
+    }
+
     public override string Type => "area";
 }

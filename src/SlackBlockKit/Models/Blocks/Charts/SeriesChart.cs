@@ -51,6 +51,13 @@ public abstract record SeriesChart : Chart
         }
     }
 
+    /// <summary>
+    /// Creates a chart of the same type with new series and axis config, checking them against each other rather than
+    /// against this chart's current values.
+    /// </summary>
+    internal abstract SeriesChart CreateWith(ChartAxisConfig axisConfig,
+        IReadOnlyList<ChartDataSeries> series);
+
     private static void ValidateCategories(IReadOnlyList<ChartDataSeries>? series, ChartAxisConfig? axisConfig)
     {
         // Skipped while the constructor is still assigning the first of the two properties.

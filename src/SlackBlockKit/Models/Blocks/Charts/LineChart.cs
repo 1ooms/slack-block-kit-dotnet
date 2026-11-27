@@ -10,5 +10,11 @@ public record LineChart : SeriesChart
     {
     }
 
+    internal override SeriesChart CreateWith(ChartAxisConfig axisConfig,
+        IReadOnlyList<ChartDataSeries> series)
+    {
+        return new LineChart(series, axisConfig);
+    }
+
     public override string Type => "line";
 }
