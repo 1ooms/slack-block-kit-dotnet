@@ -1,8 +1,7 @@
 using System.Text.Json.Serialization;
 using SlackBlockKit.Models.CompositionObjects;
-using SlackBlockKit.Models.CompositionObjects.TextObjects;
 
-namespace SlackBlockKit.Models.Elements.SelectMenu;
+namespace SlackBlockKit.Models.Elements;
 
 /// <summary>
 /// Represents a select menu element that allows selecting from a list of workspace users.

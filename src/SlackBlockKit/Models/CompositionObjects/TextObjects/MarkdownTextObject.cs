@@ -1,6 +1,6 @@
 using System.Text.Json.Serialization;
 
-namespace SlackBlockKit.Models.CompositionObjects.TextObjects;
+namespace SlackBlockKit.Models.CompositionObjects;
 
 /// <summary>
 /// Represents a markdown text object in Slack Block Kit (<c>type: "mrkdwn"</c>).

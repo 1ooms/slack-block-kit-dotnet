@@ -1,6 +1,6 @@
 using System.Text.Json.Serialization;
 
-namespace SlackBlockKit.Models.Elements.RichText;
+namespace SlackBlockKit.Models.Elements;
 
 public enum RichTextListStyle
 {

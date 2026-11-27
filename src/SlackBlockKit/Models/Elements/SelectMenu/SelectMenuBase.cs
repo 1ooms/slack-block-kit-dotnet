@@ -1,8 +1,7 @@
 using System.Text.Json.Serialization;
 using SlackBlockKit.Models.CompositionObjects;
-using SlackBlockKit.Models.CompositionObjects.TextObjects;
 
-namespace SlackBlockKit.Models.Elements.SelectMenu;
+namespace SlackBlockKit.Models.Elements;
 
 /// <summary>
 /// Abstract base class for all single-select menu elements in Slack Block Kit.

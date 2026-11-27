@@ -1,6 +1,6 @@
 using System.Text.Json.Serialization;
 
-namespace SlackBlockKit.Models.Blocks.Charts;
+namespace SlackBlockKit.Models.Blocks;
 
 /// <summary>
 /// Base class for charts that plot one or more data series against categories (bar, area and line charts).

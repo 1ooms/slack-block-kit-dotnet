@@ -2,7 +2,6 @@ using System.Globalization;
 using System.Text.Json.Serialization;
 using System.Text.RegularExpressions;
 using SlackBlockKit.Models.CompositionObjects;
-using SlackBlockKit.Models.CompositionObjects.TextObjects;
 
 namespace SlackBlockKit.Models.Elements;
 

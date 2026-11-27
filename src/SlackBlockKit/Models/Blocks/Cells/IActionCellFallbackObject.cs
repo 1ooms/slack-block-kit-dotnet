@@ -1,6 +1,6 @@
 using System.Text.Json.Serialization;
 
-namespace SlackBlockKit.Models.Blocks.Cells;
+namespace SlackBlockKit.Models.Blocks;
 
 /// <summary>
 /// Represents the fallback object within an action cell within a data table block.

@@ -1,7 +1,7 @@
 using System.Text.Json.Serialization;
 using SlackBlockKit.Models.Elements;
 
-namespace SlackBlockKit.Models.CompositionObjects.TextObjects;
+namespace SlackBlockKit.Models.CompositionObjects;
 
 /// <summary>
 /// Base class representing a Slack Text composition object (<c>plain_text</c> or <c>mrkdwn</c>).

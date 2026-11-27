@@ -1,5 +1,4 @@
 using SlackBlockKit.Models.CompositionObjects;
-using SlackBlockKit.Models.CompositionObjects.TextObjects;
 
 namespace SlackBlockKit;
 

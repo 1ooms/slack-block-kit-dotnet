@@ -1,6 +1,6 @@
 using System.Text.Json.Serialization;
 
-namespace SlackBlockKit.Models.Blocks.Cells;
+namespace SlackBlockKit.Models.Blocks;
 
 /// <summary>
 /// Represents a raw text cell in a Slack Table block (<c>type: "raw_text"</c>).

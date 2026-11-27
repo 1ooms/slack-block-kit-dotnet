@@ -1,8 +1,7 @@
 using System.Text.Json.Serialization;
 using SlackBlockKit.Models.CompositionObjects;
-using SlackBlockKit.Models.CompositionObjects.TextObjects;
 
-namespace SlackBlockKit.Models.Elements.SelectMenu;
+namespace SlackBlockKit.Models.Elements;
 
 /// <summary>
 /// Represents a select menu element with an external data source dynamically loaded via typeahead.

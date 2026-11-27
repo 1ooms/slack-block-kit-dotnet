@@ -1,4 +1,4 @@
-namespace SlackBlockKit.Models.Blocks.Charts;
+namespace SlackBlockKit.Models.Blocks;
 
 /// <summary>
 /// Represents a line chart in a data visualization block.

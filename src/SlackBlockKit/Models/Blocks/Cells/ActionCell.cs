@@ -1,7 +1,7 @@
 using System.Text.Json.Serialization;
 using SlackBlockKit.Models.Elements;
 
-namespace SlackBlockKit.Models.Blocks.Cells;
+namespace SlackBlockKit.Models.Blocks;
 
 /// <summary>
 /// Represents an action cell within a data table block containing an interactive element.

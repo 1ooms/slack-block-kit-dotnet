@@ -1,5 +1,4 @@
 using SlackBlockKit.Models.Elements;
-using SlackBlockKit.Models.Elements.RichText;
 
 namespace SlackBlockKit;
 

@@ -1,6 +1,6 @@
 using System.Text.Json.Serialization;
 
-namespace SlackBlockKit.Models.Blocks.Charts;
+namespace SlackBlockKit.Models.Blocks;
 
 /// <summary>
 /// Configures categories and axis titles for a chart.

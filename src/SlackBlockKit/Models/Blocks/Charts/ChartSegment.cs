@@ -1,6 +1,6 @@
 using System.Text.Json.Serialization;
 
-namespace SlackBlockKit.Models.Blocks.Charts;
+namespace SlackBlockKit.Models.Blocks;
 
 /// <summary>
 /// Represents a data segment in a pie chart.

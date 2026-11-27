@@ -1,6 +1,6 @@
 using System.Text.Json.Serialization;
 
-namespace SlackBlockKit.Models.Elements.RichText;
+namespace SlackBlockKit.Models.Elements;
 
 /// <summary>
 /// Marks an element as a top-level rich text block element (section, list, preformatted, or quote).

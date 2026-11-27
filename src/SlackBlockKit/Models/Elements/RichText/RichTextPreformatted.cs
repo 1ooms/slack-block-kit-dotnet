@@ -1,6 +1,6 @@
 using System.Text.Json.Serialization;
 
-namespace SlackBlockKit.Models.Elements.RichText;
+namespace SlackBlockKit.Models.Elements;
 
 /// <summary>
 /// Represents a rich text preformatted code element.

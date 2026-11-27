@@ -1,6 +1,6 @@
 using System.Text.Json.Serialization;
 
-namespace SlackBlockKit.Models.Elements.RichText;
+namespace SlackBlockKit.Models.Elements;
 
 /// <summary>
 /// Represents a rich text quote element that displays a block quote.

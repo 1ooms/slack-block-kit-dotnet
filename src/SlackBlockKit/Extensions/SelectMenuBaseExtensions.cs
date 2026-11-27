@@ -1,6 +1,5 @@
 using SlackBlockKit.Models.CompositionObjects;
-using SlackBlockKit.Models.CompositionObjects.TextObjects;
-using SlackBlockKit.Models.Elements.SelectMenu;
+using SlackBlockKit.Models.Elements;
 
 namespace SlackBlockKit;
 

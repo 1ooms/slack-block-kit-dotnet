@@ -13,14 +13,8 @@
         <Using Include="Xunit"/>
         <Using Include="System.Text.Json"/>
         <Using Include="SlackBlockKit.Models.Blocks"/>
-        <Using Include="SlackBlockKit.Models.Blocks.Cells"/>
-        <Using Include="SlackBlockKit.Models.Blocks.Charts"/>
         <Using Include="SlackBlockKit.Models.CompositionObjects"/>
-        <Using Include="SlackBlockKit.Models.CompositionObjects.TextObjects"/>
         <Using Include="SlackBlockKit.Models.Elements"/>
-        <Using Include="SlackBlockKit.Models.Elements.MultiSelectMenu"/>
-        <Using Include="SlackBlockKit.Models.Elements.RichText"/>
-        <Using Include="SlackBlockKit.Models.Elements.SelectMenu"/>
         <Using Include="SlackBlockKit.Models.Surfaces"/>
         <Using Include="SlackBlockKit.Tests.TestHelpers" Static="true"/>
     </ItemGroup>

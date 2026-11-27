@@ -1,6 +1,6 @@
 using System.Text.Json.Serialization;
 
-namespace SlackBlockKit.Models.Elements.RichText;
+namespace SlackBlockKit.Models.Elements;
 
 /// <summary>
 /// Defines formatting styles (bold, italic, strike, highlight, underline, unlink, code) for rich text elements.

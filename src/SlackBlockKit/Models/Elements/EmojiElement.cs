@@ -1,6 +1,5 @@
 using System.Text.Json.Serialization;
 using System.Text.RegularExpressions;
-using SlackBlockKit.Models.Elements.RichText;
 
 namespace SlackBlockKit.Models.Elements;
 

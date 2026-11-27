@@ -1,4 +1,4 @@
-using SlackBlockKit.Models.Blocks.Charts;
+using SlackBlockKit.Models.Blocks;
 
 namespace SlackBlockKit;
 

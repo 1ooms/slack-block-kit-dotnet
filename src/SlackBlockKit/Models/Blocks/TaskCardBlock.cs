@@ -1,7 +1,6 @@
 using System.Text.Json.Serialization;
 using SlackBlockKit.Models.CompositionObjects;
 using SlackBlockKit.Models.Elements;
-using SlackBlockKit.Models.Elements.RichText;
 
 namespace SlackBlockKit.Models.Blocks;
 
