@@ -129,4 +129,96 @@ public class MessageSurfaceTests
 
         Assert.Equal(2, message.Blocks!.Count);
     }
+
+    [Fact]
+    public void Blocks_CountsOnlyTopLevelBlocks()
+    {
+        var blocks = Enumerable.Range(0, 49).Select(_ => (IMessageBlock)new DividerBlock())
+            .Append(Container(new DividerBlock(), new DividerBlock()))
+            .ToList();
+
+        Assert.Equal(50, new MessageSurface(blocks: blocks).Blocks!.Count);
+    }
+
+    [Fact]
+    public void Blocks_ThrowsWhenMoreThanTwoDataVisualizationBlocks()
+    {
+        Assert.NotNull(new MessageSurface(Chart(), Chart()));
+        var exception = Assert.Throws<ArgumentException>(() => new MessageSurface(Chart(), Chart(), Chart()));
+        Assert.Equal("Blocks", exception.ParamName);
+    }
+
+    [Fact]
+    public void Add_ThrowsWhenItExceedsTwoDataVisualizationBlocks()
+    {
+        var message = new MessageSurface().Add(Chart(), Chart());
+
+        Assert.Throws<ArgumentException>(() => message.Add(Chart()));
+    }
+
+    [Fact]
+    public void Blocks_ThrowsWhenTopLevelBlockIdsRepeat()
+    {
+        Assert.NotNull(new MessageSurface(new DividerBlock("a"), new DividerBlock("b"), new DividerBlock(),
+            new DividerBlock()));
+        Assert.Throws<ArgumentException>(() => new MessageSurface(new DividerBlock("a"), new DividerBlock("a")));
+    }
+
+    [Fact]
+    public void Blocks_AllowsBlockIdRepeatedInsideContainer()
+    {
+        Assert.NotNull(new MessageSurface(new DividerBlock("a"), Container(new DividerBlock("a"))));
+    }
+
+    [Fact]
+    public void Blocks_ThrowsWhenTableCellsExceed10000CharactersTogether()
+    {
+        Assert.NotNull(new MessageSurface(Table(5000), Container(Table(5000))));
+        Assert.Throws<ArgumentException>(() => new MessageSurface(Table(5000), Container(Table(5001))));
+    }
+
+    [Fact]
+    public void Blocks_CountsRichTextTableCells()
+    {
+        var richTextTable = new TableBlock([[RichTextBlockOf(Chars(5000))]]);
+
+        Assert.NotNull(new MessageSurface(richTextTable, Table(5000)));
+        Assert.Throws<ArgumentException>(() => new MessageSurface(richTextTable, Table(5001)));
+    }
+
+    [Fact]
+    public void Blocks_ThrowsWhenDataTableCellsExceed20000CharactersTogether()
+    {
+        Assert.NotNull(new MessageSurface(DataTable(10000), DataTable(10000)));
+        Assert.Throws<ArgumentException>(() => new MessageSurface(DataTable(10000), DataTable(10001)));
+    }
+
+    [Fact]
+    public void Blocks_CountsTableAndDataTableCharactersSeparately()
+    {
+        Assert.NotNull(new MessageSurface(Table(10000), DataTable(20000)));
+    }
+
+    [Fact]
+    public void Blocks_ThrowsWhenMarkdownExceeds12000CharactersTogether()
+    {
+        Assert.NotNull(new MessageSurface(new MarkdownBlock(Chars(6000)), new MarkdownBlock(Chars(6000))));
+        Assert.Throws<ArgumentException>(() =>
+            new MessageSurface(new MarkdownBlock(Chars(6000)), new MarkdownBlock(Chars(6001))));
+    }
+
+    [Fact]
+    public void Blocks_ThrowsWhenContainerHoldsBlockMessagesDontSupport()
+    {
+        Assert.NotNull(new MessageSurface(Container(new FileBlock("ext_1", "remote"))));
+        Assert.Throws<ArgumentException>(() => new MessageSurface(Container(new AlertBlock("Alert"))));
+    }
+
+    private static DataVisualizationBlock Chart() => new("Sales", new PieChart([new ChartSegment("A", 1)]));
+
+    private static TableBlock Table(int characters) => new([[new RawTextCell(Chars(characters))]]);
+
+    private static DataTableBlock DataTable(int characters) => new("Caption", [[new RawTextCell(Chars(characters))]]);
+
+    private static ContainerBlock Container(params Block[] children) => new(children, new PlainTextObject("Title"));
 }

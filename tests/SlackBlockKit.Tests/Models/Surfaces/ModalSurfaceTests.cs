@@ -151,4 +151,69 @@ public class ModalSurfaceTests
 
         Assert.Equal(SlackSerializer.Serialize(modal, indented: true), modal.ToJson(indented: true));
     }
+
+    [Fact]
+    public void Constructor_ThrowsWhenInputBlockHasNoSubmit()
+    {
+        Assert.NotNull(new ModalSurface("Title", [Input("a")], "Submit"));
+        var exception = Assert.Throws<ArgumentException>(() => new ModalSurface("Title", [Input("a")]));
+        Assert.Equal("Blocks", exception.ParamName);
+    }
+
+    [Fact]
+    public void Add_ThrowsWhenInputBlockIsAddedBeforeSubmit()
+    {
+        Assert.NotNull(new ModalSurface("Title").WithSubmit("Submit").Add(Input("a")));
+        Assert.Throws<ArgumentException>(() => new ModalSurface("Title").Add(Input("a")));
+    }
+
+    [Fact]
+    public void WithSubmit_ThrowsWhenRemovingSubmitFromModalWithInputBlock()
+    {
+        var modal = new ModalSurface("Title", [Input("a")], "Submit");
+
+        var exception = Assert.Throws<ArgumentException>(() => modal.WithSubmit((PlainTextObject?)null));
+        Assert.Equal("Submit", exception.ParamName);
+    }
+
+    [Fact]
+    public void Deserialize_ReadsInputBlockWithSubmitAfterBlocks()
+    {
+        const string json =
+            """{"type":"modal","title":{"type":"plain_text","text":"Title"},"blocks":[{"type":"input","label":{"type":"plain_text","text":"Label"},"element":{"type":"plain_text_input","action_id":"a"}}],"submit":{"type":"plain_text","text":"Submit"}}""";
+
+        var modal = SlackSerializer.Deserialize<ModalSurface>(json)!;
+
+        Assert.Equal("Submit", modal.Submit!.Text);
+        Assert.IsType<InputBlock>(Assert.Single(modal.Blocks));
+    }
+
+    [Fact]
+    public void Blocks_ThrowsWhenBlockIdsRepeat()
+    {
+        Assert.NotNull(new ModalSurface("Title", [new DividerBlock("a"), new DividerBlock("b")]));
+        Assert.Throws<ArgumentException>(() =>
+            new ModalSurface("Title", [new DividerBlock("a"), new DividerBlock("a")]));
+    }
+
+    [Fact]
+    public void Blocks_ThrowsWhenMoreThanOneElementFocusesOnLoad()
+    {
+        Assert.NotNull(new ModalSurface("Title", [Input("a", focus: true), Input("b")], "Submit"));
+        Assert.Throws<ArgumentException>(() =>
+            new ModalSurface("Title", [Input("a", focus: true), Input("b", focus: true)], "Submit"));
+    }
+
+    [Fact]
+    public void Blocks_CountsFocusOnLoadInSectionsAndActions()
+    {
+        var section = new SectionBlock("Pick a date")
+            .WithAccessory(new DatePickerElement("date").WithFocusOnLoad());
+        var actions = new ActionsBlock([new DatePickerElement("other_date").WithFocusOnLoad()]);
+
+        Assert.Throws<ArgumentException>(() => new ModalSurface("Title", [section, actions]));
+    }
+
+    private static InputBlock Input(string actionId, bool focus = false) =>
+        new("Label", new PlainTextInputElement(actionId).WithFocusOnLoad(focus ? true : null));
 }

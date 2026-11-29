@@ -1,5 +1,6 @@
 using System.Text.Json.Serialization;
 using SlackBlockKit.Models.Blocks;
+using static SlackBlockKit.Models.Surfaces.SurfaceValidation;
 
 namespace SlackBlockKit.Models.Surfaces;
 
@@ -39,11 +40,41 @@ public record HomeSurface
     [JsonPropertyName("type")]
     public string Type => "home";
 
+    /// <remarks>
+    /// <list type="bullet">
+    /// <item>
+    /// At most 100 blocks. Source: <see href="https://docs.slack.dev/surfaces/app-home">App Home</see>.
+    /// </item>
+    /// <item>
+    /// Top-level <c>block_id</c>s must be unique. Source: the <c>block_id</c> field on every block page, e.g.
+    /// <see href="https://docs.slack.dev/reference/block-kit/blocks/section-block">Section block</see>.
+    /// </item>
+    /// <item>
+    /// Only one element may set <c>focus_on_load</c> to <c>true</c>, including elements inside containers. Source:
+    /// the <c>focus_on_load</c> field on every input element page, e.g.
+    /// <see href="https://docs.slack.dev/reference/block-kit/block-elements/plain-text-input-element">Plain-text input element</see>.
+    /// </item>
+    /// <item>
+    /// Blocks inside a container must also be allowed in Home tabs. Source:
+    /// <see href="https://docs.slack.dev/reference/block-kit/blocks/layout-block">Layout block</see>.
+    /// </item>
+    /// </list>
+    /// The message limits on data visualization blocks and on characters across all tables aren't applied: the docs
+    /// only state them for messages, and manual tests show these don't apply for Home Tabs.
+    /// </remarks>
     [JsonPropertyName("blocks")]
     public IReadOnlyList<IHomeBlock> Blocks
     {
         get;
-        init => field = ThrowIfNullOrExceedsCount(Freeze(value), MaxBlocks);
+        init
+        {
+            value = ThrowIfNullOrExceedsCount(Freeze(value), MaxBlocks);
+            var blocks = value.OfType<Block>().ToList();
+            ThrowIfDuplicateBlockIds(blocks, nameof(Blocks));
+            ThrowIfChildBlocksNotAllowed<IHomeBlock>(blocks, "Home tabs", nameof(Blocks));
+            ThrowIfMultipleFocusOnLoad(blocks, nameof(Blocks));
+            field = value;
+        }
     }
 
     [JsonPropertyName("private_metadata")]

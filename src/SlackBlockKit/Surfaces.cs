@@ -33,5 +33,13 @@ public static class Surfaces
         return new ModalSurface(title, blocks.WhereNotNull());
     }
 
+    /// <summary>
+    /// Creates a modal with a submit button, which Slack requires when the modal contains an input block.
+    /// </summary>
+    public static ModalSurface Modal(string title, string submit, params IModalBlock?[] blocks)
+    {
+        return new ModalSurface(title, blocks.WhereNotNull(), submit);
+    }
+
     private static IReadOnlyList<T>? NullIfEmpty<T>(IReadOnlyList<T> items) => items.Count == 0 ? null : items;
 }
