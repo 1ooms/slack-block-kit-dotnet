@@ -7,7 +7,7 @@ namespace SlackBlockKit.Models.Elements;
 /// Represents a multi-select menu element that allows selecting multiple workspace users.
 /// </summary>
 /// <seealso href="https://docs.slack.dev/reference/block-kit/block-elements/multi-select-menu-element#users_multi_select">Slack Multi-Select Menu Users Documentation</seealso>
-public record MultiUsersSelect : MultiSelectMenuBase
+public record MultiUsersSelect : MultiSelectMenuBase, IFocusableElement
 {
     public MultiUsersSelect(
         string? actionId = null,
@@ -37,6 +37,12 @@ public record MultiUsersSelect : MultiSelectMenuBase
         }
     }
 
+    protected override int? InitialSelectionCount => InitialUsers?.Count;
+
+    [JsonPropertyName("focus_on_load")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public bool? FocusOnLoad { get; init; }
+
     public MultiUsersSelect WithInitialUsers(IEnumerable<string?>? initialUsers)
     {
         return this with { InitialUsers = initialUsers.WhereNotNull() };
@@ -46,12 +52,6 @@ public record MultiUsersSelect : MultiSelectMenuBase
     {
         return WithInitialUsers((IEnumerable<string?>?)initialUsers);
     }
-
-    protected override int? InitialSelectionCount => InitialUsers?.Count;
-
-    [JsonPropertyName("focus_on_load")]
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public bool? FocusOnLoad { get; init; }
 
     public MultiUsersSelect WithFocusOnLoad(bool? focusOnLoad = true) => this with { FocusOnLoad = focusOnLoad };
 }

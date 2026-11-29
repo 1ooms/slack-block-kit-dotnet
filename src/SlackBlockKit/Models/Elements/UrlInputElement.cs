@@ -7,7 +7,7 @@ namespace SlackBlockKit.Models.Elements;
 /// Represents a URL input element that allows users to enter a URL into a single-line field.
 /// </summary>
 /// <seealso href="https://docs.slack.dev/reference/block-kit/block-elements/url-input-element">Slack URL Input Element Documentation</seealso>
-public record UrlInputElement : ActionElement, IInputElement
+public record UrlInputElement : ActionElement, IInputElement, IFocusableElement
 {
     private const int MaxPlaceholderLength = 150;
 
@@ -35,8 +35,6 @@ public record UrlInputElement : ActionElement, IInputElement
         init => field = ThrowIfNotValidUrl(value);
     }
 
-    public UrlInputElement WithInitialValue(string? initialValue) => this with { InitialValue = initialValue };
-
     [JsonPropertyName("placeholder")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public PlainTextObject? Placeholder
@@ -45,20 +43,22 @@ public record UrlInputElement : ActionElement, IInputElement
         init => field = ThrowIfExceedsLength(value, MaxPlaceholderLength);
     }
 
-    public UrlInputElement WithPlaceholder(PlainTextObject? placeholder) => this with { Placeholder = placeholder };
-
     [JsonPropertyName("dispatch_action_config")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public DispatchActionConfigurationObject? DispatchActionConfig { get; init; }
+
+    [JsonPropertyName("focus_on_load")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public bool? FocusOnLoad { get; init; }
+
+    public UrlInputElement WithInitialValue(string? initialValue) => this with { InitialValue = initialValue };
+
+    public UrlInputElement WithPlaceholder(PlainTextObject? placeholder) => this with { Placeholder = placeholder };
 
     public UrlInputElement WithDispatchActionConfig(DispatchActionConfigurationObject? dispatchActionConfig)
     {
         return this with { DispatchActionConfig = dispatchActionConfig };
     }
-
-    [JsonPropertyName("focus_on_load")]
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public bool? FocusOnLoad { get; init; }
 
     public UrlInputElement WithFocusOnLoad(bool? focusOnLoad = true) => this with { FocusOnLoad = focusOnLoad };
 }

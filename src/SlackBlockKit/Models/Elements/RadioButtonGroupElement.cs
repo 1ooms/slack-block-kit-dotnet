@@ -7,7 +7,8 @@ namespace SlackBlockKit.Models.Elements;
 /// Represents a radio button group element that allows users to choose one item from a list of possible options.
 /// </summary>
 /// <seealso href="https://docs.slack.dev/reference/block-kit/block-elements/radio-button-group-element">Slack Radio Button Group Element Documentation</seealso>
-public record RadioButtonGroupElement : ActionElement, IActionsElement, IInputElement, ISectionElement
+public record RadioButtonGroupElement : ActionElement, IActionsElement, IInputElement, ISectionElement,
+    IFocusableElement
 {
     private const int MaxOptions = 10;
 
@@ -40,16 +41,6 @@ public record RadioButtonGroupElement : ActionElement, IActionsElement, IInputEl
         }
     }
 
-    public RadioButtonGroupElement WithOptions(IEnumerable<TextOptionObject?> options)
-    {
-        return this with { Options = options.WhereNotNull() };
-    }
-
-    public RadioButtonGroupElement WithOptions(params TextOptionObject?[] options)
-    {
-        return WithOptions((IEnumerable<TextOptionObject?>)options);
-    }
-
     [JsonPropertyName("initial_option")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public TextOptionObject? InitialOption
@@ -62,6 +53,24 @@ public record RadioButtonGroupElement : ActionElement, IActionsElement, IInputEl
         }
     }
 
+    [JsonPropertyName("confirm")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public ConfirmationDialogObject? Confirm { get; init; }
+
+    [JsonPropertyName("focus_on_load")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public bool? FocusOnLoad { get; init; }
+
+    public RadioButtonGroupElement WithOptions(IEnumerable<TextOptionObject?> options)
+    {
+        return this with { Options = options.WhereNotNull() };
+    }
+
+    public RadioButtonGroupElement WithOptions(params TextOptionObject?[] options)
+    {
+        return WithOptions((IEnumerable<TextOptionObject?>)options);
+    }
+
     public RadioButtonGroupElement WithInitialOption(TextOptionObject? initialOption)
     {
         return this with { InitialOption = initialOption };
@@ -72,10 +81,6 @@ public record RadioButtonGroupElement : ActionElement, IActionsElement, IInputEl
         return WithInitialOption(OptionValidation.Find(Options, value));
     }
 
-    [JsonPropertyName("confirm")]
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public ConfirmationDialogObject? Confirm { get; init; }
-
     public RadioButtonGroupElement WithConfirm(ConfirmationDialogObject? confirm) => this with { Confirm = confirm };
 
     public RadioButtonGroupElement WithConfirm(string title, string text, string confirm = "Confirm",
@@ -83,10 +88,6 @@ public record RadioButtonGroupElement : ActionElement, IActionsElement, IInputEl
     {
         return WithConfirm(new ConfirmationDialogObject(title, text, confirm, deny, style));
     }
-
-    [JsonPropertyName("focus_on_load")]
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public bool? FocusOnLoad { get; init; }
 
     public RadioButtonGroupElement WithFocusOnLoad(bool? focusOnLoad = true) => this with { FocusOnLoad = focusOnLoad };
 

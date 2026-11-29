@@ -7,7 +7,7 @@ namespace SlackBlockKit.Models.Elements;
 /// Represents a multi-select menu element with a static list of options.
 /// </summary>
 /// <seealso href="https://docs.slack.dev/reference/block-kit/block-elements/multi-select-menu-element#static_multi_select">Slack Multi-Select Menu Static Options Documentation</seealso>
-public record MultiStaticSelect : MultiSelectMenuBase
+public record MultiStaticSelect : MultiSelectMenuBase, IFocusableElement
 {
     public MultiStaticSelect(
         string? actionId = null,
@@ -45,16 +45,6 @@ public record MultiStaticSelect : MultiSelectMenuBase
         }
     }
 
-    public MultiStaticSelect WithOptions(IEnumerable<PlainTextOptionObject?>? options)
-    {
-        return this with { Options = options.WhereNotNull() };
-    }
-
-    public MultiStaticSelect WithOptions(params PlainTextOptionObject?[]? options)
-    {
-        return WithOptions((IEnumerable<PlainTextOptionObject?>?)options);
-    }
-
     [JsonPropertyName("option_groups")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public IReadOnlyList<OptionGroupObject>? OptionGroups
@@ -70,16 +60,6 @@ public record MultiStaticSelect : MultiSelectMenuBase
         }
     }
 
-    public MultiStaticSelect WithOptionGroups(IEnumerable<OptionGroupObject?>? optionGroups)
-    {
-        return this with { OptionGroups = optionGroups.WhereNotNull() };
-    }
-
-    public MultiStaticSelect WithOptionGroups(params OptionGroupObject?[]? optionGroups)
-    {
-        return WithOptionGroups((IEnumerable<OptionGroupObject?>?)optionGroups);
-    }
-
     [JsonPropertyName("initial_options")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public IReadOnlyList<PlainTextOptionObject>? InitialOptions
@@ -93,6 +73,32 @@ public record MultiStaticSelect : MultiSelectMenuBase
             ValidateInitialSelectionCount(value?.Count, MaxSelectedItems);
             field = value;
         }
+    }
+
+    protected override int? InitialSelectionCount => InitialOptions?.Count;
+
+    [JsonPropertyName("focus_on_load")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public bool? FocusOnLoad { get; init; }
+
+    public MultiStaticSelect WithOptions(IEnumerable<PlainTextOptionObject?>? options)
+    {
+        return this with { Options = options.WhereNotNull() };
+    }
+
+    public MultiStaticSelect WithOptions(params PlainTextOptionObject?[]? options)
+    {
+        return WithOptions((IEnumerable<PlainTextOptionObject?>?)options);
+    }
+
+    public MultiStaticSelect WithOptionGroups(IEnumerable<OptionGroupObject?>? optionGroups)
+    {
+        return this with { OptionGroups = optionGroups.WhereNotNull() };
+    }
+
+    public MultiStaticSelect WithOptionGroups(params OptionGroupObject?[]? optionGroups)
+    {
+        return WithOptionGroups((IEnumerable<OptionGroupObject?>?)optionGroups);
     }
 
     public MultiStaticSelect WithInitialOptions(IEnumerable<PlainTextOptionObject?>? initialOptions)
@@ -114,12 +120,6 @@ public record MultiStaticSelect : MultiSelectMenuBase
     {
         return WithInitialOptions(OptionValidation.FindAll(OptionValidation.All(Options, OptionGroups), values));
     }
-
-    protected override int? InitialSelectionCount => InitialOptions?.Count;
-
-    [JsonPropertyName("focus_on_load")]
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public bool? FocusOnLoad { get; init; }
 
     public MultiStaticSelect WithFocusOnLoad(bool? focusOnLoad = true) => this with { FocusOnLoad = focusOnLoad };
 }

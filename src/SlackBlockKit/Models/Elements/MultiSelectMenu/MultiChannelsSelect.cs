@@ -7,7 +7,7 @@ namespace SlackBlockKit.Models.Elements;
 /// Represents a multi-select menu element that allows selecting multiple public channels in the workspace.
 /// </summary>
 /// <seealso href="https://docs.slack.dev/reference/block-kit/block-elements/multi-select-menu-element#channel_multi_select">Slack Multi-Select Menu Channels Documentation</seealso>
-public record MultiChannelsSelect : MultiSelectMenuBase
+public record MultiChannelsSelect : MultiSelectMenuBase, IFocusableElement
 {
     public MultiChannelsSelect(
         string? actionId = null,
@@ -37,6 +37,12 @@ public record MultiChannelsSelect : MultiSelectMenuBase
         }
     }
 
+    protected override int? InitialSelectionCount => InitialChannels?.Count;
+
+    [JsonPropertyName("focus_on_load")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public bool? FocusOnLoad { get; init; }
+
     public MultiChannelsSelect WithInitialChannels(IEnumerable<string?>? initialChannels)
     {
         return this with { InitialChannels = initialChannels.WhereNotNull() };
@@ -46,12 +52,6 @@ public record MultiChannelsSelect : MultiSelectMenuBase
     {
         return WithInitialChannels((IEnumerable<string?>?)initialChannels);
     }
-
-    protected override int? InitialSelectionCount => InitialChannels?.Count;
-
-    [JsonPropertyName("focus_on_load")]
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public bool? FocusOnLoad { get; init; }
 
     public MultiChannelsSelect WithFocusOnLoad(bool? focusOnLoad = true) => this with { FocusOnLoad = focusOnLoad };
 }
