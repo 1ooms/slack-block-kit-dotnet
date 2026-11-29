@@ -127,4 +127,65 @@ public static class Blocks
     {
         return new VideoBlock(altText, title, thumbnailUrl, videoUrl);
     }
+
+    // Cells
+
+    public static ActionCell ActionCell(ButtonElement button, IActionCellFallbackObject? fallback = null)
+    {
+        return new ActionCell(button, fallback);
+    }
+
+    public static RawNumberCell RawNumberCell(double value, string text)
+    {
+        return new RawNumberCell(value, text);
+    }
+
+    public static RawTextCell RawTextCell(string text)
+    {
+        return new RawTextCell(text);
+    }
+
+    // Charts
+
+    public static AreaChart AreaChart(ChartAxisConfig axisConfig, params ChartDataSeries?[] series)
+    {
+        return new AreaChart(series.WhereNotNull(), axisConfig);
+    }
+
+    public static BarChart BarChart(ChartAxisConfig axisConfig, params ChartDataSeries?[] series)
+    {
+        return new BarChart(series.WhereNotNull(), axisConfig);
+    }
+
+    public static LineChart LineChart(ChartAxisConfig axisConfig, params ChartDataSeries?[] series)
+    {
+        return new LineChart(series.WhereNotNull(), axisConfig);
+    }
+
+    public static PieChart PieChart(params ChartSegment?[] segments)
+    {
+        return new PieChart(segments.WhereNotNull());
+    }
+
+    // Chart data
+
+    public static ChartAxisConfig ChartAxisConfig(params string?[] categories)
+    {
+        return new ChartAxisConfig(categories.WhereNotNull());
+    }
+
+    public static ChartDataPoint ChartDataPoint(string label, double value)
+    {
+        return new ChartDataPoint(label, value);
+    }
+
+    public static ChartDataSeries ChartDataSeries(string name, params ChartDataPoint?[] data)
+    {
+        return new ChartDataSeries(name, data.WhereNotNull());
+    }
+
+    public static ChartSegment ChartSegment(string label, double value)
+    {
+        return new ChartSegment(label, value);
+    }
 }

@@ -37,7 +37,8 @@ public class BlocksTests
     [Fact]
     public void Card_SetsContent()
     {
-        var card = Blocks.Card(title: CompositionObjects.MarkdownText("*Release*"), actions: [Elements.Button("Open", "open")]);
+        var card = Blocks.Card(title: CompositionObjects.MarkdownText("*Release*"),
+            actions: [Elements.Button("Open", "open")]);
 
         Assert.Equal("*Release*", card.Title!.Text);
         Assert.Single(card.Actions!);
@@ -65,7 +66,8 @@ public class BlocksTests
     [Fact]
     public void Context_CollectsElementsAndSkipsNulls()
     {
-        var context = Blocks.Context(CompositionObjects.MarkdownText("Deployed"), null, CompositionObjects.PlainText("by CI"));
+        var context = Blocks.Context(CompositionObjects.MarkdownText("Deployed"), null,
+            CompositionObjects.PlainText("by CI"));
 
         Assert.Equal(2, context.Elements.Count);
         Assert.Throws<ArgumentException>(() => Blocks.Context());
@@ -181,8 +183,138 @@ public class BlocksTests
     }
 
     [Fact]
+    public void TextCell_SetsText()
+    {
+        Assert.Equal("api", Blocks.RawTextCell("api").Text);
+    }
+
+    [Fact]
+    public void NumberCell_SetsValueAndText()
+    {
+        var cell = Blocks.RawNumberCell(99.9, "99.9%");
+
+        Assert.Equal((99.9, "99.9%"), (cell.Value, cell.Text));
+    }
+
+    [Fact]
+    public void ActionCell_SetsButtonAndFallback()
+    {
+        var button = Elements.Button("Retry", "retry");
+        var fallback = Blocks.RawTextCell("Retry");
+
+        var cell = Blocks.ActionCell(button, fallback);
+
+        Assert.Same(button, cell.Element);
+        Assert.Same(fallback, cell.Fallback);
+        Assert.Null(Blocks.ActionCell(button).Fallback);
+    }
+
+    [Fact]
+    public void CellFactories_FillTablesWithoutConstructors()
+    {
+        var table = Blocks.Table([Blocks.RawTextCell("Service"), Blocks.RawTextCell("Uptime")],
+            [Blocks.RawTextCell("api"), Blocks.RawNumberCell(99.9, "99.9%")]);
+        var dataTable = Blocks.DataTable("Builds",
+            [Blocks.RawTextCell("Service"), Blocks.RawTextCell("Action")],
+            [Blocks.RawTextCell("api"), Blocks.ActionCell(Elements.Button("Retry", "retry"))]);
+
+        Assert.Equal(2, table.Rows.Count);
+        Assert.IsType<ActionCell>(dataTable.Rows[1][1]);
+    }
+
+    [Fact]
     public void EveryBlock_HasAFactoryMethod()
     {
-        AssertEveryModelHasAFactoryMethod(typeof(Blocks), type => type.IsSubclassOf(typeof(Block)));
+        AssertEveryModelHasAFactoryMethod(typeof(Blocks),
+            type => type.IsSubclassOf(typeof(Block)) || typeof(ITableCell).IsAssignableFrom(type) ||
+                    typeof(IDataTableCell).IsAssignableFrom(type));
+    }
+
+    [Fact]
+    public void Pie_CollectsSegmentsAndSkipsNulls()
+    {
+        var pie = Blocks.PieChart(Blocks.ChartSegment("Done", 12), null, Blocks.ChartSegment("Open", 5));
+
+        AssertSameJson(new PieChart([new ChartSegment("Done", 12), new ChartSegment("Open", 5)]), pie);
+    }
+
+    [Fact]
+    public void Pie_WithoutSegments_Throws()
+    {
+        Assert.Throws<ArgumentException>(() => Blocks.PieChart());
+        Assert.Throws<ArgumentException>(() => Blocks.PieChart((ChartSegment?)null));
+    }
+
+    [Fact]
+    public void Bar_SetsAxisConfigAndCollectsSeries()
+    {
+        var bar = Blocks.BarChart(Blocks.ChartAxisConfig("Mon", "Tue"),
+            Blocks.ChartDataSeries("Builds", Blocks.ChartDataPoint("Mon", 3), null, Blocks.ChartDataPoint("Tue", 5)),
+            null);
+
+        AssertSameJson(new BarChart(
+            [new ChartDataSeries("Builds", [new ChartDataPoint("Mon", 3), new ChartDataPoint("Tue", 5)])],
+            new ChartAxisConfig(["Mon", "Tue"])), bar);
+    }
+
+    [Fact]
+    public void Line_CreatesALineChart()
+    {
+        var line = Blocks.LineChart(Blocks.ChartAxisConfig("Mon"),
+            Blocks.ChartDataSeries("Latency", Blocks.ChartDataPoint("Mon", 120)));
+
+        AssertSameJson(new LineChart([new ChartDataSeries("Latency", [new ChartDataPoint("Mon", 120)])],
+            new ChartAxisConfig(["Mon"])), line);
+    }
+
+    [Fact]
+    public void Area_CreatesAnAreaChart()
+    {
+        var area = Blocks.AreaChart(Blocks.ChartAxisConfig("Mon"),
+            Blocks.ChartDataSeries("Traffic", Blocks.ChartDataPoint("Mon", 800)));
+
+        AssertSameJson(new AreaChart([new ChartDataSeries("Traffic", [new ChartDataPoint("Mon", 800)])],
+            new ChartAxisConfig(["Mon"])), area);
+    }
+
+    [Fact]
+    public void SeriesCharts_ValidateSeriesAgainstCategories()
+    {
+        Assert.Throws<ArgumentException>(() => Blocks.BarChart(Blocks.ChartAxisConfig("Mon", "Tue"),
+            Blocks.ChartDataSeries("Builds", Blocks.ChartDataPoint("Mon", 3))));
+        Assert.Throws<ArgumentException>(() => Blocks.BarChart(Blocks.ChartAxisConfig("Mon")));
+    }
+
+    [Fact]
+    public void AxisConfig_CollectsCategoriesAndSkipsNulls()
+    {
+        var axisConfig = Blocks.ChartAxisConfig("Mon", null, "Tue").WithXLabel("Day");
+
+        Assert.Equal(["Mon", "Tue"], axisConfig.Categories);
+        Assert.Equal("Day", axisConfig.XLabel);
+        Assert.Throws<ArgumentException>(() => Blocks.ChartAxisConfig());
+    }
+
+    [Fact]
+    public void Series_SetsNameAndCollectsPoints()
+    {
+        var series = Blocks.ChartDataSeries("Builds", Blocks.ChartDataPoint("Mon", 3), null);
+
+        Assert.Equal("Builds", series.Name);
+        Assert.Equal(("Mon", 3d), (series.Data[0].Label, series.Data[0].Value));
+        Assert.Throws<ArgumentException>(() => Blocks.ChartDataSeries("Empty"));
+    }
+
+    [Fact]
+    public void Charts_CanBeImportedWithTheOtherFactories()
+    {
+        var block = Blocks.DataVisualization("Tickets", Blocks.PieChart(Blocks.ChartSegment("Done", 12)));
+
+        Assert.IsType<PieChart>(block.Chart);
+    }
+
+    private static void AssertSameJson(object expected, object actual)
+    {
+        Assert.Equal(SlackSerializer.Serialize(expected), SlackSerializer.Serialize(actual));
     }
 }
