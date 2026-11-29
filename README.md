@@ -1,5 +1,8 @@
 # SlackBlockKit
 
+[![Line coverage](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2F1ooms%2Fslack-block-kit-dotnet%2Fbadges%2Fline-coverage.json)](https://github.com/1ooms/slack-block-kit-dotnet/actions/workflows/coverage.yml)
+[![Branch coverage](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2F1ooms%2Fslack-block-kit-dotnet%2Fbadges%2Fbranch-coverage.json)](https://github.com/1ooms/slack-block-kit-dotnet/actions/workflows/coverage.yml)
+
 A strongly typed .NET library for building Slack Block Kit UIs in C#.
 
 Slack Block Kit UIs are described with JSON. Writing that JSON by hand is verbose, easy to get wrong and
