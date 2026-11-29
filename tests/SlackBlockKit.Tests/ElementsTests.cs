@@ -250,7 +250,7 @@ public class ElementsTests
         AssertSameJson(new UsergroupElement("S1"), Elements.Usergroup("S1"));
         AssertSameJson(new TeamElement("T1"), Elements.Team("T1"));
         AssertSameJson(new BroadcastElement(BroadcastRange.Here), Elements.Broadcast(BroadcastRange.Here));
-        AssertSameJson(new FileElement("F1"), Elements.FileMention("F1"));
+        AssertSameJson(new FileElement("F1"), Elements.FileElement("F1"));
         AssertSameJson(new CanvasElement("F2"), Elements.Canvas("F2"));
         AssertSameJson(new CanvasUserMentionElement("U2"), Elements.CanvasUserMention("U2"));
         AssertSameJson(new CanvasMessageUnfurlElement("1.2", "C2"), Elements.CanvasMessageUnfurl("1.2", "C2"));

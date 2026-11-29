@@ -159,7 +159,7 @@ public static class Elements
         return new EmojiElement(name);
     }
 
-    public static FileElement FileMention(string fileId)
+    public static FileElement FileElement(string fileId)
     {
         return new FileElement(fileId);
     }

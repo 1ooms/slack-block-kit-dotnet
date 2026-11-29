@@ -68,7 +68,7 @@ public static class Blocks
         return new DividerBlock(blockId);
     }
 
-    public static FileBlock RemoteFile(string externalId, string source = "remote")
+    public static FileBlock FileBlock(string externalId, string source = "remote")
     {
         return new FileBlock(externalId, source);
     }

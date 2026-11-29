@@ -107,7 +107,7 @@ public class BlocksTests
     public void SimpleBlocks_SetTheirProperties()
     {
         Assert.Equal("divider_1", Blocks.Divider("divider_1").BlockId);
-        Assert.Equal(("F123", "remote"), (Blocks.RemoteFile("F123").ExternalId, Blocks.RemoteFile("F123").Source));
+        Assert.Equal(("F123", "remote"), (Blocks.FileBlock("F123").ExternalId, Blocks.FileBlock("F123").Source));
         Assert.Equal(("Hello", "header_1"), (Blocks.Header("Hello", "header_1").Text.Text,
             Blocks.Header("Hello", "header_1").BlockId));
         Assert.Equal("# Notes", Blocks.Markdown("# Notes").Text);
