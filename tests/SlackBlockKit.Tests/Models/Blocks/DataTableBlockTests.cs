@@ -1,4 +1,3 @@
-
 namespace SlackBlockKit.Tests.Models.Blocks;
 
 public class DataTableBlockTests
@@ -148,5 +147,26 @@ public class DataTableBlockTests
     {
         Assert.Throws<ArgumentException>(() =>
             new DataTableBlock("Builds", [[new ActionCell(new ButtonElement("Retry", "retry"))]]));
+    }
+
+    [Fact]
+    public void Rows_ThrowsWhenCellsExceed20000CharactersIncludingHeader()
+    {
+        Assert.NotNull(new DataTableBlock("Caption",
+            [[new RawTextCell(Chars(10000))], [new RawNumberCell(1, Chars(10000))]]));
+        var exception = Assert.Throws<ArgumentException>(() => new DataTableBlock("Caption",
+            [[new RawTextCell(Chars(10000))], [new RawNumberCell(1, Chars(10001))]]));
+        Assert.Equal("Rows", exception.ParamName);
+    }
+
+    [Fact]
+    public void Rows_CountsRichTextAndActionCellCharacters()
+    {
+        var header = new List<IDataTableCell> { new RawTextCell(Chars(10000)) };
+        var action = new ActionCell(new ButtonElement(Chars(75), "go"), new RawTextCell(Chars(4925)));
+
+        Assert.NotNull(new DataTableBlock("Caption", [header, [RichTextBlockOf(Chars(5000)), action]]));
+        Assert.Throws<ArgumentException>(() =>
+            new DataTableBlock("Caption", [header, [RichTextBlockOf(Chars(5001)), action]]));
     }
 }

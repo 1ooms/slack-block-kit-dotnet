@@ -10,6 +10,7 @@ public record DataTableBlock : Block, IMessageBlock, IHomeBlock
 {
     private const int MaxRows = 201;
     private const int MaxColumns = 20;
+    private const int MaxCharacters = 20000;
     private const int MinPageSize = 1;
     private const int MaxPageSize = 100;
     private const int MinRowHeaderColumnIndex = 0;
@@ -33,8 +34,10 @@ public record DataTableBlock : Block, IMessageBlock, IHomeBlock
 
     [JsonPropertyName("caption")] public string Caption { get; init; }
 
-    public DataTableBlock WithCaption(string caption) => this with { Caption = caption };
-
+    /// <remarks>
+    /// All cells together, including the header row, can hold at most 20,000 characters, on every surface. Source:
+    /// <see href="https://docs.slack.dev/reference/block-kit/blocks/data-table-block">Data table block</see>.
+    /// </remarks>
     [JsonPropertyName("rows")]
     public IReadOnlyList<IReadOnlyList<IDataTableCell>> Rows
     {
@@ -57,9 +60,33 @@ public record DataTableBlock : Block, IMessageBlock, IHomeBlock
                 }
             }
 
+            var characters = TableCells.CharacterCount(value);
+            if (characters > MaxCharacters)
+                throw new ArgumentException(
+                    $"{nameof(Rows)} cannot contain more than {MaxCharacters} characters across all cells, but contains {characters}.",
+                    nameof(Rows));
+
             field = value;
         }
     }
+
+    [JsonPropertyName("page_size")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public int? PageSize
+    {
+        get;
+        init => field = ThrowIfNotBetween(value, MinPageSize, MaxPageSize);
+    }
+
+    [JsonPropertyName("row_header_column_index")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public int? RowHeaderColumnIndex
+    {
+        get;
+        init => field = ThrowIfNotBetween(value, MinRowHeaderColumnIndex, MaxRowHeaderColumnIndex);
+    }
+
+    public DataTableBlock WithCaption(string caption) => this with { Caption = caption };
 
     public DataTableBlock WithRows(IEnumerable<IReadOnlyList<IDataTableCell>?> rows)
     {
@@ -71,23 +98,7 @@ public record DataTableBlock : Block, IMessageBlock, IHomeBlock
         return WithRows((IEnumerable<IReadOnlyList<IDataTableCell>?>)rows);
     }
 
-    [JsonPropertyName("page_size")]
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public int? PageSize
-    {
-        get;
-        init => field = ThrowIfNotBetween(value, MinPageSize, MaxPageSize);
-    }
-
     public DataTableBlock WithPageSize(int? pageSize) => this with { PageSize = pageSize };
-
-    [JsonPropertyName("row_header_column_index")]
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public int? RowHeaderColumnIndex
-    {
-        get;
-        init => field = ThrowIfNotBetween(value, MinRowHeaderColumnIndex, MaxRowHeaderColumnIndex);
-    }
 
     public DataTableBlock WithRowHeaderColumnIndex(int? rowHeaderColumnIndex)
     {

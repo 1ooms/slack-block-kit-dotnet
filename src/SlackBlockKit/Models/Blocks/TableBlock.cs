@@ -10,6 +10,7 @@ public record TableBlock : Block, IMessageBlock, IHomeBlock
 {
     private const int MaxRows = 100;
     private const int MaxColumns = 20;
+    private const int MaxCharacters = 10000;
 
     public TableBlock(IReadOnlyList<IReadOnlyList<ITableCell>> rows,
         IReadOnlyList<ColumnSetting>? columnSettings = null,
@@ -24,6 +25,8 @@ public record TableBlock : Block, IMessageBlock, IHomeBlock
 
     /// <remarks>
     /// Deliberately allowed to be empty: the Slack API accepts a table with zero rows.
+    /// All cells together can hold at most 10,000 characters, on every surface. Source:
+    /// <see href="https://docs.slack.dev/reference/block-kit/blocks/table-block">Table block</see>.
     /// </remarks>
     [JsonPropertyName("rows")]
     public IReadOnlyList<IReadOnlyList<ITableCell>> Rows
@@ -38,8 +41,22 @@ public record TableBlock : Block, IMessageBlock, IHomeBlock
                 ThrowIfNullOrEmptyOrExceedsCount(row, MaxColumns);
             }
 
+            var characters = TableCells.CharacterCount(value);
+            if (characters > MaxCharacters)
+                throw new ArgumentException(
+                    $"{nameof(Rows)} cannot contain more than {MaxCharacters} characters across all cells, but contains {characters}.",
+                    nameof(Rows));
+
             field = value;
         }
+    }
+
+    [JsonPropertyName("column_settings")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public IReadOnlyList<ColumnSetting>? ColumnSettings
+    {
+        get;
+        init => field = ThrowIfExceedsCount(Freeze(value), MaxColumns);
     }
 
     public TableBlock WithRows(IEnumerable<IReadOnlyList<ITableCell>?> rows)
@@ -50,14 +67,6 @@ public record TableBlock : Block, IMessageBlock, IHomeBlock
     public TableBlock WithRows(params IReadOnlyList<ITableCell>?[] rows)
     {
         return WithRows((IEnumerable<IReadOnlyList<ITableCell>?>)rows);
-    }
-
-    [JsonPropertyName("column_settings")]
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public IReadOnlyList<ColumnSetting>? ColumnSettings
-    {
-        get;
-        init => field = ThrowIfExceedsCount(Freeze(value), MaxColumns);
     }
 
     public TableBlock WithColumnSettings(IEnumerable<ColumnSetting?>? columnSettings)
@@ -86,11 +95,11 @@ public record TableBlock : Block, IMessageBlock, IHomeBlock
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
         public ColumnAlignment? Align { get; init; }
 
-        public ColumnSetting WithAlign(ColumnAlignment? align) => this with { Align = align };
-
         [JsonPropertyName("is_wrapped")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
         public bool? IsWrapped { get; init; }
+
+        public ColumnSetting WithAlign(ColumnAlignment? align) => this with { Align = align };
 
         public ColumnSetting WithIsWrapped(bool? isWrapped = true) => this with { IsWrapped = isWrapped };
     }

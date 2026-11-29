@@ -1,4 +1,3 @@
-
 namespace SlackBlockKit.Tests.Models.Blocks;
 
 public class TableBlockTests
@@ -103,5 +102,30 @@ public class TableBlockTests
 
         settings.Add(new TableBlock.ColumnSetting());
         Assert.Throws<ArgumentException>(() => new TableBlock(Rows(), settings));
+    }
+
+    [Fact]
+    public void Rows_ThrowsWhenCellsExceed10000Characters()
+    {
+        Assert.NotNull(new TableBlock([[new RawTextCell(Chars(5000)), new RawNumberCell(1, Chars(5000))]]));
+        var exception = Assert.Throws<ArgumentException>(() =>
+            new TableBlock([[new RawTextCell(Chars(5000))], [new RawNumberCell(1, Chars(5001))]]));
+        Assert.Equal("Rows", exception.ParamName);
+    }
+
+    [Fact]
+    public void Rows_CountsRichTextCellCharacters()
+    {
+        Assert.NotNull(new TableBlock([[RichTextBlockOf(Chars(5000)), new RawTextCell(Chars(5000))]]));
+        Assert.Throws<ArgumentException>(() =>
+            new TableBlock([[RichTextBlockOf(Chars(5000)), new RawTextCell(Chars(5001))]]));
+    }
+
+    [Fact]
+    public void WithRows_ThrowsWhenCellsExceed10000Characters()
+    {
+        var table = new TableBlock(Rows());
+
+        Assert.Throws<ArgumentException>(() => table.WithRows([new RawTextCell(Chars(10001))]));
     }
 }
