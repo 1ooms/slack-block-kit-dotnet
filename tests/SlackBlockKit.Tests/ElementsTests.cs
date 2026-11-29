@@ -91,7 +91,8 @@ public class ElementsTests
     public void Inputs_SetActionIdAndPlaceholder()
     {
         Assert.Equal(("date", "Pick a day"),
-            (Elements.DatePicker("date", "Pick a day").ActionId, Elements.DatePicker("date", "Pick a day").Placeholder!.Text));
+            (Elements.DatePicker("date", "Pick a day").ActionId,
+                Elements.DatePicker("date", "Pick a day").Placeholder!.Text));
         Assert.Null(Elements.DatePicker().Placeholder);
         Assert.Equal("Your name", Elements.PlainTextInput("name", "Your name").Placeholder!.Text);
         Assert.Null(Elements.PlainTextInput("name").Placeholder);
@@ -182,10 +183,117 @@ public class ElementsTests
     }
 
     [Fact]
+    public void Section_CollectsElementsAndSkipsNulls()
+    {
+        var section = Elements.RichTextSection(Elements.Text("Deployed by "), null, Elements.User("U123"));
+
+        AssertSameJson(new RichTextSectionElement(new TextElement("Deployed by "), new UserElement("U123")), section);
+    }
+
+    [Fact]
+    public void List_IsBulletedByDefault()
+    {
+        var list = Elements.RichTextList(Elements.RichTextSection(Elements.Text("One")), null,
+            Elements.RichTextSection(Elements.Text("Two")));
+
+        Assert.Equal(RichTextListStyle.Bullet, list.Style);
+        Assert.Equal(2, list.Elements.Count);
+    }
+
+    [Fact]
+    public void List_WithStyle_UsesThatStyle()
+    {
+        var list = Elements.RichTextList(RichTextListStyle.Ordered, Elements.RichTextSection(Elements.Text("First")));
+
+        Assert.Equal(RichTextListStyle.Ordered, list.Style);
+        Assert.Single(list.Elements);
+    }
+
+    [Fact]
+    public void Quote_CollectsElementsAndSkipsNulls()
+    {
+        var quote = Elements.RichTextQuote(Elements.Text("Ship it"), null, Elements.Emoji("rocket"));
+
+        AssertSameJson(new RichTextQuoteElement(new TextElement("Ship it"), new EmojiElement("rocket")), quote);
+    }
+
+    [Fact]
+    public void Preformatted_CollectsTextAndLinks()
+    {
+        var code = Elements.RichTextPreformatted(Elements.Text("dotnet test"), null,
+            Elements.Link("https://example.com"));
+
+        AssertSameJson(
+            new RichTextPreformattedElement(new TextElement("dotnet test"), new LinkElement("https://example.com")),
+            code);
+    }
+
+    [Fact]
+    public void Span_WithoutFlags_HasNoStyle()
+    {
+        Assert.Null(Elements.Text("plain").Style);
+    }
+
+    [Fact]
+    public void Span_WithFlags_SetsOnlyThoseStyles()
+    {
+        var span = Elements.Text("prod", bold: true, code: true);
+
+        AssertSameJson(new TextElement("prod", new RichTextStyle(bold: true, code: true)), span);
+    }
+
+    [Fact]
+    public void Mentions_SetTheirIds()
+    {
+        AssertSameJson(new UserElement("U1"), Elements.User("U1"));
+        AssertSameJson(new ChannelElement("C1"), Elements.Channel("C1"));
+        AssertSameJson(new UsergroupElement("S1"), Elements.Usergroup("S1"));
+        AssertSameJson(new TeamElement("T1"), Elements.Team("T1"));
+        AssertSameJson(new BroadcastElement(BroadcastRange.Here), Elements.Broadcast(BroadcastRange.Here));
+        AssertSameJson(new FileElement("F1"), Elements.FileMention("F1"));
+        AssertSameJson(new CanvasElement("F2"), Elements.Canvas("F2"));
+        AssertSameJson(new CanvasUserMentionElement("U2"), Elements.CanvasUserMention("U2"));
+        AssertSameJson(new CanvasMessageUnfurlElement("1.2", "C2"), Elements.CanvasMessageUnfurl("1.2", "C2"));
+        AssertSameJson(new MessageMentionElement("C3", "3.4"), Elements.MessageMention("C3", "3.4"));
+        AssertSameJson(new AttachmentMentionElement("https://example.com/a"),
+            Elements.AttachmentMention("https://example.com/a"));
+        AssertSameJson(new ListRecordElement("F3"), Elements.ListRecord("F3"));
+        AssertSameJson(new SalesforceDataFieldElement("R1"), Elements.SalesforceDataField("R1"));
+        AssertSameJson(new WorkflowMentionElement("Wf1", "Ft1", "Deploy"),
+            Elements.WorkflowMention("Wf1", "Ft1", "Deploy"));
+        AssertSameJson(new WorkObjectMentionElement("E1", "A1", "Ticket", "https://example.com/t"),
+            Elements.WorkObjectMention("E1", "A1", "Ticket", "https://example.com/t"));
+    }
+
+    [Fact]
+    public void Link_SetsUrlAndText()
+    {
+        AssertSameJson(new LinkElement("https://example.com", "Example"),
+            Elements.Link("https://example.com", "Example"));
+    }
+
+    [Fact]
+    public void Date_Color_Tag_AndCitation_PassTheirValues()
+    {
+        var now = new DateTimeOffset(2026, 11, 24, 12, 0, 0, TimeSpan.Zero);
+        var details = new WebCitationDetails("Example");
+
+        AssertSameJson(new DateElement(now, "{date_short}"), Elements.Date(now, "{date_short}"));
+        AssertSameJson(new ColorElement("#F405B3"), Elements.Color("#F405B3"));
+        AssertSameJson(new TagElement("New", TagColor.Green), Elements.Tag("New", TagColor.Green));
+        AssertSameJson(new CitationElement("https://example.com", "Example", 1, details),
+            Elements.Citation("https://example.com", "Example", 1, details));
+    }
+
+    [Fact]
     public void EveryElement_HasAFactoryMethod()
     {
-        // Rich text elements are created by Elements.RichText, and ElementsRichTextTests checks those.
         AssertEveryModelHasAFactoryMethod(typeof(Elements),
             type => type.IsSubclassOf(typeof(Element)) && !typeof(IRichTextSubElement).IsAssignableFrom(type));
+    }
+
+    private static void AssertSameJson(object expected, object actual)
+    {
+        Assert.Equal(SlackSerializer.Serialize(expected), SlackSerializer.Serialize(actual));
     }
 }
