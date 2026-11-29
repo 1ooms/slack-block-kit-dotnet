@@ -1,0 +1,94 @@
+name: Coverage
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write # Needed to push the badge data to the badges branch.
+
+concurrency:
+  group: coverage
+  cancel-in-progress: true
+
+env:
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+  REPORTGENERATOR_VERSION: 5.6.1
+
+jobs:
+  coverage:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            8.0.x
+            9.0.x
+            10.0.x
+
+      - name: Install ReportGenerator
+        run: dotnet tool install --global dotnet-reportgenerator-globaltool --version "$REPORTGENERATOR_VERSION"
+
+      - name: Build
+        run: dotnet build --configuration Release
+
+      - name: Run tests with Coverlet
+        run: >
+          dotnet test --configuration Release --no-build
+          --collect:"XPlat Code Coverage"
+          --results-directory coverage/raw
+
+      # Merges the Cobertura reports of all target frameworks into one report.
+      - name: Generate coverage report
+        run: >
+          reportgenerator
+          "-reports:coverage/raw/*/coverage.cobertura.xml"
+          "-targetdir:coverage/report"
+          "-reporttypes:JsonSummary;HtmlInline;MarkdownSummaryGithub"
+
+      - name: Upload coverage report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-report
+          path: coverage/report/
+          if-no-files-found: ignore
+
+      - name: Create badge data
+        run: |
+          cat coverage/report/SummaryGithub.md >> "$GITHUB_STEP_SUMMARY"
+          mkdir -p badges
+
+          # Writes a shields.io endpoint file: badge <file> <label> <percentage>.
+          badge() {
+            jq -n --arg label "$2" --argjson percent "$3" '{
+              schemaVersion: 1,
+              label: $label,
+              message: "\($percent)%",
+              color: (if $percent >= 90 then "brightgreen"
+                      elif $percent >= 75 then "green"
+                      elif $percent >= 60 then "yellow"
+                      elif $percent >= 40 then "orange"
+                      else "red" end)
+            }' > "badges/$1"
+            cat "badges/$1"
+          }
+
+          summary=coverage/report/Summary.json
+          badge line-coverage.json "line coverage" "$(jq '.summary.linecoverage' "$summary")"
+          badge branch-coverage.json "branch coverage" "$(jq '.summary.branchcoverage' "$summary")"
+
+      - name: Publish badge data to the badges branch
+        working-directory: badges
+        run: |
+          git init --quiet --initial-branch=badges
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .
+          git commit --quiet -m "Update coverage badges for ${GITHUB_SHA::7}"
+          git push --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" badges
