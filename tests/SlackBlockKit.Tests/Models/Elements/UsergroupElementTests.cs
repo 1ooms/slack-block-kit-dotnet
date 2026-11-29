@@ -36,4 +36,15 @@ public class UsergroupElementTests
         Assert.Throws<ArgumentNullException>(() => new UsergroupElement(null!));
         Assert.Throws<ArgumentException>(() => new UsergroupElement(""));
     }
+
+    [Fact]
+    public void WithMethods_SetEveryProperty()
+    {
+        var style = new RichTextStyle(bold: true);
+
+        var element = new UsergroupElement("S0").WithUsergroupId("S1").WithStyle(style);
+
+        Assert.Equal("S1", element.UsergroupId);
+        Assert.Same(style, element.Style);
+    }
 }

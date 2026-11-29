@@ -23,4 +23,24 @@ public class PieChartTests
         Assert.Equal("A", json.GetProperty("segments")[0].GetProperty("label").GetString());
         Assert.Equal(1.5, json.GetProperty("segments")[0].GetProperty("value").GetDouble());
     }
+
+    [Fact]
+    public void WithSegments_Params_ReplacesSegmentsAndSkipsNulls()
+    {
+        var segment = new ChartSegment("B", 2);
+
+        var chart = new PieChart([new ChartSegment("A", 1)]).WithSegments(segment, null);
+
+        Assert.Same(segment, Assert.Single(chart.Segments));
+    }
+
+    [Fact]
+    public void WithSegments_Enumerable_ReplacesSegmentsAndSkipsNulls()
+    {
+        var segment = new ChartSegment("B", 2);
+
+        var chart = new PieChart([new ChartSegment("A", 1)]).WithSegments(new List<ChartSegment?> { segment, null });
+
+        Assert.Same(segment, Assert.Single(chart.Segments));
+    }
 }

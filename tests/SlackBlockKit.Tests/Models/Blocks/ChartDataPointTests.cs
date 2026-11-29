@@ -28,4 +28,13 @@ public class ChartDataPointTests
         Assert.NotNull(new ChartDataPoint(Chars(20), 1));
         Assert.Throws<ArgumentException>(() => new ChartDataPoint(Chars(21), 1));
     }
+
+    [Fact]
+    public void WithMethods_SetEveryProperty()
+    {
+        var point = new ChartDataPoint("Mon", 1).WithLabel("Tue").WithValue(2);
+
+        Assert.Equal("Tue", point.Label);
+        Assert.Equal(2, point.Value);
+    }
 }

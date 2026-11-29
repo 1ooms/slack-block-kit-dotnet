@@ -69,4 +69,25 @@ public class ContextBlockTests
         Assert.IsType<ImageElement>(block.Elements[1]);
         Assert.Equal("context_1", block.BlockId);
     }
+
+    [Fact]
+    public void WithElements_Params_ReplacesElementsAndSkipsNulls()
+    {
+        var element = new MarkdownTextObject("New");
+
+        var block = new ContextBlock(new MarkdownTextObject("Old")).WithElements(element, null);
+
+        Assert.Same(element, Assert.Single(block.Elements));
+    }
+
+    [Fact]
+    public void WithElements_Enumerable_ReplacesElementsAndSkipsNulls()
+    {
+        var element = new MarkdownTextObject("New");
+
+        var block = new ContextBlock(new MarkdownTextObject("Old"))
+            .WithElements(new List<IContextElement?> { element, null });
+
+        Assert.Same(element, Assert.Single(block.Elements));
+    }
 }

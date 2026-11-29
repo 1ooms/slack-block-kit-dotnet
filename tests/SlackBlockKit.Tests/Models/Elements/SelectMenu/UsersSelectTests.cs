@@ -32,4 +32,10 @@ public class UsersSelectTests
     {
         AssertProperties(ToJson(new UsersSelect()), "type");
     }
+
+    [Fact]
+    public void WithInitialUser_SetsInitialUser()
+    {
+        Assert.Equal("U1", new UsersSelect("user").WithInitialUser("U1").InitialUser);
+    }
 }

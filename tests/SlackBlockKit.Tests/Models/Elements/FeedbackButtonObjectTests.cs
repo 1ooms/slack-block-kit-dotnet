@@ -61,4 +61,19 @@ public class FeedbackButtonObjectTests
         Assert.Equal("positive", button.Value);
         Assert.Equal("Thumbs up", button.AccessibilityLabel);
     }
+
+    [Fact]
+    public void WithMethods_SetEveryProperty()
+    {
+        var text = new PlainTextObject("Good");
+
+        var button = new FeedbackButtonObject("Yes", "yes")
+            .WithText(text)
+            .WithValue("good")
+            .WithAccessibilityLabel("Mark as good");
+
+        Assert.Same(text, button.Text);
+        Assert.Equal("good", button.Value);
+        Assert.Equal("Mark as good", button.AccessibilityLabel);
+    }
 }

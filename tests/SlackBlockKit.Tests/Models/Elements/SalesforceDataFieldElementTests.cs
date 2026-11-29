@@ -46,4 +46,23 @@ public class SalesforceDataFieldElementTests
         Assert.Throws<ArgumentException>(() => new SalesforceDataFieldElement("001ABC", ""));
         Assert.Throws<ArgumentException>(() => new SalesforceDataFieldElement("001ABC", salesforceFieldApiName: ""));
     }
+
+    [Fact]
+    public void WithMethods_SetEveryProperty()
+    {
+        var style = new RichTextStyle(bold: true);
+
+        var element = new SalesforceDataFieldElement("001OLD")
+            .WithSalesforceRecordId("001NEW")
+            .WithSalesforceFieldLabel("Name")
+            .WithSalesforceFieldApiName("Name__c")
+            .WithSalesforceIncludeFieldLabel()
+            .WithStyle(style);
+
+        Assert.Equal("001NEW", element.SalesforceRecordId);
+        Assert.Equal("Name", element.SalesforceFieldLabel);
+        Assert.Equal("Name__c", element.SalesforceFieldApiName);
+        Assert.True(element.SalesforceIncludeFieldLabel);
+        Assert.Same(style, element.Style);
+    }
 }

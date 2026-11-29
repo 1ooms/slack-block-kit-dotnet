@@ -73,4 +73,16 @@ public class ImageElementTests
         Assert.NotNull(new ImageElement("alt", Chars(3000)));
         Assert.Throws<ArgumentException>(() => new ImageElement("alt", Chars(3001)));
     }
+
+    [Fact]
+    public void WithMethods_SetEveryProperty()
+    {
+        var file = SlackFileObject.FromId("F0123ABCD");
+
+        var image = Image().WithAltText("New").WithImageUrl("https://example.com/new.png").WithSlackFile(file);
+
+        Assert.Equal("New", image.AltText);
+        Assert.Equal("https://example.com/new.png", image.ImageUrl);
+        Assert.Same(file, image.SlackFile);
+    }
 }

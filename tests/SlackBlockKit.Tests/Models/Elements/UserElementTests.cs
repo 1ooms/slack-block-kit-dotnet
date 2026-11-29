@@ -46,4 +46,16 @@ public class UserElementTests
         Assert.Equal("U123", element.UserId);
         Assert.True(element.Style!.Bold);
     }
+
+    [Fact]
+    public void WithMethods_SetEveryProperty()
+    {
+        var style = new RichTextStyle(bold: true);
+
+        var element = new UserElement("U0").WithUserId("U1").WithStyle(style).WithFromLlm();
+
+        Assert.Equal("U1", element.UserId);
+        Assert.Same(style, element.Style);
+        Assert.True(element.FromLlm);
+    }
 }

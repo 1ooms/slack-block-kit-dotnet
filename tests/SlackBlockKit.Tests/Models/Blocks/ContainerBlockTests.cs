@@ -1,4 +1,3 @@
-
 namespace SlackBlockKit.Tests.Models.Blocks;
 
 public class ContainerBlockTests
@@ -144,5 +143,59 @@ public class ContainerBlockTests
         Assert.Throws<ArgumentException>(() => new ContainerBlock(Children(), new PlainTextObject(Chars(151))));
         Assert.Throws<ArgumentException>(() =>
             new ContainerBlock(Children(), new PlainTextObject("T"), subtitle: new PlainTextObject(Chars(151))));
+    }
+
+    [Fact]
+    public void WithMethods_SetEveryProperty()
+    {
+        var title = new PlainTextObject("Title");
+        var richTextTitle = RichTextBlockOf("Rich title");
+        var subtitle = new PlainTextObject("Subtitle");
+        var child = new DividerBlock();
+        var icon = Image();
+
+        var block = new ContainerBlock([new SectionBlock("Old")], new PlainTextObject("Old"))
+            .WithTitle(title)
+            .WithRichTextTitle(richTextTitle)
+            .WithSubtitle(subtitle)
+            .WithChildBlocks(child, null)
+            .WithWidth(ContainerWidth.Wide)
+            .WithIcon(icon)
+            .WithIsCollapsible()
+            .WithDefaultCollapsed()
+            .WithHasHeaderDivider(false);
+
+        Assert.Same(title, block.Title);
+        Assert.Same(richTextTitle, block.RichTextTitle);
+        Assert.Same(subtitle, block.Subtitle);
+        Assert.Same(child, Assert.Single(block.ChildBlocks));
+        Assert.Equal(ContainerWidth.Wide, block.Width);
+        Assert.Same(icon, block.Icon);
+        Assert.True(block.IsCollapsible);
+        Assert.True(block.DefaultCollapsed);
+        Assert.False(block.HasHeaderDivider);
+    }
+
+    [Fact]
+    public void WithSubtitleAndWithIcon_Strings_CreateObjects()
+    {
+        var block = new ContainerBlock([new SectionBlock("Child")], new PlainTextObject("Title"))
+            .WithSubtitle("*Subtitle*")
+            .WithIcon("https://example.com/icon.png", "Icon");
+
+        Assert.Equal("*Subtitle*", Assert.IsType<MarkdownTextObject>(block.Subtitle).Text);
+        Assert.Equal("https://example.com/icon.png", block.Icon!.ImageUrl);
+        Assert.Equal("Icon", block.Icon.AltText);
+    }
+
+    [Fact]
+    public void WithChildBlocks_Enumerable_SkipsNulls()
+    {
+        var child = new DividerBlock();
+
+        var block = new ContainerBlock([new SectionBlock("Old")], new PlainTextObject("Title"))
+            .WithChildBlocks(new List<Block?> { child, null });
+
+        Assert.Same(child, Assert.Single(block.ChildBlocks));
     }
 }

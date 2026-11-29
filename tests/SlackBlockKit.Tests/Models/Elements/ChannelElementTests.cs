@@ -53,4 +53,17 @@ public class ChannelElementTests
         Assert.Equal("tab", element.TabId);
         Assert.False(element.FromLlm);
     }
+
+    [Fact]
+    public void WithMethods_SetEveryProperty()
+    {
+        var style = new RichTextStyle(bold: true);
+
+        var element = new ChannelElement("C0").WithChannelId("C1").WithTabId("T1").WithStyle(style).WithFromLlm();
+
+        Assert.Equal("C1", element.ChannelId);
+        Assert.Equal("T1", element.TabId);
+        Assert.Same(style, element.Style);
+        Assert.True(element.FromLlm);
+    }
 }

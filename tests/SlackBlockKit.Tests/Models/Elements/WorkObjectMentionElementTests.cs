@@ -65,4 +65,29 @@ public class WorkObjectMentionElementTests
         Assert.Throws<ArgumentException>(() =>
             new WorkObjectMentionElement("E1", "A1", "Ticket", Url, productName: ""));
     }
+
+    [Fact]
+    public void WithMethods_SetEveryProperty()
+    {
+        var style = new RichTextStyle(bold: true);
+
+        var element = new WorkObjectMentionElement("E0", "A0", "Old", "https://example.com/old")
+            .WithEntityId("E1")
+            .WithAppId("A1")
+            .WithText("New")
+            .WithUrl("https://example.com/new")
+            .WithIconUrl("https://example.com/icon.png")
+            .WithFullSizePreviewEnabled()
+            .WithProductName("Product")
+            .WithStyle(style);
+
+        Assert.Equal("E1", element.EntityId);
+        Assert.Equal("A1", element.AppId);
+        Assert.Equal("New", element.Text);
+        Assert.Equal("https://example.com/new", element.Url);
+        Assert.Equal("https://example.com/icon.png", element.IconUrl);
+        Assert.True(element.FullSizePreviewEnabled);
+        Assert.Equal("Product", element.ProductName);
+        Assert.Same(style, element.Style);
+    }
 }

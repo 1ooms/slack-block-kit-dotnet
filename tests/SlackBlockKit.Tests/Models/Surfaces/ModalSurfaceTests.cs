@@ -151,4 +151,36 @@ public class ModalSurfaceTests
 
         Assert.Equal(SlackSerializer.Serialize(modal, indented: true), modal.ToJson(indented: true));
     }
+
+    [Fact]
+    public void WithMethods_SetEveryProperty()
+    {
+        var title = new PlainTextObject("Title");
+        var block = new DividerBlock();
+
+        var surface = new ModalSurface("Old")
+            .WithTitle(title)
+            .WithBlocks(block, null)
+            .WithPrivateMetadata("metadata")
+            .WithClearOnClose()
+            .WithExternalId("external")
+            .WithSubmitDisabled();
+
+        Assert.Same(title, surface.Title);
+        Assert.Same(block, Assert.Single(surface.Blocks));
+        Assert.Equal("metadata", surface.PrivateMetadata);
+        Assert.True(surface.ClearOnClose);
+        Assert.Equal("external", surface.ExternalId);
+        Assert.True(surface.SubmitDisabled);
+    }
+
+    [Fact]
+    public void WithBlocks_Enumerable_SkipsNulls()
+    {
+        var block = new DividerBlock();
+
+        var surface = new ModalSurface("Title").WithBlocks(new List<IModalBlock?> { block, null });
+
+        Assert.Same(block, Assert.Single(surface.Blocks));
+    }
 }

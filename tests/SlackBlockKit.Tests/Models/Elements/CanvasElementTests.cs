@@ -52,4 +52,29 @@ public class CanvasElementTests
         Assert.Throws<ArgumentException>(() => new CanvasElement("F123", text: ""));
         Assert.Throws<ArgumentException>(() => new CanvasElement("F123", url: ""));
     }
+
+    [Fact]
+    public void WithMethods_SetEveryProperty()
+    {
+        var style = new RichTextStyle(bold: true);
+
+        var element = new CanvasElement("F00000OLD")
+            .WithFileId("F0123ABCD")
+            .WithLabel("Label")
+            .WithHideTitle()
+            .WithSectionId("S1")
+            .WithText("Text")
+            .WithUrl("https://example.com")
+            .WithIsSkillInvocation()
+            .WithStyle(style);
+
+        Assert.Equal("F0123ABCD", element.FileId);
+        Assert.Equal("Label", element.Label);
+        Assert.True(element.HideTitle);
+        Assert.Equal("S1", element.SectionId);
+        Assert.Equal("Text", element.Text);
+        Assert.Equal("https://example.com", element.Url);
+        Assert.True(element.IsSkillInvocation);
+        Assert.Same(style, element.Style);
+    }
 }

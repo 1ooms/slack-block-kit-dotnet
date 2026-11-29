@@ -43,4 +43,15 @@ public class BroadcastElementTests
         Assert.Equal(BroadcastRange.Everyone, element.Range);
         Assert.True(element.Style!.Bold);
     }
+
+    [Fact]
+    public void WithMethods_SetEveryProperty()
+    {
+        var style = new RichTextStyle(bold: true);
+
+        var element = new BroadcastElement(BroadcastRange.Here).WithRange(BroadcastRange.Everyone).WithStyle(style);
+
+        Assert.Equal(BroadcastRange.Everyone, element.Range);
+        Assert.Same(style, element.Style);
+    }
 }

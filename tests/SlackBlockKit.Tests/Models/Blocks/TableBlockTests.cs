@@ -1,4 +1,3 @@
-
 namespace SlackBlockKit.Tests.Models.Blocks;
 
 public class TableBlockTests
@@ -103,5 +102,33 @@ public class TableBlockTests
 
         settings.Add(new TableBlock.ColumnSetting());
         Assert.Throws<ArgumentException>(() => new TableBlock(Rows(), settings));
+    }
+
+    [Fact]
+    public void WithMethods_SetEveryProperty()
+    {
+        IReadOnlyList<ITableCell> row = [new RawTextCell("New")];
+        var setting = new TableBlock.ColumnSetting(ColumnAlignment.Center);
+
+        var block = new TableBlock([[new RawTextCell("Old")]])
+            .WithRows(row, null)
+            .WithColumnSettings(setting, null);
+
+        Assert.Equal(row, Assert.Single(block.Rows));
+        Assert.Same(setting, Assert.Single(block.ColumnSettings!));
+    }
+
+    [Fact]
+    public void WithRowsAndWithColumnSettings_Enumerable_SkipNulls()
+    {
+        IReadOnlyList<ITableCell> row = [new RawTextCell("New")];
+        var setting = new TableBlock.ColumnSetting(ColumnAlignment.Center);
+
+        var block = new TableBlock([[new RawTextCell("Old")]])
+            .WithRows(new List<IReadOnlyList<ITableCell>?> { row, null })
+            .WithColumnSettings(new List<TableBlock.ColumnSetting?> { setting, null });
+
+        Assert.Equal(row, Assert.Single(block.Rows));
+        Assert.Same(setting, Assert.Single(block.ColumnSettings!));
     }
 }

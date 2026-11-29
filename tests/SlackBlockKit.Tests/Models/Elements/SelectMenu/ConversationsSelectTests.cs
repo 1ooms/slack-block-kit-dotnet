@@ -38,4 +38,21 @@ public class ConversationsSelectTests
     {
         AssertProperties(ToJson(new ConversationsSelect()), "type");
     }
+
+    [Fact]
+    public void WithMethods_SetEveryProperty()
+    {
+        var filter = new ConversationFilterObject(excludeBotUsers: true);
+
+        var select = new ConversationsSelect("conversation")
+            .WithInitialConversation("C1")
+            .WithDefaultToCurrentConversation()
+            .WithFilter(filter)
+            .WithResponseUrlEnabled();
+
+        Assert.Equal("C1", select.InitialConversation);
+        Assert.True(select.DefaultToCurrentConversation);
+        Assert.Same(filter, select.Filter);
+        Assert.True(select.ResponseUrlEnabled);
+    }
 }

@@ -1,4 +1,3 @@
-
 namespace SlackBlockKit.Tests.Models.Elements.RichText;
 
 public class RichTextListElementTests
@@ -159,5 +158,35 @@ public class RichTextListElementTests
 
         Assert.True(list.Border);
         Assert.Equal(1, list.BorderInt);
+    }
+
+    [Fact]
+    public void WithMethods_SetEveryProperty()
+    {
+        var section = new RichTextSectionElement(new TextElement("New"));
+
+        var list = new RichTextListElement(new RichTextSectionElement(new TextElement("Old")))
+            .WithStyle(RichTextListStyle.Ordered)
+            .WithElements(section, null)
+            .WithIndent(1)
+            .WithOffset(2)
+            .WithBorder();
+
+        Assert.Equal(RichTextListStyle.Ordered, list.Style);
+        Assert.Same(section, Assert.Single(list.Elements));
+        Assert.Equal(1, list.Indent);
+        Assert.Equal(2, list.Offset);
+        Assert.True(list.Border);
+    }
+
+    [Fact]
+    public void WithElements_Enumerable_SkipsNulls()
+    {
+        var section = new RichTextSectionElement(new TextElement("New"));
+
+        var list = new RichTextListElement(new RichTextSectionElement(new TextElement("Old")))
+            .WithElements(new List<RichTextSectionElement?> { section, null });
+
+        Assert.Same(section, Assert.Single(list.Elements));
     }
 }

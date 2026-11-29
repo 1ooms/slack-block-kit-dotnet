@@ -65,4 +65,20 @@ public class DateTimePickerElementTests
         Assert.Equal(UtcDateTime, element.InitialDateTime);
         Assert.Equal(1704200700, element.InitialDateTimeSeconds);
     }
+
+    [Fact]
+    public void WithMethods_SetEveryProperty()
+    {
+        var confirm = Confirm();
+        var dateTime = new DateTimeOffset(2026, 11, 30, 12, 0, 0, TimeSpan.Zero);
+
+        var picker = new DateTimePickerElement("datetime")
+            .WithInitialDateTime(dateTime)
+            .WithConfirm(confirm)
+            .WithFocusOnLoad();
+
+        Assert.Equal(dateTime, picker.InitialDateTime);
+        Assert.Same(confirm, picker.Confirm);
+        Assert.True(picker.FocusOnLoad);
+    }
 }

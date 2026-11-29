@@ -44,4 +44,16 @@ public class CanvasUserMentionElementTests
     {
         Assert.Throws<ArgumentException>(() => new CanvasUserMentionElement("U123", ""));
     }
+
+    [Fact]
+    public void WithMethods_SetEveryProperty()
+    {
+        var style = new RichTextStyle(bold: true);
+
+        var element = new CanvasUserMentionElement("U0").WithUserId("U1").WithThreadId("T1").WithStyle(style);
+
+        Assert.Equal("U1", element.UserId);
+        Assert.Equal("T1", element.ThreadId);
+        Assert.Same(style, element.Style);
+    }
 }

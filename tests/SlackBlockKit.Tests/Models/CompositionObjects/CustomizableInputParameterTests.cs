@@ -25,4 +25,13 @@ public class CustomizableInputParameterTests
         Assert.Throws<ArgumentNullException>(() => new CustomizableInputParameter("name", null!));
         Assert.Throws<ArgumentException>(() => new CustomizableInputParameter("name", ""));
     }
+
+    [Fact]
+    public void WithMethods_SetEveryProperty()
+    {
+        var parameter = new CustomizableInputParameter("old", "old").WithName("name").WithValue("value");
+
+        Assert.Equal("name", parameter.Name);
+        Assert.Equal("value", parameter.Value);
+    }
 }

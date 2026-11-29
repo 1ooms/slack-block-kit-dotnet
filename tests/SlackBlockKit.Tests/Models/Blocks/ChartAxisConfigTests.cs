@@ -72,4 +72,21 @@ public class ChartAxisConfigTests
         Assert.Throws<ArgumentException>(() => new ChartAxisConfig(["Q1"], Chars(51)));
         Assert.Throws<ArgumentException>(() => new ChartAxisConfig(["Q1"], yLabel: Chars(51)));
     }
+
+    [Fact]
+    public void WithMethods_SetEveryProperty()
+    {
+        var config = new ChartAxisConfig(["Mon"]).WithCategories("Tue", null, "Wed").WithYLabel("Count");
+
+        Assert.Equal(["Tue", "Wed"], config.Categories);
+        Assert.Equal("Count", config.YLabel);
+    }
+
+    [Fact]
+    public void WithCategories_Enumerable_SkipsNulls()
+    {
+        var config = new ChartAxisConfig(["Mon"]).WithCategories(new List<string?> { "Tue", null });
+
+        Assert.Equal(["Tue"], config.Categories);
+    }
 }

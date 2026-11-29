@@ -81,4 +81,22 @@ public class DatePickerElementTests
     {
         Assert.Throws<FormatException>(() => new DatePickerElement { InitialDateString = value });
     }
+
+    [Fact]
+    public void WithMethods_SetEveryProperty()
+    {
+        var confirm = Confirm();
+        var placeholder = new PlainTextObject("Pick a date");
+
+        var picker = new DatePickerElement("date")
+            .WithInitialDate(new DateOnly(2026, 11, 30))
+            .WithConfirm(confirm)
+            .WithFocusOnLoad()
+            .WithPlaceholder(placeholder);
+
+        Assert.Equal(new DateOnly(2026, 11, 30), picker.InitialDate);
+        Assert.Same(confirm, picker.Confirm);
+        Assert.True(picker.FocusOnLoad);
+        Assert.Same(placeholder, picker.Placeholder);
+    }
 }

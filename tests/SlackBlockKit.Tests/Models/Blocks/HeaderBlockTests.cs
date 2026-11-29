@@ -74,4 +74,15 @@ public class HeaderBlockTests
         Assert.Equal("header_1", block.BlockId);
         Assert.Equal(2, block.Level);
     }
+
+    [Fact]
+    public void WithMethods_SetEveryProperty()
+    {
+        var text = new PlainTextObject("New");
+
+        var block = new HeaderBlock("Old").WithText(text).WithLevel(3);
+
+        Assert.Same(text, block.Text);
+        Assert.Equal(3, block.Level);
+    }
 }

@@ -67,4 +67,22 @@ public class EmailInputElementTests
         Assert.NotNull(new EmailInputElement(placeholder: Chars(150)));
         Assert.Throws<ArgumentException>(() => new EmailInputElement(placeholder: Chars(151)));
     }
+
+    [Fact]
+    public void WithMethods_SetEveryProperty()
+    {
+        var config = new DispatchActionConfigurationObject([TriggerActions.OnEnterPressed]);
+        var placeholder = new PlainTextObject("Email");
+
+        var input = new EmailInputElement("email")
+            .WithInitialValue("user@example.com")
+            .WithDispatchActionConfig(config)
+            .WithFocusOnLoad()
+            .WithPlaceholder(placeholder);
+
+        Assert.Equal("user@example.com", input.InitialValue);
+        Assert.Same(config, input.DispatchActionConfig);
+        Assert.True(input.FocusOnLoad);
+        Assert.Same(placeholder, input.Placeholder);
+    }
 }

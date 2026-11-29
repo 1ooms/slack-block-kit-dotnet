@@ -44,4 +44,27 @@ public class RichTextStyleTests
         Assert.False(style.Code);
         Assert.Null(style.Bold);
     }
+
+    [Fact]
+    public void WithMethods_SetEveryProperty()
+    {
+        var style = new RichTextStyle()
+            .WithBold()
+            .WithItalic()
+            .WithStrike()
+            .WithHighlight()
+            .WithClientHighlight()
+            .WithUnderline()
+            .WithUnlink()
+            .WithCode(false);
+
+        Assert.True(style.Bold);
+        Assert.True(style.Italic);
+        Assert.True(style.Strike);
+        Assert.True(style.Highlight);
+        Assert.True(style.ClientHighlight);
+        Assert.True(style.Underline);
+        Assert.True(style.Unlink);
+        Assert.False(style.Code);
+    }
 }

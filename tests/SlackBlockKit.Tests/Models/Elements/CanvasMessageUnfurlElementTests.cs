@@ -41,4 +41,19 @@ public class CanvasMessageUnfurlElementTests
         Assert.Throws<ArgumentNullException>(() => new CanvasMessageUnfurlElement("123.456", null!));
         Assert.Throws<ArgumentException>(() => new CanvasMessageUnfurlElement("123.456", ""));
     }
+
+    [Fact]
+    public void WithMethods_SetEveryProperty()
+    {
+        var style = new RichTextStyle(bold: true);
+
+        var element = new CanvasMessageUnfurlElement("1.0", "C0")
+            .WithRootMessageTs("2.0")
+            .WithRootMessageChannel("C1")
+            .WithStyle(style);
+
+        Assert.Equal("2.0", element.RootMessageTs);
+        Assert.Equal("C1", element.RootMessageChannel);
+        Assert.Same(style, element.Style);
+    }
 }

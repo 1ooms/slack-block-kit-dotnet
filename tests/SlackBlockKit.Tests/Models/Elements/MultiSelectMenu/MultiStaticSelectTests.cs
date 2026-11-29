@@ -205,4 +205,41 @@ public class MultiStaticSelectTests
         Assert.Throws<InvalidOperationException>(() =>
             new MultiStaticSelect("tags", [Option("a")]).WithInitialOptions("missing"));
     }
+
+    [Fact]
+    public void WithMethods_SetEveryProperty()
+    {
+        var option = Option("b");
+
+        var select = new MultiStaticSelect("static", [Option("a")])
+            .WithOptions(option, null)
+            .WithInitialOptions(option, null)
+            .WithFocusOnLoad();
+
+        Assert.Same(option, Assert.Single(select.Options!));
+        Assert.Same(option, Assert.Single(select.InitialOptions!));
+        Assert.True(select.FocusOnLoad);
+    }
+
+    [Fact]
+    public void WithOptions_Enumerable_SkipsNulls()
+    {
+        var option = Option("b");
+
+        var select = new MultiStaticSelect("static", [Option("a")])
+            .WithOptions(new List<PlainTextOptionObject?> { option, null });
+
+        Assert.Same(option, Assert.Single(select.Options!));
+    }
+
+    [Fact]
+    public void WithOptionGroups_ReplacesGroupsAndSkipsNulls()
+    {
+        var group = new OptionGroupObject("New", [Option("b")]);
+        var select = new MultiStaticSelect("static", optionGroups: [new OptionGroupObject("Old", [Option("a")])]);
+
+        Assert.Same(group, Assert.Single(select.WithOptionGroups(group, null).OptionGroups!));
+        Assert.Same(group,
+            Assert.Single(select.WithOptionGroups(new List<OptionGroupObject?> { group, null }).OptionGroups!));
+    }
 }

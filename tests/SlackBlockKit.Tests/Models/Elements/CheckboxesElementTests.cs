@@ -142,4 +142,30 @@ public class CheckboxesElementTests
         Assert.Equal(["U1"], checkboxes.VisibleToUserIds!);
         Assert.Equal("T", checkboxes.Confirm!.Title.Text);
     }
+
+    [Fact]
+    public void WithMethods_SetEveryProperty()
+    {
+        var option = TextOption("b");
+
+        var checkboxes = new CheckboxesElement([TextOption("a")], "c")
+            .WithOptions(option, null)
+            .WithInitialOptions(option, null)
+            .WithFocusOnLoad();
+
+        Assert.Same(option, Assert.Single(checkboxes.Options));
+        Assert.Same(option, Assert.Single(checkboxes.InitialOptions!));
+        Assert.True(checkboxes.FocusOnLoad);
+    }
+
+    [Fact]
+    public void WithOptions_Enumerable_SkipsNulls()
+    {
+        var option = TextOption("b");
+
+        var checkboxes = new CheckboxesElement([TextOption("a")], "c")
+            .WithOptions(new List<TextOptionObject?> { option, null });
+
+        Assert.Same(option, Assert.Single(checkboxes.Options));
+    }
 }

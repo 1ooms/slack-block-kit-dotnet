@@ -18,7 +18,8 @@ public class ActionCellTests
     [Fact]
     public void Serialize_AsCell_WritesTypeOnceAndNestedDiscriminators()
     {
-        var json = ToJson(new List<IDataTableCell> { new ActionCell(new ButtonElement("Go"), new RawNumberCell(1, "1")) })[0];
+        var json = ToJson(new List<IDataTableCell>
+            { new ActionCell(new ButtonElement("Go"), new RawNumberCell(1, "1")) })[0];
 
         AssertProperties(json, "type", "element", "fallback");
         Assert.Equal("action_cell", json.GetProperty("type").GetString());
@@ -39,5 +40,17 @@ public class ActionCellTests
     public void Element_ThrowsWhenNull()
     {
         Assert.Throws<ArgumentNullException>(() => new ActionCell(null!));
+    }
+
+    [Fact]
+    public void WithMethods_SetEveryProperty()
+    {
+        var button = new ButtonElement("New");
+        var fallback = new RawTextCell("Fallback");
+
+        var cell = new ActionCell(new ButtonElement("Old")).WithElement(button).WithFallback(fallback);
+
+        Assert.Same(button, cell.Element);
+        Assert.Same(fallback, cell.Fallback);
     }
 }

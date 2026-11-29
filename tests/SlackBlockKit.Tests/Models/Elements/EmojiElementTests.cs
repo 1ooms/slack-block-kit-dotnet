@@ -53,4 +53,13 @@ public class EmojiElementTests
     {
         Assert.Throws<ArgumentException>(() => new EmojiElement("x", unicode));
     }
+
+    [Fact]
+    public void WithMethods_SetEveryProperty()
+    {
+        var element = new EmojiElement("smile").WithName("wave").WithUnicode("1f44b");
+
+        Assert.Equal("wave", element.Name);
+        Assert.Equal("1f44b", element.Unicode);
+    }
 }

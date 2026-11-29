@@ -47,4 +47,12 @@ public class SlackIconObjectTests
 
         Assert.Equal(SlackIcon.ThumbsDown, icon!.Name);
     }
+
+    [Fact]
+    public void WithName_SetsName()
+    {
+        var icon = new SlackIconObject(SlackIcon.Rocket);
+
+        Assert.Equal(SlackIcon.Book, icon.WithName(SlackIcon.Book).Name);
+    }
 }

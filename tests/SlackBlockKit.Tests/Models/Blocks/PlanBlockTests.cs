@@ -1,4 +1,3 @@
-
 namespace SlackBlockKit.Tests.Models.Blocks;
 
 public class PlanBlockTests
@@ -71,5 +70,29 @@ public class PlanBlockTests
         Assert.Equal("Plan", block.Title);
         Assert.Equal(["t1", "t2"], block.Tasks.Select(task => task.TaskId));
         Assert.Equal("plan_1", block.BlockId);
+    }
+
+    [Fact]
+    public void WithMethods_SetEveryProperty()
+    {
+        var task = new TaskCardBlock("t2", "Test", TaskCardStatus.Complete);
+
+        var block = new PlanBlock("Old", new TaskCardBlock("t1", "Build", TaskCardStatus.InProgress))
+            .WithTitle("New")
+            .WithTasks(task, null);
+
+        Assert.Equal("New", block.Title);
+        Assert.Same(task, Assert.Single(block.Tasks));
+    }
+
+    [Fact]
+    public void WithTasks_Enumerable_SkipsNulls()
+    {
+        var task = new TaskCardBlock("t2", "Test", TaskCardStatus.Complete);
+
+        var block = new PlanBlock("Plan", new TaskCardBlock("t1", "Build", TaskCardStatus.InProgress))
+            .WithTasks(new List<TaskCardBlock?> { task, null });
+
+        Assert.Same(task, Assert.Single(block.Tasks));
     }
 }

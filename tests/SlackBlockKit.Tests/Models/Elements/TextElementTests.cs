@@ -48,4 +48,15 @@ public class TextElementTests
         Assert.Equal("Hello", text.Text);
         Assert.True(text.Style!.Italic);
     }
+
+    [Fact]
+    public void WithMethods_SetEveryProperty()
+    {
+        var style = new RichTextStyle(bold: true);
+
+        var element = new TextElement("Old").WithText("New").WithStyle(style);
+
+        Assert.Equal("New", element.Text);
+        Assert.Same(style, element.Style);
+    }
 }

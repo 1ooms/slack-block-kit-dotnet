@@ -62,4 +62,22 @@ public class UrlInputElementTests
         Assert.NotNull(new UrlInputElement(placeholder: Chars(150)));
         Assert.Throws<ArgumentException>(() => new UrlInputElement(placeholder: Chars(151)));
     }
+
+    [Fact]
+    public void WithMethods_SetEveryProperty()
+    {
+        var config = new DispatchActionConfigurationObject([TriggerActions.OnEnterPressed]);
+        var placeholder = new PlainTextObject("URL");
+
+        var input = new UrlInputElement("url")
+            .WithInitialValue("https://example.com")
+            .WithPlaceholder(placeholder)
+            .WithDispatchActionConfig(config)
+            .WithFocusOnLoad();
+
+        Assert.Equal("https://example.com", input.InitialValue);
+        Assert.Same(placeholder, input.Placeholder);
+        Assert.Same(config, input.DispatchActionConfig);
+        Assert.True(input.FocusOnLoad);
+    }
 }

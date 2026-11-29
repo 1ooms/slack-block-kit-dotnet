@@ -52,4 +52,21 @@ public class MultiUsersSelectTests
             new MultiUsersSelect(initialUsers: ["U1", "U2"]) { MaxSelectedItems = 1 });
         Assert.Equal(2, new MultiUsersSelect(initialUsers: ["U1", "U2"]) { MaxSelectedItems = 2 }.MaxSelectedItems);
     }
+
+    [Fact]
+    public void WithMethods_SetEveryProperty()
+    {
+        var select = new MultiUsersSelect("users").WithInitialUsers("U1", null, "U2").WithFocusOnLoad();
+
+        Assert.Equal(["U1", "U2"], select.InitialUsers);
+        Assert.True(select.FocusOnLoad);
+    }
+
+    [Fact]
+    public void WithInitialUsers_Enumerable_SkipsNulls()
+    {
+        var select = new MultiUsersSelect("users").WithInitialUsers(new List<string?> { "U1", null });
+
+        Assert.Equal(["U1"], select.InitialUsers);
+    }
 }

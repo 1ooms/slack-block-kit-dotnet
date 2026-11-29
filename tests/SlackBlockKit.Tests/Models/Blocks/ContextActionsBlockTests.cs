@@ -1,4 +1,3 @@
-
 namespace SlackBlockKit.Tests.Models.Blocks;
 
 public class ContextActionsBlockTests
@@ -64,5 +63,27 @@ public class ContextActionsBlockTests
         var feedback = Assert.IsType<FeedbackButtonsElement>(Assert.Single(block.Elements));
         Assert.Equal("Good", feedback.PositiveButton.Text.Text);
         Assert.Equal("ctx_actions", block.BlockId);
+    }
+
+    [Fact]
+    public void WithElements_Params_ReplacesElementsAndSkipsNulls()
+    {
+        var element = new IconButtonElement(IconButtonIcon.Trash, new PlainTextObject("New"));
+
+        var block = new ContextActionsBlock(new IconButtonElement(IconButtonIcon.Trash, new PlainTextObject("Old")))
+            .WithElements(element, null);
+
+        Assert.Same(element, Assert.Single(block.Elements));
+    }
+
+    [Fact]
+    public void WithElements_Enumerable_ReplacesElementsAndSkipsNulls()
+    {
+        var element = new IconButtonElement(IconButtonIcon.Trash, new PlainTextObject("New"));
+
+        var block = new ContextActionsBlock(new IconButtonElement(IconButtonIcon.Trash, new PlainTextObject("Old")))
+            .WithElements(new List<IContextActionsElement?> { element, null });
+
+        Assert.Same(element, Assert.Single(block.Elements));
     }
 }

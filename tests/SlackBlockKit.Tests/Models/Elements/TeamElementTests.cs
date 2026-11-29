@@ -35,4 +35,15 @@ public class TeamElementTests
     {
         Assert.Throws<ArgumentNullException>(() => new TeamElement(null!));
     }
+
+    [Fact]
+    public void WithMethods_SetEveryProperty()
+    {
+        var style = new RichTextStyle(bold: true);
+
+        var element = new TeamElement("T0").WithTeamId("T1").WithStyle(style);
+
+        Assert.Equal("T1", element.TeamId);
+        Assert.Same(style, element.Style);
+    }
 }

@@ -58,4 +58,25 @@ public class OverflowMenuElementTests
         Assert.Equal(("Sure?", "Confirm", "Cancel"), (menu.Confirm!.Title.Text, menu.Confirm.Confirm.Text,
             menu.Confirm.Deny.Text));
     }
+
+    [Fact]
+    public void WithOptions_Params_ReplacesOptionsAndSkipsNulls()
+    {
+        var option = OverflowOption("b");
+
+        var menu = new OverflowMenuElement([OverflowOption("a")]).WithOptions(option, null);
+
+        Assert.Same(option, Assert.Single(menu.Options));
+    }
+
+    [Fact]
+    public void WithOptions_Enumerable_ReplacesOptionsAndSkipsNulls()
+    {
+        var option = OverflowOption("b");
+
+        var menu = new OverflowMenuElement([OverflowOption("a")])
+            .WithOptions(new List<OverflowOptionObject?> { option, null });
+
+        Assert.Same(option, Assert.Single(menu.Options));
+    }
 }

@@ -1,4 +1,3 @@
-
 namespace SlackBlockKit.Tests.Models.Blocks;
 
 public class SectionBlockTests
@@ -179,5 +178,14 @@ public class SectionBlockTests
         var section = new SectionBlock("Details").WithFields(new PlainTextObject("A"), null);
 
         Assert.Single(section.Fields!);
+    }
+
+    [Fact]
+    public void WithExpand_SetsExpand()
+    {
+        var section = new SectionBlock("Text");
+
+        Assert.True(section.WithExpand().Expand);
+        Assert.False(section.WithExpand(false).Expand);
     }
 }

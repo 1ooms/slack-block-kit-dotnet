@@ -36,4 +36,13 @@ public class FileBlockTests
         Assert.Throws<ArgumentNullException>(() => new FileBlock(null!));
         Assert.Throws<ArgumentNullException>(() => new FileBlock("ext_1", null!));
     }
+
+    [Fact]
+    public void WithMethods_SetEveryProperty()
+    {
+        var block = new FileBlock("old").WithExternalId("new").WithSource("local");
+
+        Assert.Equal("new", block.ExternalId);
+        Assert.Equal("local", block.Source);
+    }
 }

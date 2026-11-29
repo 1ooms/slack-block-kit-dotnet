@@ -60,4 +60,16 @@ public class TagElementTests
         Assert.Equal("Urgent", element.Text);
         Assert.Equal(TagColor.Indigo, element.Color);
     }
+
+    [Fact]
+    public void WithMethods_SetEveryProperty()
+    {
+        var style = new RichTextStyle(bold: true);
+
+        var element = new TagElement("Old").WithText("New").WithColor(TagColor.Green).WithStyle(style);
+
+        Assert.Equal("New", element.Text);
+        Assert.Equal(TagColor.Green, element.Color);
+        Assert.Same(style, element.Style);
+    }
 }

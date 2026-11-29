@@ -57,4 +57,30 @@ public class MultiConversationsSelectTests
         Assert.Equal(2,
             new MultiConversationsSelect(initialConversations: ["C1", "C2"]) { MaxSelectedItems = 2 }.MaxSelectedItems);
     }
+
+    [Fact]
+    public void WithMethods_SetEveryProperty()
+    {
+        var filter = new ConversationFilterObject(excludeBotUsers: true);
+
+        var select = new MultiConversationsSelect("conversations")
+            .WithInitialConversations("C1", null, "C2")
+            .WithDefaultToCurrentConversation()
+            .WithFilter(filter)
+            .WithFocusOnLoad();
+
+        Assert.Equal(["C1", "C2"], select.InitialConversations);
+        Assert.True(select.DefaultToCurrentConversation);
+        Assert.Same(filter, select.Filter);
+        Assert.True(select.FocusOnLoad);
+    }
+
+    [Fact]
+    public void WithInitialConversations_Enumerable_SkipsNulls()
+    {
+        var select = new MultiConversationsSelect("conversations")
+            .WithInitialConversations(new List<string?> { "C1", null });
+
+        Assert.Equal(["C1"], select.InitialConversations);
+    }
 }

@@ -27,4 +27,15 @@ public class UrlSourceElementTests
         Assert.Throws<ArgumentNullException>(() => new UrlSourceElement(null!, "Example"));
         Assert.Throws<ArgumentNullException>(() => new UrlSourceElement("https://example.com", null!));
     }
+
+    [Fact]
+    public void WithMethods_SetEveryProperty()
+    {
+        var element = new UrlSourceElement("https://example.com/old", "Old")
+            .WithUrl("https://example.com/new")
+            .WithText("New");
+
+        Assert.Equal("https://example.com/new", element.Url);
+        Assert.Equal("New", element.Text);
+    }
 }

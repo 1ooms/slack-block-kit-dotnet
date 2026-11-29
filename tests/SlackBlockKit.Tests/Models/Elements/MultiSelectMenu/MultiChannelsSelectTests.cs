@@ -53,4 +53,21 @@ public class MultiChannelsSelectTests
         Assert.Equal(2,
             new MultiChannelsSelect(initialChannels: ["C1", "C2"]) { MaxSelectedItems = 2 }.MaxSelectedItems);
     }
+
+    [Fact]
+    public void WithMethods_SetEveryProperty()
+    {
+        var select = new MultiChannelsSelect("channels").WithInitialChannels("C1", null, "C2").WithFocusOnLoad();
+
+        Assert.Equal(["C1", "C2"], select.InitialChannels);
+        Assert.True(select.FocusOnLoad);
+    }
+
+    [Fact]
+    public void WithInitialChannels_Enumerable_SkipsNulls()
+    {
+        var select = new MultiChannelsSelect("channels").WithInitialChannels(new List<string?> { "C1", null });
+
+        Assert.Equal(["C1"], select.InitialChannels);
+    }
 }

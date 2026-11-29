@@ -43,4 +43,13 @@ public class FileCitationDetailsTests
         Assert.Equal("F1", file.FileId);
         Assert.Equal("d", file.Descriptor);
     }
+
+    [Fact]
+    public void WithMethods_SetEveryProperty()
+    {
+        var details = new FileCitationDetails("F00000OLD").WithFileId("F0123ABCD").WithDescriptor("Descriptor");
+
+        Assert.Equal("F0123ABCD", details.FileId);
+        Assert.Equal("Descriptor", details.Descriptor);
+    }
 }

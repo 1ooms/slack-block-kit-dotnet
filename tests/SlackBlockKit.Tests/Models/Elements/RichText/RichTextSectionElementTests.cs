@@ -72,4 +72,25 @@ public class RichTextSectionElementTests
         Assert.Empty(original.Elements);
         Assert.Single(changed.Elements);
     }
+
+    [Fact]
+    public void WithElements_Params_ReplacesElementsAndSkipsNulls()
+    {
+        var text = new TextElement("New");
+
+        var section = new RichTextSectionElement(new TextElement("Old")).WithElements(text, null);
+
+        Assert.Same(text, Assert.Single(section.Elements));
+    }
+
+    [Fact]
+    public void WithElements_Enumerable_ReplacesElementsAndSkipsNulls()
+    {
+        var text = new TextElement("New");
+
+        var section = new RichTextSectionElement(new TextElement("Old"))
+            .WithElements(new List<IRichTextSubElement?> { text, null });
+
+        Assert.Same(text, Assert.Single(section.Elements));
+    }
 }

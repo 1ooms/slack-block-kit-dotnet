@@ -1,4 +1,3 @@
-
 namespace SlackBlockKit.Tests.Models.Blocks;
 
 public class CardBlockTests
@@ -186,5 +185,73 @@ public class CardBlockTests
         var card = new CardBlock(title: new MarkdownTextObject("Title")).WithHeroImage(file, "Hero");
 
         Assert.Same(file, card.HeroImage!.SlackFile);
+    }
+
+    [Fact]
+    public void WithMethods_TextObjects_SetEveryProperty()
+    {
+        var title = new PlainTextObject("Title");
+        var subtitle = new PlainTextObject("Subtitle");
+        var body = new PlainTextObject("Body");
+        var subtext = new PlainTextObject("Subtext");
+        var button = new ButtonElement("Go");
+
+        var card = new CardBlock(title: new MarkdownTextObject("Old"))
+            .WithTitle(title)
+            .WithSubtitle(subtitle)
+            .WithBody(body)
+            .WithSubtext(subtext)
+            .WithActions(button);
+
+        Assert.Same(title, card.Title);
+        Assert.Same(subtitle, card.Subtitle);
+        Assert.Same(body, card.Body);
+        Assert.Same(subtext, card.Subtext);
+        Assert.Same(button, Assert.Single(card.Actions!));
+    }
+
+    [Fact]
+    public void WithMethods_Strings_SetMarkdownText()
+    {
+        var card = new CardBlock(title: new PlainTextObject("Old"))
+            .WithTitle("Title")
+            .WithSubtitle("Subtitle")
+            .WithBody("Body")
+            .WithSubtext("Subtext");
+
+        Assert.Equal("Title", Assert.IsType<MarkdownTextObject>(card.Title).Text);
+        Assert.Equal("Subtitle", Assert.IsType<MarkdownTextObject>(card.Subtitle).Text);
+        Assert.Equal("Body", Assert.IsType<MarkdownTextObject>(card.Body).Text);
+        Assert.Equal("Subtext", Assert.IsType<MarkdownTextObject>(card.Subtext).Text);
+    }
+
+    [Fact]
+    public void WithActions_Enumerable_SkipsNulls()
+    {
+        var card = new CardBlock(title: new MarkdownTextObject("Title"))
+            .WithActions(new List<ButtonElement?> { new ButtonElement("Go"), null });
+
+        Assert.Single(card.Actions!);
+    }
+
+    [Fact]
+    public void WithHeroImage_Url_SetsImage()
+    {
+        var card = new CardBlock(title: new MarkdownTextObject("Title"))
+            .WithHeroImage("https://example.com/hero.png", "Hero");
+
+        Assert.Equal("https://example.com/hero.png", card.HeroImage!.ImageUrl);
+        Assert.Equal("Hero", card.HeroImage.AltText);
+    }
+
+    [Fact]
+    public void WithIconAndWithSlackIcon_SetIcons()
+    {
+        var icon = Image();
+        var slackIcon = new SlackIconObject(SlackIcon.Rocket);
+        var card = new CardBlock(title: new MarkdownTextObject("Title"));
+
+        Assert.Same(icon, card.WithIcon(icon).Icon);
+        Assert.Same(slackIcon, card.WithSlackIcon(slackIcon).SlackIcon);
     }
 }

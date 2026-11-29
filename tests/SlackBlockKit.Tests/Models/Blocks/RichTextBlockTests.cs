@@ -1,4 +1,3 @@
-
 namespace SlackBlockKit.Tests.Models.Blocks;
 
 public class RichTextBlockTests
@@ -69,5 +68,25 @@ public class RichTextBlockTests
         var section = Assert.IsType<RichTextSectionElement>(Assert.Single(block.Elements));
         Assert.True(Assert.IsType<TextElement>(section.Elements[0]).Style!.Bold);
         Assert.IsType<EmojiElement>(section.Elements[1]);
+    }
+
+    [Fact]
+    public void WithElements_Params_ReplacesElementsAndSkipsNulls()
+    {
+        var element = new RichTextSectionElement(new TextElement("New"));
+
+        var block = RichTextBlockOf("Old").WithElements(element, null);
+
+        Assert.Same(element, Assert.Single(block.Elements));
+    }
+
+    [Fact]
+    public void WithElements_Enumerable_ReplacesElementsAndSkipsNulls()
+    {
+        var element = new RichTextSectionElement(new TextElement("New"));
+
+        var block = RichTextBlockOf("Old").WithElements(new List<RichTextElement?> { element, null });
+
+        Assert.Same(element, Assert.Single(block.Elements));
     }
 }

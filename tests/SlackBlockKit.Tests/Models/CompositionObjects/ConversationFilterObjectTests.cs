@@ -70,4 +70,26 @@ public class ConversationFilterObjectTests
         Assert.Null(filter.Include);
         Assert.True(filter.ExcludeBotUsers);
     }
+
+    [Fact]
+    public void WithMethods_SetEveryProperty()
+    {
+        var filter = new ConversationFilterObject(excludeBotUsers: true)
+            .WithInclude(ConversationType.Im, ConversationType.Public)
+            .WithExcludeExternalSharedChannels()
+            .WithExcludeBotUsers(false);
+
+        Assert.Equal([ConversationType.Im, ConversationType.Public], filter.Include);
+        Assert.True(filter.ExcludeExternalSharedChannels);
+        Assert.False(filter.ExcludeBotUsers);
+    }
+
+    [Fact]
+    public void WithInclude_Enumerable_SetsInclude()
+    {
+        var filter = new ConversationFilterObject(excludeBotUsers: true)
+            .WithInclude(new List<ConversationType> { ConversationType.Private });
+
+        Assert.Equal([ConversationType.Private], filter.Include);
+    }
 }

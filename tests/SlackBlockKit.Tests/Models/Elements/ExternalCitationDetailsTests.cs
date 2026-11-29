@@ -31,4 +31,15 @@ public class ExternalCitationDetailsTests
         Assert.Throws<ArgumentNullException>(() => new ExternalCitationDetails(null!, IconUrl));
         Assert.Throws<ArgumentNullException>(() => new ExternalCitationDetails("App", null!));
     }
+
+    [Fact]
+    public void WithMethods_SetEveryProperty()
+    {
+        var details = new ExternalCitationDetails("Old", "https://example.com/old.png")
+            .WithAppName("App")
+            .WithAppIconUrl("https://example.com/icon.png");
+
+        Assert.Equal("App", details.AppName);
+        Assert.Equal("https://example.com/icon.png", details.AppIconUrl);
+    }
 }

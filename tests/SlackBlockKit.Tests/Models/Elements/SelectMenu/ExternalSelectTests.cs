@@ -59,4 +59,10 @@ public class ExternalSelectTests
         Assert.Equal(("Alpha", "alpha", "First"), (select.InitialOption!.Text.Text, select.InitialOption.Value,
             select.InitialOption.Description!.Text));
     }
+
+    [Fact]
+    public void WithMinQueryLength_SetsMinQueryLength()
+    {
+        Assert.Equal(3, new ExternalSelect("external").WithMinQueryLength(3).MinQueryLength);
+    }
 }

@@ -17,7 +17,8 @@ public class TextOptionObjectTests
     [Fact]
     public void TextObjectConstructor_AcceptsMarkdownTextAndDescription()
     {
-        var option = new TextOptionObject(new MarkdownTextObject("*Label*"), "value", new MarkdownTextObject("_Description_"));
+        var option = new TextOptionObject(new MarkdownTextObject("*Label*"), "value",
+            new MarkdownTextObject("_Description_"));
 
         Assert.IsType<MarkdownTextObject>(option.Text);
         Assert.IsType<MarkdownTextObject>(option.Description);
@@ -82,5 +83,17 @@ public class TextOptionObjectTests
         Assert.Equal("*Text*", Assert.IsType<MarkdownTextObject>(option.Text).Text);
         Assert.Equal("value", option.Value);
         Assert.Equal("_Description_", Assert.IsType<MarkdownTextObject>(option.Description).Text);
+    }
+
+    [Fact]
+    public void WithMethods_SetEveryProperty()
+    {
+        var text = new MarkdownTextObject("*Text*");
+        var description = new MarkdownTextObject("_Description_");
+
+        var option = TextOption().WithText(text).WithDescription(description);
+
+        Assert.Same(text, option.Text);
+        Assert.Same(description, option.Description);
     }
 }

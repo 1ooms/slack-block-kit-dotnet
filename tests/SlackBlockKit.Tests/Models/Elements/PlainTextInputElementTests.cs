@@ -121,4 +121,28 @@ public class PlainTextInputElementTests
         var initialTooLong = new PlainTextInputElement(initialValue: "too long", maxLength: 3);
         Assert.Equal("too long", initialTooLong.InitialValue);
     }
+
+    [Fact]
+    public void WithMethods_SetEveryProperty()
+    {
+        var config = new DispatchActionConfigurationObject([TriggerActions.OnCharacterEntered]);
+        var placeholder = new PlainTextObject("Type here");
+
+        var input = new PlainTextInputElement("input")
+            .WithPlaceholder(placeholder)
+            .WithInitialValue("Hello")
+            .WithMultiline()
+            .WithMinLength(1)
+            .WithMaxLength(100)
+            .WithDispatchActionConfig(config)
+            .WithFocusOnLoad();
+
+        Assert.Same(placeholder, input.Placeholder);
+        Assert.Equal("Hello", input.InitialValue);
+        Assert.True(input.Multiline);
+        Assert.Equal(1, input.MinLength);
+        Assert.Equal(100, input.MaxLength);
+        Assert.Same(config, input.DispatchActionConfig);
+        Assert.True(input.FocusOnLoad);
+    }
 }

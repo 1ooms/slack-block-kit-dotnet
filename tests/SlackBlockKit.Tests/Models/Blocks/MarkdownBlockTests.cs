@@ -36,4 +36,10 @@ public class MarkdownBlockTests
         Assert.Equal("# Title", block.Text);
         Assert.Equal("md_1", block.BlockId);
     }
+
+    [Fact]
+    public void WithText_SetsText()
+    {
+        Assert.Equal("**New**", new MarkdownBlock("Old").WithText("**New**").Text);
+    }
 }

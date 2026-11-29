@@ -40,4 +40,10 @@ public class RawTextCellTests
         Assert.Throws<ArgumentNullException>(() => new RawTextCell(null!));
         Assert.Throws<ArgumentException>(() => new RawTextCell(""));
     }
+
+    [Fact]
+    public void WithText_SetsText()
+    {
+        Assert.Equal("New", new RawTextCell("Old").WithText("New").Text);
+    }
 }

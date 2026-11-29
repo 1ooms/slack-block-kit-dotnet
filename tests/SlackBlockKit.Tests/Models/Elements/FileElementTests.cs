@@ -45,4 +45,23 @@ public class FileElementTests
         Assert.Throws<ArgumentException>(() => new FileElement("F123", ""));
         Assert.Throws<ArgumentException>(() => new FileElement("F123", url: ""));
     }
+
+    [Fact]
+    public void WithMethods_SetEveryProperty()
+    {
+        var style = new RichTextStyle(bold: true);
+
+        var element = new FileElement("F00000OLD")
+            .WithFileId("F0123ABCD")
+            .WithText("Text")
+            .WithUrl("https://example.com")
+            .WithIsSkillInvocation()
+            .WithStyle(style);
+
+        Assert.Equal("F0123ABCD", element.FileId);
+        Assert.Equal("Text", element.Text);
+        Assert.Equal("https://example.com", element.Url);
+        Assert.True(element.IsSkillInvocation);
+        Assert.Same(style, element.Style);
+    }
 }

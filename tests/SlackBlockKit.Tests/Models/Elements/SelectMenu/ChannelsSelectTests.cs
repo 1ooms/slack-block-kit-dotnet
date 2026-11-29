@@ -34,4 +34,13 @@ public class ChannelsSelectTests
     {
         AssertProperties(ToJson(new ChannelsSelect()), "type");
     }
+
+    [Fact]
+    public void WithMethods_SetEveryProperty()
+    {
+        var select = new ChannelsSelect("channel").WithInitialChannel("C1").WithResponseUrlEnabled();
+
+        Assert.Equal("C1", select.InitialChannel);
+        Assert.True(select.ResponseUrlEnabled);
+    }
 }

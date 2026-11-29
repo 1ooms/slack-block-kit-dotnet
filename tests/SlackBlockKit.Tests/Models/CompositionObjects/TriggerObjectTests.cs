@@ -76,4 +76,17 @@ public class TriggerObjectTests
         Assert.Equal("name", parameter.Name);
         Assert.Equal("value", parameter.Value);
     }
+
+    [Fact]
+    public void WithMethods_SetEveryProperty()
+    {
+        IReadOnlyList<CustomizableInputParameter> parameters = [new CustomizableInputParameter("name", "value")];
+
+        var trigger = new TriggerObject("https://slack.com/shortcuts/Ft0/old")
+            .WithUrl("https://slack.com/shortcuts/Ft0/new")
+            .WithCustomizableInputParameters(parameters);
+
+        Assert.Equal("https://slack.com/shortcuts/Ft0/new", trigger.Url);
+        Assert.Equal(parameters, trigger.CustomizableInputParameters);
+    }
 }

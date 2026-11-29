@@ -47,4 +47,13 @@ public class MarkdownTextObjectTests
         Assert.Equal("*x*", markdown.Text);
         Assert.True(markdown.Verbatim);
     }
+
+    [Fact]
+    public void WithVerbatim_SetsVerbatim()
+    {
+        var text = new MarkdownTextObject("*Text*");
+
+        Assert.True(text.WithVerbatim().Verbatim);
+        Assert.False(text.WithVerbatim(false).Verbatim);
+    }
 }

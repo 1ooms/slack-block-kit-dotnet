@@ -184,4 +184,32 @@ public class VideoBlockTests
     {
         Assert.Throws<ArgumentException>(() => new VideoBlock("alt", "Title", Thumbnail, value));
     }
+
+    [Fact]
+    public void WithMethods_SetEveryProperty()
+    {
+        var title = new PlainTextObject("Title");
+        var description = new PlainTextObject("Description");
+
+        var block = new VideoBlock("Old", "Old", "https://example.com/old.png", "https://example.com/old")
+            .WithAltText("Alt")
+            .WithAuthorName("Author")
+            .WithDescription(description)
+            .WithProviderIconUrl("https://example.com/provider.png")
+            .WithProviderName("Provider")
+            .WithTitle(title)
+            .WithTitleUrl("https://example.com/title")
+            .WithThumbnailUrl("https://example.com/thumb.png")
+            .WithVideoUrl("https://example.com/video");
+
+        Assert.Equal("Alt", block.AltText);
+        Assert.Equal("Author", block.AuthorName);
+        Assert.Same(description, block.Description);
+        Assert.Equal("https://example.com/provider.png", block.ProviderIconUrl);
+        Assert.Equal("Provider", block.ProviderName);
+        Assert.Same(title, block.Title);
+        Assert.Equal("https://example.com/title", block.TitleUrl);
+        Assert.Equal("https://example.com/thumb.png", block.ThumbnailUrl);
+        Assert.Equal("https://example.com/video", block.VideoUrl);
+    }
 }

@@ -24,4 +24,22 @@ public class DispatchActionConfigurationObjectTests
     {
         Assert.Throws<ArgumentException>(() => new DispatchActionConfigurationObject([]));
     }
+
+    [Fact]
+    public void WithTriggerActionsOn_Params_ReplacesTriggers()
+    {
+        var config = new DispatchActionConfigurationObject([TriggerActions.OnEnterPressed])
+            .WithTriggerActionsOn(TriggerActions.OnCharacterEntered);
+
+        Assert.Equal([TriggerActions.OnCharacterEntered], config.TriggerActionsOn);
+    }
+
+    [Fact]
+    public void WithTriggerActionsOn_Enumerable_ReplacesTriggers()
+    {
+        var config = new DispatchActionConfigurationObject([TriggerActions.OnEnterPressed])
+            .WithTriggerActionsOn(new List<TriggerActions> { TriggerActions.OnCharacterEntered });
+
+        Assert.Equal([TriggerActions.OnCharacterEntered], config.TriggerActionsOn);
+    }
 }

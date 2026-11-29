@@ -93,4 +93,20 @@ public class OverflowOptionObjectTests
         Assert.Equal("Description", option.Description!.Text);
         Assert.Equal("https://example.com", option.Url);
     }
+
+    [Fact]
+    public void WithMethods_SetEveryProperty()
+    {
+        var text = new PlainTextObject("Text");
+        var description = new PlainTextObject("Description");
+
+        var option = OverflowOption()
+            .WithText(text)
+            .WithDescription(description)
+            .WithUrl("https://example.com");
+
+        Assert.Same(text, option.Text);
+        Assert.Same(description, option.Description);
+        Assert.Equal("https://example.com", option.Url);
+    }
 }

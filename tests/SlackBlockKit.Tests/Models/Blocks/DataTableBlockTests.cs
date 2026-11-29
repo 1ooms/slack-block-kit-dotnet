@@ -1,4 +1,3 @@
-
 namespace SlackBlockKit.Tests.Models.Blocks;
 
 public class DataTableBlockTests
@@ -148,5 +147,33 @@ public class DataTableBlockTests
     {
         Assert.Throws<ArgumentException>(() =>
             new DataTableBlock("Builds", [[new ActionCell(new ButtonElement("Retry", "retry"))]]));
+    }
+
+    [Fact]
+    public void WithMethods_SetEveryProperty()
+    {
+        IReadOnlyList<IDataTableCell> row = [new RawTextCell("New")];
+
+        var block = new DataTableBlock("Old", [[new RawTextCell("Old")]])
+            .WithCaption("Caption")
+            .WithRows(row, null)
+            .WithPageSize(10)
+            .WithRowHeaderColumnIndex(0);
+
+        Assert.Equal("Caption", block.Caption);
+        Assert.Equal(row, Assert.Single(block.Rows));
+        Assert.Equal(10, block.PageSize);
+        Assert.Equal(0, block.RowHeaderColumnIndex);
+    }
+
+    [Fact]
+    public void WithRows_Enumerable_SkipsNulls()
+    {
+        IReadOnlyList<IDataTableCell> row = [new RawTextCell("New")];
+
+        var block = new DataTableBlock("Caption", [[new RawTextCell("Old")]])
+            .WithRows(new List<IReadOnlyList<IDataTableCell>?> { row, null });
+
+        Assert.Equal(row, Assert.Single(block.Rows));
     }
 }

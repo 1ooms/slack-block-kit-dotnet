@@ -35,4 +35,13 @@ public class ColumnSettingTests
     {
         Assert.Equal(expected, ToJson(new TableBlock.ColumnSetting(align)).GetProperty("align").GetString());
     }
+
+    [Fact]
+    public void WithMethods_SetEveryProperty()
+    {
+        var setting = new TableBlock.ColumnSetting().WithAlign(ColumnAlignment.Left).WithIsWrapped();
+
+        Assert.Equal(ColumnAlignment.Left, setting.Align);
+        Assert.True(setting.IsWrapped);
+    }
 }

@@ -62,4 +62,17 @@ public class DataVisualizationBlockTests
         Assert.Equal("Sales", block.Title);
         Assert.Equal("viz_1", block.BlockId);
     }
+
+    [Fact]
+    public void WithMethods_SetEveryProperty()
+    {
+        var chart = new PieChart([new ChartSegment("B", 2)]);
+
+        var block = new DataVisualizationBlock("Old", new PieChart([new ChartSegment("A", 1)]))
+            .WithTitle("New")
+            .WithChart(chart);
+
+        Assert.Equal("New", block.Title);
+        Assert.Same(chart, block.Chart);
+    }
 }

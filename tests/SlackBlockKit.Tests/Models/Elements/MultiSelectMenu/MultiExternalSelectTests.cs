@@ -70,4 +70,26 @@ public class MultiExternalSelectTests
     {
         Assert.Throws<ArgumentException>(() => new MultiExternalSelect(minQueryLength: -1));
     }
+
+    [Fact]
+    public void WithMethods_SetEveryProperty()
+    {
+        var option = Option("a");
+
+        var select = new MultiExternalSelect("external").WithInitialOptions(option, null).WithMinQueryLength(2);
+
+        Assert.Same(option, Assert.Single(select.InitialOptions!));
+        Assert.Equal(2, select.MinQueryLength);
+    }
+
+    [Fact]
+    public void WithInitialOptions_Enumerable_SkipsNulls()
+    {
+        var option = Option("a");
+
+        var select = new MultiExternalSelect("external")
+            .WithInitialOptions(new List<PlainTextOptionObject?> { option, null });
+
+        Assert.Same(option, Assert.Single(select.InitialOptions!));
+    }
 }

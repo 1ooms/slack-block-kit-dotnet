@@ -45,4 +45,26 @@ public class ChartDataSeriesTests
         data.Add(new ChartDataPoint("extra", 0));
         Assert.Throws<ArgumentException>(() => new ChartDataSeries("S", data));
     }
+
+    [Fact]
+    public void WithMethods_SetEveryProperty()
+    {
+        var point = new ChartDataPoint("Tue", 2);
+
+        var series = new ChartDataSeries("Old", [new ChartDataPoint("Mon", 1)]).WithName("New").WithData(point, null);
+
+        Assert.Equal("New", series.Name);
+        Assert.Same(point, Assert.Single(series.Data));
+    }
+
+    [Fact]
+    public void WithData_Enumerable_SkipsNulls()
+    {
+        var point = new ChartDataPoint("Tue", 2);
+
+        var series = new ChartDataSeries("Old", [new ChartDataPoint("Mon", 1)])
+            .WithData(new List<ChartDataPoint?> { point, null });
+
+        Assert.Same(point, Assert.Single(series.Data));
+    }
 }

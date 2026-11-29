@@ -119,4 +119,24 @@ public class TimePickerElementTests
     {
         Assert.Throws<FormatException>(() => new TimePickerElement { InitialTimeString = value });
     }
+
+    [Fact]
+    public void WithMethods_SetEveryProperty()
+    {
+        var confirm = Confirm();
+        var placeholder = new PlainTextObject("Pick a time");
+
+        var picker = new TimePickerElement("time")
+            .WithInitialTime(new TimeOnly(9, 30))
+            .WithTimezone(TimeZoneInfo.Utc)
+            .WithConfirm(confirm)
+            .WithFocusOnLoad()
+            .WithPlaceholder(placeholder);
+
+        Assert.Equal(new TimeOnly(9, 30), picker.InitialTime);
+        Assert.Equal(TimeZoneInfo.Utc, picker.Timezone);
+        Assert.Same(confirm, picker.Confirm);
+        Assert.True(picker.FocusOnLoad);
+        Assert.Same(placeholder, picker.Placeholder);
+    }
 }

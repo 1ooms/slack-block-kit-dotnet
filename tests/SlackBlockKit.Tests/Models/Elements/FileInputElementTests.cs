@@ -45,4 +45,21 @@ public class FileInputElementTests
     {
         Assert.Throws<ArgumentException>(() => new FileInputElement(maxFiles: maxFiles));
     }
+
+    [Fact]
+    public void WithMethods_SetEveryProperty()
+    {
+        var input = new FileInputElement("file").WithFiletypes("png", null, "jpg").WithMaxFiles(3);
+
+        Assert.Equal(["png", "jpg"], input.Filetypes);
+        Assert.Equal(3, input.MaxFiles);
+    }
+
+    [Fact]
+    public void WithFiletypes_Enumerable_SkipsNulls()
+    {
+        var input = new FileInputElement("file").WithFiletypes(new List<string?> { "pdf", null });
+
+        Assert.Equal(["pdf"], input.Filetypes);
+    }
 }

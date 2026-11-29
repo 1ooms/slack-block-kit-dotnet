@@ -89,4 +89,22 @@ public class WorkflowButtonElementTests
         Assert.Equal(ButtonStyle.Primary, button.Style);
         Assert.Equal("Label", button.AccessibilityLabel);
     }
+
+    [Fact]
+    public void WithMethods_SetEveryProperty()
+    {
+        var text = new PlainTextObject("Run");
+        var workflow = new WorkflowObject("https://slack.com/shortcuts/Ft0/new");
+
+        var button = new WorkflowButtonElement("Old", "run", "https://slack.com/shortcuts/Ft0/old")
+            .WithText(text)
+            .WithWorkflow(workflow)
+            .WithStyle(ButtonStyle.Primary)
+            .WithAccessibilityLabel("Run workflow");
+
+        Assert.Same(text, button.Text);
+        Assert.Same(workflow, button.Workflow);
+        Assert.Equal(ButtonStyle.Primary, button.Style);
+        Assert.Equal("Run workflow", button.AccessibilityLabel);
+    }
 }

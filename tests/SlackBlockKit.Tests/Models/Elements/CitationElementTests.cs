@@ -61,4 +61,25 @@ public class CitationElementTests
     {
         Assert.Throws<ArgumentNullException>(() => new CitationElement(Url, "Source", 0, null!));
     }
+
+    [Fact]
+    public void WithMethods_SetEveryProperty()
+    {
+        var details = new MemoryCitationDetails("M1");
+
+        var element = new CitationElement("https://example.com/old", "Old", 1, new MemoryCitationDetails("M0"))
+            .WithUrl("https://example.com/new")
+            .WithText("New")
+            .WithIndex(2)
+            .WithDetails(details)
+            .WithFromLlm()
+            .WithIsSlackUrl();
+
+        Assert.Equal("https://example.com/new", element.Url);
+        Assert.Equal("New", element.Text);
+        Assert.Equal(2, element.Index);
+        Assert.Same(details, element.Details);
+        Assert.True(element.FromLlm);
+        Assert.True(element.IsSlackUrl);
+    }
 }

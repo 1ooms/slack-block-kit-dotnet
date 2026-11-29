@@ -125,4 +125,26 @@ public class RadioButtonGroupElementTests
 
         Assert.Equal("Sure?", radios.Confirm!.Title.Text);
     }
+
+    [Fact]
+    public void WithMethods_SetEveryProperty()
+    {
+        var option = TextOption("b");
+
+        var radio = new RadioButtonGroupElement([TextOption("a")], "r").WithOptions(option, null).WithFocusOnLoad();
+
+        Assert.Same(option, Assert.Single(radio.Options));
+        Assert.True(radio.FocusOnLoad);
+    }
+
+    [Fact]
+    public void WithOptions_Enumerable_SkipsNulls()
+    {
+        var option = TextOption("b");
+
+        var radio = new RadioButtonGroupElement([TextOption("a")], "r")
+            .WithOptions(new List<TextOptionObject?> { option, null });
+
+        Assert.Same(option, Assert.Single(radio.Options));
+    }
 }

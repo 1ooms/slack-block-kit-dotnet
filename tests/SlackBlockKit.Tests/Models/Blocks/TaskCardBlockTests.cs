@@ -81,4 +81,36 @@ public class TaskCardBlockTests
     {
         Assert.Single(new TaskCardBlock("t1", "Build", TaskCardStatus.Error).WithOutput("Failed").Output!.Elements);
     }
+
+    [Fact]
+    public void WithMethods_SetEveryProperty()
+    {
+        var source = new UrlSourceElement("https://example.com", "Example");
+
+        var block = new TaskCardBlock("t1", "Build", TaskCardStatus.InProgress)
+            .WithTaskId("t2")
+            .WithTitle("Test")
+            .WithStatus(TaskCardStatus.Complete)
+            .WithSources(source, null)
+            .WithIcon(SlackIcon.Rocket)
+            .WithHideTitle();
+
+        Assert.Equal("t2", block.TaskId);
+        Assert.Equal("Test", block.Title);
+        Assert.Equal(TaskCardStatus.Complete, block.Status);
+        Assert.Same(source, Assert.Single(block.Sources!));
+        Assert.Equal(SlackIcon.Rocket, block.Icon);
+        Assert.True(block.HideTitle);
+    }
+
+    [Fact]
+    public void WithSources_Enumerable_SkipsNulls()
+    {
+        var source = new UrlSourceElement("https://example.com", "Example");
+
+        var block = new TaskCardBlock("t1", "Build", TaskCardStatus.InProgress)
+            .WithSources(new List<UrlSourceElement?> { source, null });
+
+        Assert.Same(source, Assert.Single(block.Sources!));
+    }
 }

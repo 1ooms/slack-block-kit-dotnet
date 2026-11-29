@@ -33,4 +33,14 @@ public class WebCitationDetailsTests
     {
         Assert.Throws<ArgumentNullException>(() => new WebCitationDetails(null!));
     }
+
+    [Fact]
+    public void WithMethods_SetEveryProperty()
+    {
+        var details = new WebCitationDetails("Old").WithDisplayName("Site").WithTitle("Title").WithSnippet("Snippet");
+
+        Assert.Equal("Site", details.DisplayName);
+        Assert.Equal("Title", details.Title);
+        Assert.Equal("Snippet", details.Snippet);
+    }
 }

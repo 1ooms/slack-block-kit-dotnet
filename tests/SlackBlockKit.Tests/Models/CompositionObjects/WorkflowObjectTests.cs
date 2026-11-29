@@ -59,4 +59,14 @@ public class WorkflowObjectTests
         Assert.Equal("https://example.com/trigger", workflow.Trigger.Url);
         Assert.Equal("name", Assert.Single(workflow.Trigger.CustomizableInputParameters!).Name);
     }
+
+    [Fact]
+    public void WithTrigger_SetsTrigger()
+    {
+        var trigger = new TriggerObject("https://slack.com/shortcuts/Ft0/new");
+
+        var workflow = new WorkflowObject("https://slack.com/shortcuts/Ft0/old").WithTrigger(trigger);
+
+        Assert.Same(trigger, workflow.Trigger);
+    }
 }

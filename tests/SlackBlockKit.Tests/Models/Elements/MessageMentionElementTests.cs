@@ -50,4 +50,27 @@ public class MessageMentionElementTests
         Assert.Throws<ArgumentException>(() => new MessageMentionElement("C123", "1.2", text: ""));
         Assert.Throws<ArgumentException>(() => new MessageMentionElement("C123", "1.2", url: ""));
     }
+
+    [Fact]
+    public void WithMethods_SetEveryProperty()
+    {
+        var style = new RichTextStyle(bold: true);
+
+        var element = new MessageMentionElement("C0", "1.0")
+            .WithChannelId("C1")
+            .WithMessageTs("2.0")
+            .WithAuthorId("U1")
+            .WithThreadTs("1.5")
+            .WithText("Text")
+            .WithUrl("https://example.com")
+            .WithStyle(style);
+
+        Assert.Equal("C1", element.ChannelId);
+        Assert.Equal("2.0", element.MessageTs);
+        Assert.Equal("U1", element.AuthorId);
+        Assert.Equal("1.5", element.ThreadTs);
+        Assert.Equal("Text", element.Text);
+        Assert.Equal("https://example.com", element.Url);
+        Assert.Same(style, element.Style);
+    }
 }

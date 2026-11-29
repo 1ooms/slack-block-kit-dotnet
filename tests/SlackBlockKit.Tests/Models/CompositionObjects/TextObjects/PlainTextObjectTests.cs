@@ -86,4 +86,13 @@ public class PlainTextObjectTests
         Assert.Equal("Hi", plain.Text);
         Assert.True(plain.Emoji);
     }
+
+    [Fact]
+    public void WithEmoji_SetsEmoji()
+    {
+        var text = new PlainTextObject("Text");
+
+        Assert.True(text.WithEmoji().Emoji);
+        Assert.False(text.WithEmoji(false).Emoji);
+    }
 }

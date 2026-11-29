@@ -98,4 +98,29 @@ public class HomeSurfaceTests
 
         Assert.Equal(SlackSerializer.Serialize(home), home.ToJson());
     }
+
+    [Fact]
+    public void WithMethods_SetEveryProperty()
+    {
+        var block = new DividerBlock();
+
+        var surface = new HomeSurface(new SectionBlock("Old"))
+            .WithBlocks(block, null)
+            .WithPrivateMetadata("metadata")
+            .WithExternalId("external");
+
+        Assert.Same(block, Assert.Single(surface.Blocks));
+        Assert.Equal("metadata", surface.PrivateMetadata);
+        Assert.Equal("external", surface.ExternalId);
+    }
+
+    [Fact]
+    public void WithBlocks_Enumerable_SkipsNulls()
+    {
+        var block = new DividerBlock();
+
+        var surface = new HomeSurface(new SectionBlock("Old")).WithBlocks(new List<IHomeBlock?> { block, null });
+
+        Assert.Same(block, Assert.Single(surface.Blocks));
+    }
 }

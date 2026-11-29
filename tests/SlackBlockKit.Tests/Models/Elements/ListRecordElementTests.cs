@@ -49,4 +49,25 @@ public class ListRecordElementTests
         Assert.Throws<ArgumentException>(() => new ListRecordElement("F123", text: ""));
         Assert.Throws<ArgumentException>(() => new ListRecordElement("F123", url: ""));
     }
+
+    [Fact]
+    public void WithMethods_SetEveryProperty()
+    {
+        var style = new RichTextStyle(bold: true);
+
+        var element = new ListRecordElement("F00000OLD")
+            .WithFileId("F0123ABCD")
+            .WithRecordId("R1")
+            .WithViewId("V1")
+            .WithText("Text")
+            .WithUrl("https://example.com")
+            .WithStyle(style);
+
+        Assert.Equal("F0123ABCD", element.FileId);
+        Assert.Equal("R1", element.RecordId);
+        Assert.Equal("V1", element.ViewId);
+        Assert.Equal("Text", element.Text);
+        Assert.Equal("https://example.com", element.Url);
+        Assert.Same(style, element.Style);
+    }
 }

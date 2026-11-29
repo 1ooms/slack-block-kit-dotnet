@@ -75,4 +75,16 @@ public class PlainTextOptionObjectTests
         Assert.Equal("value", option.Value);
         Assert.Equal("Description", option.Description!.Text);
     }
+
+    [Fact]
+    public void WithMethods_SetEveryProperty()
+    {
+        var text = new PlainTextObject("Text");
+        var description = new PlainTextObject("Description");
+
+        var option = Option().WithText(text).WithDescription(description);
+
+        Assert.Same(text, option.Text);
+        Assert.Same(description, option.Description);
+    }
 }

@@ -29,4 +29,13 @@ public class RawNumberCellTests
         Assert.Throws<ArgumentNullException>(() => new RawNumberCell(1, null!));
         Assert.Throws<ArgumentException>(() => new RawNumberCell(1, ""));
     }
+
+    [Fact]
+    public void WithMethods_SetEveryProperty()
+    {
+        var cell = new RawNumberCell(1, "1").WithValue(2.5).WithText("2.5");
+
+        Assert.Equal(2.5, cell.Value);
+        Assert.Equal("2.5", cell.Text);
+    }
 }

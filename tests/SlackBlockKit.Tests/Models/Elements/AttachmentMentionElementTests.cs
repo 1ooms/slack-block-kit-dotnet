@@ -65,4 +65,37 @@ public class AttachmentMentionElementTests
         Assert.Throws<ArgumentException>(() => new AttachmentMentionElement(Url) { ReferenceObjectType = "" });
         Assert.Throws<ArgumentException>(() => new AttachmentMentionElement(Url) { ProductName = "" });
     }
+
+    [Fact]
+    public void WithMethods_SetEveryProperty()
+    {
+        var style = new RichTextStyle(bold: true);
+
+        var element = new AttachmentMentionElement("https://example.com/old")
+            .WithUrl("https://example.com/new")
+            .WithText("Text")
+            .WithAppId("A1")
+            .WithEntityId("E1")
+            .WithIconUrl("https://example.com/icon.png")
+            .WithChannelId("C1")
+            .WithTs("1.0")
+            .WithFullSizePreviewEnabled()
+            .WithIconName("icon")
+            .WithReferenceObjectType("file")
+            .WithProductName("Product")
+            .WithStyle(style);
+
+        Assert.Equal("https://example.com/new", element.Url);
+        Assert.Equal("Text", element.Text);
+        Assert.Equal("A1", element.AppId);
+        Assert.Equal("E1", element.EntityId);
+        Assert.Equal("https://example.com/icon.png", element.IconUrl);
+        Assert.Equal("C1", element.ChannelId);
+        Assert.Equal("1.0", element.Ts);
+        Assert.True(element.FullSizePreviewEnabled);
+        Assert.Equal("icon", element.IconName);
+        Assert.Equal("file", element.ReferenceObjectType);
+        Assert.Equal("Product", element.ProductName);
+        Assert.Same(style, element.Style);
+    }
 }

@@ -53,4 +53,27 @@ public class WorkflowMentionElementTests
         Assert.Throws<ArgumentException>(() => new WorkflowMentionElement("Wf1", "Ft1", "Run", channelId: ""));
         Assert.Throws<ArgumentException>(() => new WorkflowMentionElement("Wf1", "Ft1", "Run", ts: ""));
     }
+
+    [Fact]
+    public void WithMethods_SetEveryProperty()
+    {
+        var style = new RichTextStyle(bold: true);
+
+        var element = new WorkflowMentionElement("Wf0", "Ft0", "Old")
+            .WithWorkflowId("Wf1")
+            .WithFunctionTriggerId("Ft1")
+            .WithText("New")
+            .WithUrl("https://example.com")
+            .WithChannelId("C1")
+            .WithTs("1.0")
+            .WithStyle(style);
+
+        Assert.Equal("Wf1", element.WorkflowId);
+        Assert.Equal("Ft1", element.FunctionTriggerId);
+        Assert.Equal("New", element.Text);
+        Assert.Equal("https://example.com", element.Url);
+        Assert.Equal("C1", element.ChannelId);
+        Assert.Equal("1.0", element.Ts);
+        Assert.Same(style, element.Style);
+    }
 }

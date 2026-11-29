@@ -75,4 +75,30 @@ public class RichTextPreformattedElementTests
     {
         Assert.Single(new RichTextPreformattedElement([]).Add(new TextElement("code")).Elements);
     }
+
+    [Fact]
+    public void WithMethods_SetEveryProperty()
+    {
+        var text = new TextElement("New");
+
+        var element = new RichTextPreformattedElement(new TextElement("Old"))
+            .WithElements(text, null)
+            .WithBorder()
+            .WithLanguage("csharp");
+
+        Assert.Same(text, Assert.Single(element.Elements));
+        Assert.True(element.Border);
+        Assert.Equal("csharp", element.Language);
+    }
+
+    [Fact]
+    public void WithElements_Enumerable_SkipsNulls()
+    {
+        var text = new TextElement("New");
+
+        var element = new RichTextPreformattedElement(new TextElement("Old"))
+            .WithElements(new List<IRichTextPreformattedSubElement?> { text, null });
+
+        Assert.Same(text, Assert.Single(element.Elements));
+    }
 }

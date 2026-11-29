@@ -68,4 +68,26 @@ public class RichTextQuoteElementTests
     {
         Assert.Single(new RichTextQuoteElement([]).Add(new UserElement("U1")).Elements);
     }
+
+    [Fact]
+    public void WithMethods_SetEveryProperty()
+    {
+        var text = new TextElement("New");
+
+        var quote = new RichTextQuoteElement(new TextElement("Old")).WithElements(text, null).WithBorder();
+
+        Assert.Same(text, Assert.Single(quote.Elements));
+        Assert.True(quote.Border);
+    }
+
+    [Fact]
+    public void WithElements_Enumerable_SkipsNulls()
+    {
+        var text = new TextElement("New");
+
+        var quote = new RichTextQuoteElement(new TextElement("Old"))
+            .WithElements(new List<IRichTextSubElement?> { text, null });
+
+        Assert.Same(text, Assert.Single(quote.Elements));
+    }
 }

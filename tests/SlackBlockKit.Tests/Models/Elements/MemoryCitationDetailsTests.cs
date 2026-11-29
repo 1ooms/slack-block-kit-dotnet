@@ -26,4 +26,10 @@ public class MemoryCitationDetailsTests
     {
         Assert.Throws<ArgumentNullException>(() => new MemoryCitationDetails(null!));
     }
+
+    [Fact]
+    public void WithMemoryId_SetsMemoryId()
+    {
+        Assert.Equal("M1", new MemoryCitationDetails("M0").WithMemoryId("M1").MemoryId);
+    }
 }

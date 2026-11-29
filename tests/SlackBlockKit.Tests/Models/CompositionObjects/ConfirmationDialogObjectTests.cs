@@ -111,4 +111,26 @@ public class ConfirmationDialogObjectTests
         Assert.Equal("No", dialog.Deny.Text);
         Assert.Equal(ConfirmationDialogStyle.Danger, dialog.Style);
     }
+
+    [Fact]
+    public void WithMethods_SetEveryProperty()
+    {
+        var title = new PlainTextObject("Title");
+        var text = new MarkdownTextObject("*Text*");
+        var confirm = new PlainTextObject("Confirm");
+        var deny = new PlainTextObject("Deny");
+
+        var dialog = Confirm()
+            .WithTitle(title)
+            .WithText(text)
+            .WithConfirm(confirm)
+            .WithDeny(deny)
+            .WithStyle(ConfirmationDialogStyle.Danger);
+
+        Assert.Same(title, dialog.Title);
+        Assert.Same(text, dialog.Text);
+        Assert.Same(confirm, dialog.Confirm);
+        Assert.Same(deny, dialog.Deny);
+        Assert.Equal(ConfirmationDialogStyle.Danger, dialog.Style);
+    }
 }

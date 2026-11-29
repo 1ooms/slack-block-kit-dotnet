@@ -36,4 +36,15 @@ public class ColorElementTests
         Assert.Throws<ArgumentNullException>(() => new ColorElement(null!));
         Assert.Throws<ArgumentException>(() => new ColorElement(""));
     }
+
+    [Fact]
+    public void WithMethods_SetEveryProperty()
+    {
+        var style = new RichTextStyle(bold: true);
+
+        var element = new ColorElement("#000000").WithValue("#FF0000").WithStyle(style);
+
+        Assert.Equal("#FF0000", element.Value);
+        Assert.Same(style, element.Style);
+    }
 }

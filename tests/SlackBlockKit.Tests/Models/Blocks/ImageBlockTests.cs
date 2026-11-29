@@ -155,4 +155,29 @@ public class ImageBlockTests
         Assert.Equal(Url, SlackSerializer.Deserialize<ImageBlock>(withUrl)!.ImageUrl);
         Assert.Equal("F0123ABCD", SlackSerializer.Deserialize<ImageBlock>(withFile)!.SlackFile!.Id);
     }
+
+    [Fact]
+    public void WithMethods_SetEveryProperty()
+    {
+        var title = new PlainTextObject("Title");
+
+        var block = new ImageBlock("Old", "https://example.com/old.png")
+            .WithAltText("Alt")
+            .WithImageUrl("https://example.com/new.png")
+            .WithTitle(title);
+
+        Assert.Equal("Alt", block.AltText);
+        Assert.Equal("https://example.com/new.png", block.ImageUrl);
+        Assert.Same(title, block.Title);
+    }
+
+    [Fact]
+    public void WithSlackFile_SetsSlackFile()
+    {
+        var file = SlackFileObject.FromId("F0123ABCD");
+
+        var block = new ImageBlock("Alt", slackFile: SlackFileObject.FromId("F00000OLD")).WithSlackFile(file);
+
+        Assert.Same(file, block.SlackFile);
+    }
 }

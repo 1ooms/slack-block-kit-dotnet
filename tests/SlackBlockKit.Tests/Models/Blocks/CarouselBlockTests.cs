@@ -1,4 +1,3 @@
-
 namespace SlackBlockKit.Tests.Models.Blocks;
 
 public class CarouselBlockTests
@@ -59,5 +58,26 @@ public class CarouselBlockTests
 
         Assert.Equal(["a", "b"], block.Elements.Select(card => card.Title!.Text));
         Assert.Equal("carousel_1", block.BlockId);
+    }
+
+    [Fact]
+    public void WithElements_Params_ReplacesElementsAndSkipsNulls()
+    {
+        var card = new CardBlock(title: new MarkdownTextObject("New"));
+
+        var block = new CarouselBlock(new CardBlock(title: new MarkdownTextObject("Old"))).WithElements(card, null);
+
+        Assert.Same(card, Assert.Single(block.Elements));
+    }
+
+    [Fact]
+    public void WithElements_Enumerable_ReplacesElementsAndSkipsNulls()
+    {
+        var card = new CardBlock(title: new MarkdownTextObject("New"));
+
+        var block = new CarouselBlock(new CardBlock(title: new MarkdownTextObject("Old")))
+            .WithElements(new List<CardBlock?> { card, null });
+
+        Assert.Same(card, Assert.Single(block.Elements));
     }
 }

@@ -76,4 +76,27 @@ public class RichTextInputElementTests
         Assert.Equal(10, minAboveMax.MinLines);
         Assert.Equal(2, minAboveMax.MaxLines);
     }
+
+    [Fact]
+    public void WithMethods_SetEveryProperty()
+    {
+        var placeholder = new PlainTextObject("Write something");
+        var initialValue = RichTextBlockOf("Hello");
+        var config = new DispatchActionConfigurationObject([TriggerActions.OnEnterPressed]);
+
+        var input = new RichTextInputElement("rich")
+            .WithPlaceholder(placeholder)
+            .WithInitialValue(initialValue)
+            .WithDispatchActionConfig(config)
+            .WithFocusOnLoad()
+            .WithMinLines(2)
+            .WithMaxLines(5);
+
+        Assert.Same(placeholder, input.Placeholder);
+        Assert.Same(initialValue, input.InitialValue);
+        Assert.Same(config, input.DispatchActionConfig);
+        Assert.True(input.FocusOnLoad);
+        Assert.Equal(2, input.MinLines);
+        Assert.Equal(5, input.MaxLines);
+    }
 }

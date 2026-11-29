@@ -69,4 +69,15 @@ public class AlertBlockTests
         Assert.Equal(AlertLevel.Warning, block.Level);
         Assert.Equal("alert_1", block.BlockId);
     }
+
+    [Fact]
+    public void WithMethods_SetEveryProperty()
+    {
+        var text = new PlainTextObject("Plain");
+
+        var block = new AlertBlock("Alert").WithText(text).WithLevel(AlertLevel.Warning);
+
+        Assert.Same(text, block.Text);
+        Assert.Equal(AlertLevel.Warning, block.Level);
+    }
 }

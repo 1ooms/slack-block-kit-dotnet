@@ -71,4 +71,19 @@ public class IconButtonElementTests
             (button.Confirm!.Title.Text, button.Confirm.Confirm.Text, button.Confirm.Style!.Value));
         Assert.Equal(["U1", "U2"], button.VisibleToUserIds!);
     }
+
+    [Fact]
+    public void WithTextValueAndAccessibilityLabel_SetProperties()
+    {
+        var text = new PlainTextObject("Remove");
+
+        var button = new IconButtonElement(IconButtonIcon.Trash, new PlainTextObject("Delete"))
+            .WithText(text)
+            .WithValue("value")
+            .WithAccessibilityLabel("Remove item");
+
+        Assert.Same(text, button.Text);
+        Assert.Equal("value", button.Value);
+        Assert.Equal("Remove item", button.AccessibilityLabel);
+    }
 }

@@ -56,4 +56,27 @@ public class OptionGroupObjectTests
         Assert.Equal("Label", group.Label.Text);
         Assert.Equal(["a", "b"], group.Options.Select(option => option.Value));
     }
+
+    [Fact]
+    public void WithMethods_SetEveryProperty()
+    {
+        var label = new PlainTextObject("Label");
+        var option = Option("b");
+
+        var group = new OptionGroupObject("Old", [Option("a")]).WithLabel(label).WithOptions(option, null);
+
+        Assert.Same(label, group.Label);
+        Assert.Same(option, Assert.Single(group.Options));
+    }
+
+    [Fact]
+    public void WithOptions_Enumerable_SkipsNulls()
+    {
+        var option = Option("b");
+
+        var group = new OptionGroupObject("Label", [Option("a")])
+            .WithOptions(new List<PlainTextOptionObject?> { option, null });
+
+        Assert.Same(option, Assert.Single(group.Options));
+    }
 }

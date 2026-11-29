@@ -45,4 +45,13 @@ public class ChartSegmentTests
         Assert.Throws<ArgumentException>(() =>
             SlackSerializer.Deserialize<ChartSegment>("""{"label":"Apples","value":-1}"""));
     }
+
+    [Fact]
+    public void WithMethods_SetEveryProperty()
+    {
+        var segment = new ChartSegment("A", 1).WithLabel("B").WithValue(2);
+
+        Assert.Equal("B", segment.Label);
+        Assert.Equal(2, segment.Value);
+    }
 }

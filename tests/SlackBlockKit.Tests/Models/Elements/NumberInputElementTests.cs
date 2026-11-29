@@ -164,4 +164,28 @@ public class NumberInputElementTests
         Assert.Equal("1", element.MinValue);
         Assert.Equal("3", element.MaxValue);
     }
+
+    [Fact]
+    public void WithMethods_SetEveryProperty()
+    {
+        var config = new DispatchActionConfigurationObject([TriggerActions.OnEnterPressed]);
+        var placeholder = new PlainTextObject("Amount");
+
+        var input = new NumberInputElement(actionId: "number")
+            .WithIsDecimalAllowed(true)
+            .WithInitialValue("2.5")
+            .WithMinValue("1.5")
+            .WithMaxValue("10")
+            .WithPlaceholder(placeholder)
+            .WithDispatchActionConfig(config)
+            .WithFocusOnLoad();
+
+        Assert.True(input.IsDecimalAllowed);
+        Assert.Equal("2.5", input.InitialValue);
+        Assert.Equal("1.5", input.MinValue);
+        Assert.Equal("10", input.MaxValue);
+        Assert.Same(placeholder, input.Placeholder);
+        Assert.Same(config, input.DispatchActionConfig);
+        Assert.True(input.FocusOnLoad);
+    }
 }

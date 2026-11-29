@@ -165,4 +165,15 @@ public class StaticSelectTests
         Assert.Throws<InvalidOperationException>(() =>
             new StaticSelect("a", [Option("a")]).WithInitialOption("missing"));
     }
+
+    [Fact]
+    public void WithOptionGroups_ReplacesGroupsAndSkipsNulls()
+    {
+        var group = new OptionGroupObject("New", [Option("b")]);
+        var select = new StaticSelect("static", optionGroups: [new OptionGroupObject("Old", [Option("a")])]);
+
+        Assert.Same(group, Assert.Single(select.WithOptionGroups(group, null).OptionGroups!));
+        Assert.Same(group,
+            Assert.Single(select.WithOptionGroups(new List<OptionGroupObject?> { group, null }).OptionGroups!));
+    }
 }

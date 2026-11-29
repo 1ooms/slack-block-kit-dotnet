@@ -61,4 +61,25 @@ public class DateElementTests
         Assert.Equal(DateFormat.Time, element.Format);
         Assert.Equal("f", element.Fallback);
     }
+
+    [Fact]
+    public void WithMethods_SetEveryProperty()
+    {
+        var style = new RichTextStyle(bold: true);
+
+        var element = new DateElement(0, "{date_short}")
+            .WithTimestamp(1700000000)
+            .WithFormat("{date_long}")
+            .WithTimezone("Europe/Amsterdam")
+            .WithUrl("https://example.com")
+            .WithFallback("Fallback")
+            .WithStyle(style);
+
+        Assert.Equal(1700000000, element.Timestamp);
+        Assert.Equal("{date_long}", element.Format);
+        Assert.Equal("Europe/Amsterdam", element.Timezone);
+        Assert.Equal("https://example.com", element.Url);
+        Assert.Equal("Fallback", element.Fallback);
+        Assert.Same(style, element.Style);
+    }
 }

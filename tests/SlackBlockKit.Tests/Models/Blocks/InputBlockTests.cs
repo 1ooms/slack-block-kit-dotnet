@@ -1,4 +1,3 @@
-
 namespace SlackBlockKit.Tests.Models.Blocks;
 
 public class InputBlockTests
@@ -68,9 +67,11 @@ public class InputBlockTests
         var types = elements.Select(e => ToJson(new InputBlock("Label", e)).GetProperty("element")
             .GetProperty("type").GetString());
 
-        Assert.Equal(["checkboxes", "datepicker", "datetimepicker", "email_text_input", "file_input",
+        Assert.Equal([
+            "checkboxes", "datepicker", "datetimepicker", "email_text_input", "file_input",
             "number_input", "plain_text_input", "radio_buttons", "rich_text_input", "timepicker", "url_text_input",
-            "static_select", "multi_users_select"], types);
+            "static_select", "multi_users_select"
+        ], types);
     }
 
     [Fact]
@@ -105,6 +106,27 @@ public class InputBlockTests
         Assert.Equal("input_1", block.BlockId);
         Assert.True(block.DispatchAction);
         Assert.Equal("Hint", block.Hint!.Text);
+        Assert.True(block.Optional);
+    }
+
+    [Fact]
+    public void WithMethods_SetEveryProperty()
+    {
+        var label = new PlainTextObject("Label");
+        var element = new EmailInputElement("email");
+        var hint = new PlainTextObject("Hint");
+
+        var block = new InputBlock("Old", new PlainTextInputElement())
+            .WithLabel(label)
+            .WithElement(element)
+            .WithDispatchAction()
+            .WithHint(hint)
+            .WithOptional();
+
+        Assert.Same(label, block.Label);
+        Assert.Same(element, block.Element);
+        Assert.True(block.DispatchAction);
+        Assert.Same(hint, block.Hint);
         Assert.True(block.Optional);
     }
 }

@@ -62,4 +62,27 @@ public class LinkElementTests
         Assert.Equal("Example", element.Text);
         Assert.True(element.Unsafe);
     }
+
+    [Fact]
+    public void WithMethods_SetEveryProperty()
+    {
+        var style = new RichTextStyle(bold: true);
+
+        var element = new LinkElement("https://example.com/old")
+            .WithUrl("https://example.com/new")
+            .WithText("Text")
+            .WithUnsafe(true)
+            .WithFromLlm()
+            .WithIsSlackUrl()
+            .WithTruncated()
+            .WithStyle(style);
+
+        Assert.Equal("https://example.com/new", element.Url);
+        Assert.Equal("Text", element.Text);
+        Assert.True(element.Unsafe);
+        Assert.True(element.FromLlm);
+        Assert.True(element.IsSlackUrl);
+        Assert.True(element.Truncated);
+        Assert.Same(style, element.Style);
+    }
 }

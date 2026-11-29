@@ -29,4 +29,13 @@ public class MessageCitationDetailsTests
         Assert.Throws<ArgumentNullException>(() => new MessageCitationDetails(null!, "123.456"));
         Assert.Throws<ArgumentNullException>(() => new MessageCitationDetails("C123", null!));
     }
+
+    [Fact]
+    public void WithMethods_SetEveryProperty()
+    {
+        var details = new MessageCitationDetails("C0", "1.0").WithChannel("C1").WithMessageTs("2.0");
+
+        Assert.Equal("C1", details.Channel);
+        Assert.Equal("2.0", details.MessageTs);
+    }
 }

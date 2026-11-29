@@ -104,4 +104,12 @@ public class SlackFileObjectTests
     {
         Assert.Throws<ArgumentException>(() => new SlackFileObject(id));
     }
+
+    [Fact]
+    public void WithMethods_SetEveryProperty()
+    {
+        Assert.Equal("F0123ABCD", SlackFileObject.FromId("F00000OLD").WithId("F0123ABCD").Id);
+        Assert.Equal("https://example.com/new.png",
+            SlackFileObject.FromUrl("https://example.com/old.png").WithUrl("https://example.com/new.png").Url);
+    }
 }

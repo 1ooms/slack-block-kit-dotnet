@@ -42,4 +42,19 @@ public class FeedbackButtonsElementTests
         Assert.Throws<ArgumentNullException>(() => new FeedbackButtonsElement(null!, button));
         Assert.Throws<ArgumentNullException>(() => new FeedbackButtonsElement(button, null!));
     }
+
+    [Fact]
+    public void WithMethods_SetEveryProperty()
+    {
+        var positive = new FeedbackButtonObject("Good", "good");
+        var negative = new FeedbackButtonObject("Bad", "bad");
+
+        var element = new FeedbackButtonsElement(new FeedbackButtonObject("Yes", "yes"),
+                new FeedbackButtonObject("No", "no"))
+            .WithPositiveButton(positive)
+            .WithNegativeButton(negative);
+
+        Assert.Same(positive, element.PositiveButton);
+        Assert.Same(negative, element.NegativeButton);
+    }
 }
