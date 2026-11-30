@@ -214,8 +214,54 @@ public class ModalSurfaceTests
         Assert.Throws<ArgumentException>(() => new ModalSurface("Title", [section, actions]));
     }
 
+    [Fact]
+    public void Blocks_ThrowsWhenLayoutHoldsBlockModalsDontSupport()
+    {
+        Assert.NotNull(new ModalSurface("Title", [Layout(new DividerBlock(), new AlertBlock("Careful"))]));
+
+        var table = new TableBlock([[new RawTextCell("a")]]);
+        var exception = Assert.Throws<ArgumentException>(() => new ModalSurface("Title", [Layout(table)]));
+        Assert.Equal("Blocks", exception.ParamName);
+        Assert.Contains("table block inside a layout block", exception.Message);
+    }
+
+    [Fact]
+    public void Blocks_ThrowsWhenLayoutFallbackHoldsBlockModalsDontSupport()
+    {
+        var table = new TableBlock([[new RawTextCell("a")]]);
+
+        Assert.NotNull(new ModalSurface("Title", [Layout(new DividerBlock()).WithFallback(new DividerBlock())]));
+        Assert.Throws<ArgumentException>(() =>
+            new ModalSurface("Title", [Layout(new DividerBlock()).WithFallback(table)]));
+    }
+
+    [Fact]
+    public void Blocks_ThrowsWhenInputBlockInsideLayoutHasNoSubmit()
+    {
+        Assert.NotNull(new ModalSurface("Title", [Layout(Input("a"))], "Submit"));
+        Assert.Throws<ArgumentException>(() => new ModalSurface("Title", [Layout(Input("a"))]));
+    }
+
+    [Fact]
+    public void WithSubmit_ThrowsWhenRemovingSubmitFromModalWithInputBlockInsideLayout()
+    {
+        var modal = new ModalSurface("Title", [Layout(Input("a"))], "Submit");
+
+        Assert.Throws<ArgumentException>(() => modal.WithSubmit((PlainTextObject?)null));
+    }
+
+    [Fact]
+    public void Blocks_CountsFocusOnLoadInsideLayouts()
+    {
+        Assert.Throws<ArgumentException>(() =>
+            new ModalSurface("Title", [Input("a", focus: true), Layout(Input("b", focus: true))], "Submit"));
+    }
+
     private static InputBlock Input(string actionId, bool focus = false) =>
         new("Label", new PlainTextInputElement(actionId).WithFocusOnLoad(focus ? true : null));
+
+    private static LayoutBlock Layout(params ILayoutChildBlock[] blocks) =>
+        new("Label", [new LayoutRow(blocks.Select(block => new LayoutItem(block)).ToList())]);
 
     [Fact]
     public void WithMethods_SetEveryProperty()

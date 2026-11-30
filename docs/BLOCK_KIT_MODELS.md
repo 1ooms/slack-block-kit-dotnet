@@ -31,6 +31,7 @@ compile-time.
 | [`header`](https://docs.slack.dev/reference/block-kit/blocks/header-block)                         | [`HeaderBlock`](../src/SlackBlockKit/Models/Blocks/HeaderBlock.cs)                       |   ✓    |  ✓   |    ✓    |
 | [`image`](https://docs.slack.dev/reference/block-kit/blocks/image-block)                           | [`ImageBlock`](../src/SlackBlockKit/Models/Blocks/ImageBlock.cs)                         |   ✓    |  ✓   |    ✓    |
 | [`input`](https://docs.slack.dev/reference/block-kit/blocks/input-block)                           | [`InputBlock`](../src/SlackBlockKit/Models/Blocks/InputBlock.cs)                         |   ✓    |  ✓   |    ✓    |
+| [`layout`](https://docs.slack.dev/reference/block-kit/blocks/layout-block)                         | [`LayoutBlock`](../src/SlackBlockKit/Models/Blocks/LayoutBlock.cs)                       |   ✓    |  ✓   |    ✓    |
 | [`markdown`](https://docs.slack.dev/reference/block-kit/blocks/markdown-block)                     | [`MarkdownBlock`](../src/SlackBlockKit/Models/Blocks/MarkdownBlock.cs)                   |   ✓    |       |          |
 | [`plan`](https://docs.slack.dev/reference/block-kit/blocks/plan-block)                             | [`PlanBlock`](../src/SlackBlockKit/Models/Blocks/PlanBlock.cs)                           |   ✓    |       |          |
 | [`rich_text`](https://docs.slack.dev/reference/block-kit/blocks/rich-text-block)                   | [`RichTextBlock`](../src/SlackBlockKit/Models/Blocks/RichTextBlock.cs)                   |   ✓    |  ✓   |    ✓    |
@@ -50,6 +51,10 @@ Some blocks use block-specific types inside them:
   [`AreaChart`](../src/SlackBlockKit/Models/Blocks/Charts/AreaChart.cs),
   [`LineChart`](../src/SlackBlockKit/Models/Blocks/Charts/LineChart.cs)) and data types (`ChartSegment`,
   `ChartDataSeries`, `ChartDataPoint`, `ChartAxisConfig`).
+- The `layout` block holds rows ([`LayoutRow`](../src/SlackBlockKit/Models/Blocks/Layout/LayoutRow.cs)) of items
+  ([`LayoutItem`](../src/SlackBlockKit/Models/Blocks/Layout/LayoutItem.cs)), each wrapping one block. Only blocks that
+  implement `ILayoutChildBlock` fit in an item, and only blocks that implement `ILayoutFallbackBlock` fit in its
+  fallback.
 
 ## Block elements
 

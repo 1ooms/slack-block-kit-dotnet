@@ -64,6 +64,39 @@ public class BlocksTests
     }
 
     [Fact]
+    public void Layout_SetsLabelAndRowsAndSkipsNulls()
+    {
+        var layout = Blocks.Layout("Summary", Blocks.LayoutRow(Blocks.Section("A")), null);
+
+        Assert.Equal("Summary", layout.Label);
+        Assert.Single(layout.Rows);
+        Assert.Throws<ArgumentException>(() => Blocks.Layout("Empty"));
+    }
+
+    [Fact]
+    public void LayoutRow_WrapsBlocksInDefaultItemsAndSkipsNulls()
+    {
+        var row = Blocks.LayoutRow(Blocks.Section("A"), null, Blocks.Divider());
+
+        Assert.Equal(2, row.Items.Count);
+        Assert.IsType<SectionBlock>(row.Items[0].Block);
+        Assert.Null(row.Items[0].Width);
+        Assert.Null(row.Items[0].HorizontalAlignment);
+    }
+
+    [Fact]
+    public void LayoutRow_CollectsItemsAndSkipsNulls()
+    {
+        var item = Blocks.LayoutItem(Blocks.Divider(), LayoutItemWidth.Narrow, LayoutHorizontalAlignment.End);
+
+        var row = Blocks.LayoutRow(item, null);
+
+        Assert.Same(item, Assert.Single(row.Items));
+        Assert.Equal(LayoutItemWidth.Narrow, item.Width);
+        Assert.Equal(LayoutHorizontalAlignment.End, item.HorizontalAlignment);
+    }
+
+    [Fact]
     public void Context_CollectsElementsAndSkipsNulls()
     {
         var context = Blocks.Context(CompositionObjects.MarkdownText("Deployed"), null,

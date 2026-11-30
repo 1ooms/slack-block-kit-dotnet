@@ -51,7 +51,7 @@ public record MessageSurface
     /// <see href="https://docs.slack.dev/reference/block-kit/blocks/data-visualization-block">Data visualization block</see>.
     /// </item>
     /// <item>
-    /// At most 10,000 characters across the cells of all table blocks, including tables inside containers. Source:
+    /// At most 10,000 characters across the cells of all table blocks, including tables inside containers and layouts. Source:
     /// <see href="https://docs.slack.dev/reference/block-kit/blocks/table-block">Table block</see>.
     /// </item>
     /// <item>
@@ -62,6 +62,10 @@ public record MessageSurface
     /// <item>
     /// At most 12,000 characters across all markdown blocks. Source:
     /// <see href="https://docs.slack.dev/reference/block-kit/blocks/markdown-block">Markdown block</see>.
+    /// </item>
+    /// <item>
+    /// Blocks inside a layout, and in its fallback, must also be allowed in messages. Source:
+    /// <see href="https://docs.slack.dev/reference/block-kit/blocks/layout-block">Layout block</see>.
     /// </item>
     /// <item>
     /// Top-level <c>block_id</c>s must be unique. Source: the <c>block_id</c> field on every block page, e.g.
@@ -81,6 +85,7 @@ public record MessageSurface
             {
                 var blocks = value.OfType<Block>().ToList();
                 ThrowIfDuplicateBlockIds(blocks, nameof(Blocks));
+                ThrowIfChildBlocksNotAllowed<IMessageBlock>(blocks, "messages", nameof(Blocks));
                 ThrowIfExceedsCountOf<DataVisualizationBlock>(blocks, MaxDataVisualizationBlocks, "data visualization",
                     nameof(Blocks));
                 ThrowIfTableCellsExceedLength(blocks, MaxTableCharacters, nameof(Blocks));

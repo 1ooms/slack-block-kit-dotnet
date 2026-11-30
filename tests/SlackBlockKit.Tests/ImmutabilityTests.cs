@@ -99,6 +99,8 @@ public class ImmutabilityTests
         new CarouselBlock([new CardBlock(title: new PlainTextObject("Card"))]),
         new ContainerBlock([new SectionBlock("Child")], new PlainTextObject("Title")),
         new ContextBlock([new PlainTextObject("Text")]),
+        new LayoutBlock("Label", [new LayoutRow([new LayoutItem(new DividerBlock())])],
+            fallback: [new DividerBlock()]),
         new ContextActionsBlock([
             new IconButtonElement(IconButtonIcon.Trash, new PlainTextObject("Delete"), visibleToUserIds: ["U1"])
         ]),

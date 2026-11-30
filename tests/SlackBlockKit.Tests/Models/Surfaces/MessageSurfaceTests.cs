@@ -207,6 +207,38 @@ public class MessageSurfaceTests
             new MessageSurface(new MarkdownBlock(Chars(6000)), new MarkdownBlock(Chars(6001))));
     }
 
+    [Fact]
+    public void Blocks_ThrowsWhenLayoutHoldsBlockMessagesDontSupport()
+    {
+        Assert.NotNull(new MessageSurface(Layout(new SectionBlock("Text"), new FileBlock("ext_1"))));
+
+        var exception = Assert.Throws<ArgumentException>(() => new MessageSurface(Layout(new AlertBlock("Careful"))));
+        Assert.Equal("Blocks", exception.ParamName);
+        Assert.Contains("alert block inside a layout block", exception.Message);
+    }
+
+    [Fact]
+    public void Blocks_CountsDataVisualizationBlocksInsideLayouts()
+    {
+        Assert.NotNull(new MessageSurface(Chart(), Layout(Chart())));
+        Assert.Throws<ArgumentException>(() => new MessageSurface(Chart(), Chart(), Layout(Chart())));
+    }
+
+    [Fact]
+    public void Blocks_CountsTableCellsInsideLayouts()
+    {
+        Assert.NotNull(new MessageSurface(Table(5000), Layout(Table(5000))));
+        Assert.Throws<ArgumentException>(() => new MessageSurface(Table(5000), Layout(Table(5001))));
+    }
+
+    [Fact]
+    public void Blocks_DoesNotCountLayoutFallbackTowardsCharacterLimits()
+    {
+        var layout = Layout(new DividerBlock()).WithFallback(Table(5001));
+
+        Assert.NotNull(new MessageSurface(Table(5000), layout));
+    }
+
     private static DataVisualizationBlock Chart() => new("Sales", new PieChart([new ChartSegment("A", 1)]));
 
     private static TableBlock Table(int characters) => new([[new RawTextCell(Chars(characters))]]);
@@ -215,4 +247,7 @@ public class MessageSurfaceTests
 
     private static ContainerBlock Container(params IContainerChildBlock[] children) =>
         new(children, new PlainTextObject("Title"));
+
+    private static LayoutBlock Layout(params ILayoutChildBlock[] blocks) =>
+        new("Label", [new LayoutRow(blocks.Select(block => new LayoutItem(block)).ToList())]);
 }

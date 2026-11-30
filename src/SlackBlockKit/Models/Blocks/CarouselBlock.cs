@@ -6,7 +6,7 @@ namespace SlackBlockKit.Models.Blocks;
 /// Represents a carousel block (<c>type: "carousel"</c>) that enables a horizontally scrollable sequence of card blocks.
 /// </summary>
 /// <seealso href="https://docs.slack.dev/reference/block-kit/blocks/carousel-block">Slack Carousel Block Documentation</seealso>
-public record CarouselBlock : Block, IMessageBlock, IHomeBlock
+public record CarouselBlock : Block, IMessageBlock, IHomeBlock, ILayoutChildBlock
 {
     private const int MaxCards = 10;
 

@@ -88,6 +88,11 @@ public static class Blocks
         return new InputBlock(label, element);
     }
 
+    public static LayoutBlock Layout(string label, params LayoutRow?[] rows)
+    {
+        return new LayoutBlock(label, rows.WhereNotNull());
+    }
+
     public static MarkdownBlock Markdown(string text)
     {
         return new MarkdownBlock(text);
@@ -126,6 +131,24 @@ public static class Blocks
     public static VideoBlock Video(string altText, string title, string thumbnailUrl, string videoUrl)
     {
         return new VideoBlock(altText, title, thumbnailUrl, videoUrl);
+    }
+
+    // Layout rows and items
+
+    public static LayoutRow LayoutRow(params LayoutItem?[] items)
+    {
+        return new LayoutRow(items.WhereNotNull());
+    }
+
+    public static LayoutRow LayoutRow(params ILayoutChildBlock?[] blocks)
+    {
+        return new LayoutRow(blocks.WhereNotNull().Select(block => new LayoutItem(block)).ToList());
+    }
+
+    public static LayoutItem LayoutItem(ILayoutChildBlock block, LayoutItemWidth? width = null,
+        LayoutHorizontalAlignment? horizontalAlignment = null)
+    {
+        return new LayoutItem(block, width, horizontalAlignment);
     }
 
     // Cells

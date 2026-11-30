@@ -21,6 +21,7 @@ public class ContainerBlockTests
         { typeof(HeaderBlock), true },
         { typeof(ImageBlock), true },
         { typeof(InputBlock), true },
+        { typeof(LayoutBlock), true },
         { typeof(MarkdownBlock), false },
         { typeof(PlanBlock), false },
         { typeof(RichTextBlock), true },
@@ -191,6 +192,25 @@ public class ContainerBlockTests
 
         Assert.IsType<SectionBlock>(block.ChildBlocks[0]);
         Assert.IsType<DividerBlock>(block.ChildBlocks[1]);
+    }
+
+    [Fact]
+    public void ChildBlocks_AllowsLayoutInsideContainer()
+    {
+        var layout = new LayoutBlock("Layout", [new LayoutRow(new LayoutItem(RichTextBlockOf()))]);
+
+        Assert.IsType<LayoutBlock>(Assert.Single(new ContainerBlock([layout], new PlainTextObject("T")).ChildBlocks));
+    }
+
+    [Fact]
+    public void ChildBlocks_ThrowsWhenLayoutHoldsAnotherContainer()
+    {
+        var inner = new ContainerBlock(Children(), new PlainTextObject("Inner"));
+        var layout = new LayoutBlock("Layout", [new LayoutRow(new LayoutItem(inner))]);
+
+        var exception = Assert.Throws<ArgumentException>(() =>
+            new ContainerBlock([layout], new PlainTextObject("Outer")));
+        Assert.Equal("ChildBlocks", exception.ParamName);
     }
 
     [Fact]

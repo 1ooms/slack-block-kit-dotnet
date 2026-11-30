@@ -8,7 +8,7 @@ namespace SlackBlockKit.Models.Blocks;
 /// Represents a container block (<c>type: "container"</c>) that groups other blocks with optional collapsible controls and header styling.
 /// </summary>
 /// <seealso href="https://docs.slack.dev/reference/block-kit/blocks/container-block">Slack Container Block Documentation</seealso>
-public record ContainerBlock : Block, IMessageBlock, IHomeBlock
+public record ContainerBlock : Block, IMessageBlock, IHomeBlock, ILayoutChildBlock
 {
     private const int MaxTitleLength = 150;
     private const int MaxSubtitleLength = 150;
@@ -83,11 +83,25 @@ public record ContainerBlock : Block, IMessageBlock, IHomeBlock
         init => field = ThrowIfExceedsLength(value, MaxSubtitleLength);
     }
 
+    /// <remarks>
+    /// A layout here can't hold another container, because Slack allows layouts and containers to nest at most two
+    /// levels deep.
+    /// </remarks>
     [JsonPropertyName("child_blocks")]
     public IReadOnlyList<IContainerChildBlock> ChildBlocks
     {
         get;
-        init => field = ThrowIfNullOrEmptyOrExceedsCount(Freeze(value), MaxChildBlocks);
+        init
+        {
+            value = ThrowIfNullOrEmptyOrExceedsCount(Freeze(value), MaxChildBlocks);
+            if (value.OfType<LayoutBlock>().SelectMany(layout => layout.Rows).SelectMany(row => row.Items)
+                .Any(item => item.Block is ContainerBlock))
+                throw new ArgumentException(
+                    $"{nameof(ChildBlocks)} cannot contain a layout block that holds a container, because layouts and containers can only be nested two levels deep.",
+                    nameof(ChildBlocks));
+
+            field = value;
+        }
     }
 
     [JsonPropertyName("width")]

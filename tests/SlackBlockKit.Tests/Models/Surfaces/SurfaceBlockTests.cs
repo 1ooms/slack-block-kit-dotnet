@@ -23,6 +23,7 @@ public class SurfaceBlockTests
         { typeof(HeaderBlock), true, true, true },
         { typeof(ImageBlock), true, true, true },
         { typeof(InputBlock), true, true, true },
+        { typeof(LayoutBlock), true, true, true },
         { typeof(MarkdownBlock), true, false, false },
         { typeof(PlanBlock), true, false, false },
         { typeof(RichTextBlock), true, true, true },

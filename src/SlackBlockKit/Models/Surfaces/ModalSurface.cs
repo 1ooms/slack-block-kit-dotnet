@@ -103,8 +103,12 @@ public record ModalSurface
     /// <see href="https://docs.slack.dev/reference/block-kit/blocks/input-block">Input block</see>.
     /// </item>
     /// <item>
-    /// Only one element may set <c>focus_on_load</c> to <c>true</c>. Source: the <c>focus_on_load</c> field on every
-    /// input element page, e.g.
+    /// Blocks inside a layout, and in its fallback, must also be allowed in modals. Source:
+    /// <see href="https://docs.slack.dev/reference/block-kit/blocks/layout-block">Layout block</see>.
+    /// </item>
+    /// <item>
+    /// Only one element may set <c>focus_on_load</c> to <c>true</c>. Source: the
+    /// <c>focus_on_load</c> field on every input element page, e.g.
     /// <see href="https://docs.slack.dev/reference/block-kit/block-elements/plain-text-input-element">Plain-text input element</see>.
     /// </item>
     /// <item>
@@ -122,9 +126,10 @@ public record ModalSurface
             value = ThrowIfNullOrExceedsCount(Freeze(value), MaxBlocks);
             var blocks = value.OfType<Block>().ToList();
             ThrowIfDuplicateBlockIds(blocks, nameof(Blocks));
+            ThrowIfChildBlocksNotAllowed<IModalBlock>(blocks, "modals", nameof(Blocks));
             ThrowIfMultipleFocusOnLoad(blocks, nameof(Blocks));
 
-            if (Submit == null && blocks.OfType<InputBlock>().Any())
+            if (Submit == null && ContainsBlock<InputBlock>(blocks))
                 throw new ArgumentException(
                     $"{nameof(Blocks)} cannot contain an input block while {nameof(Submit)} is null. Set {nameof(Submit)} before adding input blocks.",
                     nameof(Blocks));
@@ -144,7 +149,7 @@ public record ModalSurface
         get;
         init
         {
-            if (value == null && Blocks?.OfType<InputBlock>().Any() == true)
+            if (value == null && Blocks != null && ContainsBlock<InputBlock>(Blocks.OfType<Block>()))
                 throw new ArgumentException(
                     $"{nameof(Submit)} is required when {nameof(Blocks)} contains an input block.", nameof(Submit));
 

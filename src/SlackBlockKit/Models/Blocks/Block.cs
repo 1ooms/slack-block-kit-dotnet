@@ -22,6 +22,7 @@ namespace SlackBlockKit.Models.Blocks;
 [JsonDerivedType(typeof(HeaderBlock), "header")]
 [JsonDerivedType(typeof(ImageBlock), "image")]
 [JsonDerivedType(typeof(InputBlock), "input")]
+[JsonDerivedType(typeof(LayoutBlock), "layout")]
 [JsonDerivedType(typeof(MarkdownBlock), "markdown")]
 [JsonDerivedType(typeof(PlanBlock), "plan")]
 [JsonDerivedType(typeof(RichTextBlock), "rich_text")]

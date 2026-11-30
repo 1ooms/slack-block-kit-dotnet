@@ -8,7 +8,7 @@ namespace SlackBlockKit.Models.Blocks;
 /// </summary>
 /// <seealso href="https://docs.slack.dev/reference/block-kit/blocks/rich-text-block">Slack Rich Text Block Documentation</seealso>
 public record RichTextBlock : Block, IMessageBlock, IModalBlock, IHomeBlock, ITableCell, IDataTableCell,
-    IContainerChildBlock
+    IContainerChildBlock, ILayoutChildBlock, ILayoutFallbackBlock
 {
     public RichTextBlock(IReadOnlyList<RichTextElement> elements, string? blockId = null)
     {

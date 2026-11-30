@@ -7,7 +7,8 @@ namespace SlackBlockKit.Models.Blocks;
 /// Represents a video block (<c>type: "video"</c>) that displays an embedded video player.
 /// </summary>
 /// <seealso href="https://docs.slack.dev/reference/block-kit/blocks/video-block">Slack Video Block Documentation</seealso>
-public record VideoBlock : Block, IMessageBlock, IModalBlock, IHomeBlock, IContainerChildBlock
+public record VideoBlock : Block, IMessageBlock, IModalBlock, IHomeBlock,
+    IContainerChildBlock, ILayoutChildBlock, ILayoutFallbackBlock
 {
     private const int MaxAuthorNameLength = 50;
     private const int MaxDescriptionLength = 200;

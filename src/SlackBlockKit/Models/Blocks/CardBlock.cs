@@ -8,7 +8,7 @@ namespace SlackBlockKit.Models.Blocks;
 /// Represents a card block (<c>type: "card"</c>) that provides a structured, hierarchical layout for information with titles, images, and actions.
 /// </summary>
 /// <seealso href="https://docs.slack.dev/reference/block-kit/blocks/card-block">Slack Card Block Documentation</seealso>
-public record CardBlock : Block, IMessageBlock, IModalBlock, IHomeBlock
+public record CardBlock : Block, IMessageBlock, IModalBlock, IHomeBlock, ILayoutChildBlock
 {
     private const int MaxTitleLength = 150;
     private const int MaxSubtitleLength = 150;

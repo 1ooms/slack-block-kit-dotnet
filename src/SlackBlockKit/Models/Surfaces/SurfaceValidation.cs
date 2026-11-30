@@ -24,7 +24,8 @@ internal static class SurfaceValidation
     }
 
     /// <summary>
-    /// Throws if more than <paramref name="maxCount"/> top-level blocks are of type <typeparamref name="TBlock"/>.
+    /// Throws if more than <paramref name="maxCount"/> blocks, including blocks nested in containers and layouts, are
+    /// of type <typeparamref name="TBlock"/>.
     /// </summary>
     public static void ThrowIfExceedsCountOf<TBlock>(
         IEnumerable<Block> blocks,
@@ -32,31 +33,40 @@ internal static class SurfaceValidation
         string blockName,
         string propertyName) where TBlock : Block
     {
-        if (blocks.OfType<TBlock>().Count() > maxCount)
+        if (AllBlocks(blocks).OfType<TBlock>().Count() > maxCount)
             throw new ArgumentException($"{propertyName} cannot contain more than {maxCount} {blockName} blocks.",
                 propertyName);
     }
 
     /// <summary>
-    /// Throws if a container's child block isn't allowed on the surface, i.e. doesn't implement
-    /// <typeparamref name="TSurfaceBlock"/>.
+    /// Throws if a block nested in a container or layout, or in a layout's fallback, isn't allowed on the surface,
+    /// i.e. doesn't implement <typeparamref name="TSurfaceBlock"/>.
     /// </summary>
     public static void ThrowIfChildBlocksNotAllowed<TSurfaceBlock>(
         IEnumerable<Block> blocks,
         string surfaceName,
         string propertyName)
     {
-        foreach (var child in blocks.SelectMany(ChildBlocks))
+        foreach (var (parent, child) in NestedBlocks(blocks))
         {
             if (child is not TSurfaceBlock)
                 throw new ArgumentException(
-                    $"{propertyName} cannot contain a {child.Type} block inside a container, because {surfaceName} don't support {child.Type} blocks.",
+                    $"{propertyName} cannot contain a {child.Type} block inside a {parent.Type} block, because {surfaceName} don't support {child.Type} blocks.",
                     propertyName);
         }
     }
 
     /// <summary>
-    /// Throws if more than one element in the blocks, including blocks nested in containers, sets
+    /// Returns whether the blocks, including blocks nested in containers and layouts, contain a
+    /// <typeparamref name="TBlock"/>.
+    /// </summary>
+    public static bool ContainsBlock<TBlock>(IEnumerable<Block> blocks) where TBlock : Block
+    {
+        return AllBlocks(blocks).OfType<TBlock>().Any();
+    }
+
+    /// <summary>
+    /// Throws if more than one element in the blocks, including blocks nested in containers and layouts, sets
     /// <c>focus_on_load</c> to <c>true</c>.
     /// </summary>
     public static void ThrowIfMultipleFocusOnLoad(IEnumerable<Block> blocks, string propertyName)
@@ -73,7 +83,7 @@ internal static class SurfaceValidation
     }
 
     /// <summary>
-    /// Throws if the cells of all <see cref="TableBlock"/>s, including tables nested in containers, contain more
+    /// Throws if the cells of all <see cref="TableBlock"/>s, including tables nested in containers and layouts, contain more
     /// than <paramref name="maxCharacters"/> characters together.
     /// </summary>
     public static void ThrowIfTableCellsExceedLength(IEnumerable<Block> blocks, int maxCharacters, string propertyName)
@@ -114,7 +124,10 @@ internal static class SurfaceValidation
                 propertyName);
     }
 
-    /// <summary>Returns the blocks and every block nested in a container, depth first.</summary>
+    /// <summary>
+    /// Returns the blocks and every block nested in a container or layout, depth first. A layout's fallback isn't
+    /// included, because clients show it instead of the layout.
+    /// </summary>
     private static IEnumerable<Block> AllBlocks(IEnumerable<Block> blocks)
     {
         foreach (var block in blocks)
@@ -126,13 +139,40 @@ internal static class SurfaceValidation
         }
     }
 
-    /// <summary>Returns the blocks nested directly inside a block. Only container blocks have any.</summary>
+    /// <summary>
+    /// Returns every block nested in a container or layout, or in a layout's fallback, with the block that holds it,
+    /// depth first.
+    /// </summary>
+    private static IEnumerable<(Block Parent, Block Child)> NestedBlocks(IEnumerable<Block> blocks)
+    {
+        foreach (var block in blocks)
+        {
+            var children = ChildBlocks(block);
+            if (block is LayoutBlock { Fallback: { } fallback })
+                children = children.Concat(fallback.Cast<Block>());
+
+            foreach (var child in children)
+            {
+                yield return (block, child);
+
+                foreach (var nested in NestedBlocks([child]))
+                    yield return nested;
+            }
+        }
+    }
+
+    /// <summary>
+    /// Returns the blocks nested directly inside a block. Only container and layout blocks have any. A layout's
+    /// fallback isn't included.
+    /// </summary>
     private static IEnumerable<Block> ChildBlocks(Block block)
     {
-        if (block is ContainerBlock container)
-            return container.ChildBlocks.Cast<Block>();
-
-        return [];
+        return block switch
+        {
+            ContainerBlock container => container.ChildBlocks.Cast<Block>(),
+            LayoutBlock layout => layout.Rows.SelectMany(row => row.Items).Select(item => (Block)item.Block),
+            _ => []
+        };
     }
 
     /// <summary>Returns the interactive elements a block holds directly.</summary>

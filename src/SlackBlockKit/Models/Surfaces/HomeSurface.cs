@@ -50,12 +50,12 @@ public record HomeSurface
     /// <see href="https://docs.slack.dev/reference/block-kit/blocks/section-block">Section block</see>.
     /// </item>
     /// <item>
-    /// Only one element may set <c>focus_on_load</c> to <c>true</c>, including elements inside containers. Source:
+    /// Only one element may set <c>focus_on_load</c> to <c>true</c>, including elements inside containers and layouts. Source:
     /// the <c>focus_on_load</c> field on every input element page, e.g.
     /// <see href="https://docs.slack.dev/reference/block-kit/block-elements/plain-text-input-element">Plain-text input element</see>.
     /// </item>
     /// <item>
-    /// Blocks inside a container must also be allowed in Home tabs. Source:
+    /// Blocks inside a container or layout, and in a layout's fallback, must also be allowed in Home tabs. Source:
     /// <see href="https://docs.slack.dev/reference/block-kit/blocks/layout-block">Layout block</see>.
     /// </item>
     /// </list>

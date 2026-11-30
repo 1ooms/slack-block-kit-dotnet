@@ -130,6 +130,23 @@ public class HomeSurfaceTests
     }
 
     [Fact]
+    public void Blocks_ThrowsWhenLayoutHoldsBlockHomeTabsDontSupport()
+    {
+        Assert.NotNull(new HomeSurface(Layout(new DividerBlock(), Container(new DividerBlock()))));
+
+        var exception = Assert.Throws<ArgumentException>(() => new HomeSurface(Layout(new FileBlock("ext_1"))));
+        Assert.Contains("file block inside a layout block", exception.Message);
+    }
+
+    [Fact]
+    public void Blocks_ThrowsWhenContainerInsideLayoutHoldsBlockHomeTabsDontSupport()
+    {
+        var exception = Assert.Throws<ArgumentException>(() =>
+            new HomeSurface(Layout(Container(new FileBlock("ext_1")))));
+        Assert.Contains("file block inside a container block", exception.Message);
+    }
+
+    [Fact]
     public void Blocks_AllowsMoreThanTwoDataVisualizationBlocks()
     {
         var chart = new DataVisualizationBlock("Sales", new PieChart([new ChartSegment("A", 1)]));
@@ -142,6 +159,9 @@ public class HomeSurfaceTests
 
     private static ContainerBlock Container(params IContainerChildBlock[] children) =>
         new(children, new PlainTextObject("Title"));
+
+    private static LayoutBlock Layout(params ILayoutChildBlock[] blocks) =>
+        new("Label", [new LayoutRow(blocks.Select(block => new LayoutItem(block)).ToList())]);
 
     [Fact]
     public void WithMethods_SetEveryProperty()
