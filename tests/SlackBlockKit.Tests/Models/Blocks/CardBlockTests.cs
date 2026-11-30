@@ -166,6 +166,16 @@ public class CardBlockTests
     }
 
     [Fact]
+    public void Actions_ThrowsWhenActionIdsRepeat()
+    {
+        var exception = Assert.Throws<ArgumentException>(() =>
+            new CardBlock(actions: [new ButtonElement("A", "same"), new ButtonElement("B", "same")]));
+
+        Assert.Equal("Actions", exception.ParamName);
+        Assert.NotNull(new CardBlock(actions: [new ButtonElement("A", "a"), new ButtonElement("B", "b")]));
+    }
+
+    [Fact]
     public void WithIcon_ReplacesTheOtherKindOfIcon()
     {
         var card = new CardBlock(title: new MarkdownTextObject("Title")).WithIcon(SlackIcon.Rocket)

@@ -222,6 +222,24 @@ public class ValidationTests
     }
 
     [Fact]
+    public void Validation_ThrowIfDuplicateActionIds_WorksCorrectly()
+    {
+        List<object>? nullList = null;
+        Assert.Null(Validation.ThrowIfDuplicateActionIds(nullList));
+
+        var validList = new List<object>
+        {
+            new ButtonElement("A", "a"), new ButtonElement("B", "b"), new ButtonElement("C"), new ButtonElement("D")
+        };
+        Assert.Same(validList, Validation.ThrowIfDuplicateActionIds(validList));
+
+        var duplicateList = new List<object> { new ButtonElement("A", "same"), new DatePickerElement("same") };
+        var ex = Assert.Throws<ArgumentException>(() => Validation.ThrowIfDuplicateActionIds(duplicateList, "Prop"));
+        Assert.Equal("Prop", ex.ParamName);
+        Assert.Contains("action_id 'same'", ex.Message);
+    }
+
+    [Fact]
     public void Validation_ThrowIfNotValidUrl_AllowsNullAndValidUrls()
     {
         Assert.Null(Validation.ThrowIfNotValidUrl(null));

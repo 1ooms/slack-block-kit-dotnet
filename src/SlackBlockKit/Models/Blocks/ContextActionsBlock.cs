@@ -25,11 +25,14 @@ public record ContextActionsBlock : Block, IMessageBlock
 
     public override string Type => "context_actions";
 
+    /// <remarks>
+    /// The <c>action_id</c> of each element must be unique within the block.
+    /// </remarks>
     [JsonPropertyName("elements")]
     public IReadOnlyList<IContextActionsElement> Elements
     {
         get;
-        init => field = ThrowIfNullOrEmptyOrExceedsCount(Freeze(value), MaxElements);
+        init => field = ThrowIfDuplicateActionIds(ThrowIfNullOrEmptyOrExceedsCount(Freeze(value), MaxElements));
     }
 
     public ContextActionsBlock WithElements(IEnumerable<IContextActionsElement?> elements)
@@ -44,6 +47,6 @@ public record ContextActionsBlock : Block, IMessageBlock
 
     public ContextActionsBlock Add(params IContextActionsElement?[] elements)
     {
-        return this with { Elements = [..Elements, ..elements.WhereNotNull()] };
+        return this with { Elements = [.. Elements, .. elements.WhereNotNull()] };
     }
 }

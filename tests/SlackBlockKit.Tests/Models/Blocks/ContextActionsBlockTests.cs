@@ -5,6 +5,26 @@ public class ContextActionsBlockTests
     private static FeedbackButtonsElement Feedback() =>
         new(new FeedbackButtonObject("Good", "1"), new FeedbackButtonObject("Bad", "0"));
 
+    private static IconButtonElement IconButton(string? actionId) =>
+        new(IconButtonIcon.Trash, new PlainTextObject("Delete"), actionId);
+
+    [Fact]
+    public void Elements_ThrowsWhenActionIdsRepeat()
+    {
+        var exception = Assert.Throws<ArgumentException>(() =>
+            new ContextActionsBlock(IconButton("same"), IconButton("same")));
+
+        Assert.Equal("Elements", exception.ParamName);
+    }
+
+    [Fact]
+    public void Elements_AllowsUniqueOrMissingActionIds()
+    {
+        var block = new ContextActionsBlock(IconButton("a"), IconButton("b"), IconButton(null), IconButton(null));
+
+        Assert.Equal(4, block.Elements.Count);
+    }
+
     [Fact]
     public void ListConstructor_SetsProperties()
     {

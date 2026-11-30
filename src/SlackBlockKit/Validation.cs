@@ -2,6 +2,7 @@ global using static SlackBlockKit.Validation;
 using System.Diagnostics.CodeAnalysis;
 using System.Runtime.CompilerServices;
 using SlackBlockKit.Models.CompositionObjects;
+using SlackBlockKit.Models.Elements;
 
 namespace SlackBlockKit;
 
@@ -299,6 +300,37 @@ internal static class Validation
         ThrowIfNull(collection, propertyName);
         ThrowIfExceedsCount(collection, maxCount, propertyName);
         return collection;
+    }
+
+    /// <summary>
+    /// Throws an <see cref="ArgumentException"/> if two <see cref="ActionElement"/>s in <paramref name="elements"/>
+    /// share the same non-null <see cref="ActionElement.ActionId"/>.
+    /// Items that aren't action elements, and elements without an action_id, are ignored.
+    /// Does not throw if <paramref name="elements"/> is <c>null</c>.
+    /// </summary>
+    /// <typeparam name="T">The type of the items in the collection.</typeparam>
+    /// <param name="elements">The elements of a single block.</param>
+    /// <param name="propertyName">The name of the property being validated, automatically captured.</param>
+    /// <returns>The validated collection.</returns>
+    /// <exception cref="ArgumentException">Thrown when two elements share an action_id.</exception>
+    [return: NotNullIfNotNull(nameof(elements))]
+    public static IReadOnlyList<T>? ThrowIfDuplicateActionIds<T>(
+        IReadOnlyList<T>? elements,
+        [CallerMemberName] string? propertyName = null)
+    {
+        if (elements == null)
+            return null;
+
+        var seen = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var element in elements.OfType<ActionElement>())
+        {
+            if (element.ActionId is { } actionId && !seen.Add(actionId))
+                throw new ArgumentException(
+                    $"{propertyName} cannot contain more than one element with action_id '{actionId}'.",
+                    propertyName);
+        }
+
+        return elements;
     }
 
     /// <summary>

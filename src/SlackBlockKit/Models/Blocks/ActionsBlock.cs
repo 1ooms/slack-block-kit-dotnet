@@ -25,11 +25,14 @@ public record ActionsBlock : Block, IMessageBlock, IModalBlock, IHomeBlock
 
     public override string Type => "actions";
 
+    /// <remarks>
+    /// The <c>action_id</c> of each element must be unique within the block.
+    /// </remarks>
     [JsonPropertyName("elements")]
     public IReadOnlyList<IActionsElement> Elements
     {
         get;
-        init => field = ThrowIfNullOrEmptyOrExceedsCount(Freeze(value), MaxElements);
+        init => field = ThrowIfDuplicateActionIds(ThrowIfNullOrEmptyOrExceedsCount(Freeze(value), MaxElements));
     }
 
     public ActionsBlock WithElements(IEnumerable<IActionsElement?> elements)

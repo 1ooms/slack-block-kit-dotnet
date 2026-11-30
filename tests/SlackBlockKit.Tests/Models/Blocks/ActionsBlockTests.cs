@@ -1,4 +1,3 @@
-
 namespace SlackBlockKit.Tests.Models.Blocks;
 
 public class ActionsBlockTests
@@ -66,6 +65,32 @@ public class ActionsBlockTests
 
         elements.Add(new ButtonElement("A"));
         Assert.Throws<ArgumentException>(() => new ActionsBlock(elements));
+    }
+
+    [Fact]
+    public void Elements_ThrowsWhenActionIdsRepeat()
+    {
+        var exception = Assert.Throws<ArgumentException>(() =>
+            new ActionsBlock(new ButtonElement("A", "same"), new DatePickerElement("same")));
+
+        Assert.Equal("Elements", exception.ParamName);
+    }
+
+    [Fact]
+    public void Elements_AllowsUniqueOrMissingActionIds()
+    {
+        var block = new ActionsBlock(new ButtonElement("A", "a"), new ButtonElement("B", "b"), new ButtonElement("C"),
+            new ButtonElement("D"));
+
+        Assert.Equal(4, block.Elements.Count);
+    }
+
+    [Fact]
+    public void Add_ThrowsWhenActionIdRepeats()
+    {
+        var block = new ActionsBlock(new ButtonElement("A", "same"));
+
+        Assert.Throws<ArgumentException>(() => block.Add(new ButtonElement("B", "same")));
     }
 
     [Fact]
