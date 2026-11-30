@@ -9,7 +9,7 @@ namespace SlackBlockKit.Models.Elements;
 /// Represents a number input element that allows users to enter numeric data into a single-line field.
 /// </summary>
 /// <seealso href="https://docs.slack.dev/reference/block-kit/block-elements/number-input-element">Slack Number Input Element Documentation</seealso>
-public partial record NumberInputElement : ActionElement, IInputElement
+public partial record NumberInputElement : ActionElement, IInputElement, IFocusableElement
 {
     private const int MaxPlaceholderLength = 150;
 
@@ -49,11 +49,6 @@ public partial record NumberInputElement : ActionElement, IInputElement
         }
     }
 
-    public NumberInputElement WithIsDecimalAllowed(bool isDecimalAllowed)
-    {
-        return this with { IsDecimalAllowed = isDecimalAllowed };
-    }
-
     [JsonPropertyName("initial_value")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? InitialValue
@@ -65,8 +60,6 @@ public partial record NumberInputElement : ActionElement, IInputElement
             field = value;
         }
     }
-
-    public NumberInputElement WithInitialValue(string? initialValue) => this with { InitialValue = initialValue };
 
     [JsonPropertyName("min_value")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
@@ -80,8 +73,6 @@ public partial record NumberInputElement : ActionElement, IInputElement
         }
     }
 
-    public NumberInputElement WithMinValue(string? minValue) => this with { MinValue = minValue };
-
     [JsonPropertyName("max_value")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? MaxValue
@@ -94,8 +85,6 @@ public partial record NumberInputElement : ActionElement, IInputElement
         }
     }
 
-    public NumberInputElement WithMaxValue(string? maxValue) => this with { MaxValue = maxValue };
-
     [JsonPropertyName("placeholder")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public PlainTextObject? Placeholder
@@ -104,20 +93,31 @@ public partial record NumberInputElement : ActionElement, IInputElement
         init => field = ThrowIfExceedsLength(value, MaxPlaceholderLength);
     }
 
-    public NumberInputElement WithPlaceholder(PlainTextObject? placeholder) => this with { Placeholder = placeholder };
-
     [JsonPropertyName("dispatch_action_config")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public DispatchActionConfigurationObject? DispatchActionConfig { get; init; }
+
+    [JsonPropertyName("focus_on_load")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public bool? FocusOnLoad { get; init; }
+
+    public NumberInputElement WithIsDecimalAllowed(bool isDecimalAllowed)
+    {
+        return this with { IsDecimalAllowed = isDecimalAllowed };
+    }
+
+    public NumberInputElement WithInitialValue(string? initialValue) => this with { InitialValue = initialValue };
+
+    public NumberInputElement WithMinValue(string? minValue) => this with { MinValue = minValue };
+
+    public NumberInputElement WithMaxValue(string? maxValue) => this with { MaxValue = maxValue };
+
+    public NumberInputElement WithPlaceholder(PlainTextObject? placeholder) => this with { Placeholder = placeholder };
 
     public NumberInputElement WithDispatchActionConfig(DispatchActionConfigurationObject? dispatchActionConfig)
     {
         return this with { DispatchActionConfig = dispatchActionConfig };
     }
-
-    [JsonPropertyName("focus_on_load")]
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public bool? FocusOnLoad { get; init; }
 
     public NumberInputElement WithFocusOnLoad(bool? focusOnLoad = true) => this with { FocusOnLoad = focusOnLoad };
 

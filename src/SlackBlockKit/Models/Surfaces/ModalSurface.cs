@@ -1,6 +1,7 @@
 using System.Text.Json.Serialization;
 using SlackBlockKit.Models.Blocks;
 using SlackBlockKit.Models.CompositionObjects;
+using static SlackBlockKit.Models.Surfaces.SurfaceValidation;
 
 namespace SlackBlockKit.Models.Surfaces;
 
@@ -32,8 +33,9 @@ public record ModalSurface
         bool? submitDisabled = null)
     {
         Title = title;
-        Blocks = blocks;
+        // Submit goes before Blocks, so a modal with input blocks can be created in one call.
         Submit = submit;
+        Blocks = blocks;
         Close = close;
         CallbackId = callbackId;
         PrivateMetadata = privateMetadata;
@@ -90,19 +92,64 @@ public record ModalSurface
         init => field = ThrowIfNullOrExceedsLength(value, MaxTitleLength);
     }
 
+    /// <remarks>
+    /// <list type="bullet">
+    /// <item>
+    /// At most 100 blocks. Source:
+    /// <see href="https://docs.slack.dev/reference/views/modal-views">Modal view reference</see>.
+    /// </item>
+    /// <item>
+    /// <c>block_id</c>s must be unique. Source: the <c>block_id</c> field on every block page, e.g.
+    /// <see href="https://docs.slack.dev/reference/block-kit/blocks/input-block">Input block</see>.
+    /// </item>
+    /// <item>
+    /// Only one element may set <c>focus_on_load</c> to <c>true</c>. Source: the <c>focus_on_load</c> field on every
+    /// input element page, e.g.
+    /// <see href="https://docs.slack.dev/reference/block-kit/block-elements/plain-text-input-element">Plain-text input element</see>.
+    /// </item>
+    /// <item>
+    /// Input blocks require <see cref="Submit"/>, so set <see cref="Submit"/> before adding input blocks. Source:
+    /// <see href="https://docs.slack.dev/reference/views/modal-views">Modal view reference</see>.
+    /// </item>
+    /// </list>
+    /// </remarks>
     [JsonPropertyName("blocks")]
     public IReadOnlyList<IModalBlock> Blocks
     {
         get;
-        init => field = ThrowIfNullOrExceedsCount(Freeze(value), MaxBlocks);
+        init
+        {
+            value = ThrowIfNullOrExceedsCount(Freeze(value), MaxBlocks);
+            var blocks = value.OfType<Block>().ToList();
+            ThrowIfDuplicateBlockIds(blocks, nameof(Blocks));
+            ThrowIfMultipleFocusOnLoad(blocks, nameof(Blocks));
+
+            if (Submit == null && blocks.OfType<InputBlock>().Any())
+                throw new ArgumentException(
+                    $"{nameof(Blocks)} cannot contain an input block while {nameof(Submit)} is null. Set {nameof(Submit)} before adding input blocks.",
+                    nameof(Blocks));
+
+            field = value;
+        }
     }
 
+    /// <remarks>
+    /// Required when <see cref="Blocks"/> contains an input block. Source:
+    /// <see href="https://docs.slack.dev/reference/views/modal-views">Modal view reference</see>.
+    /// </remarks>
     [JsonPropertyName("submit")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public PlainTextObject? Submit
     {
         get;
-        init => field = ThrowIfExceedsLength(value, MaxButtonTextLength);
+        init
+        {
+            if (value == null && Blocks?.OfType<InputBlock>().Any() == true)
+                throw new ArgumentException(
+                    $"{nameof(Submit)} is required when {nameof(Blocks)} contains an input block.", nameof(Submit));
+
+            field = ThrowIfExceedsLength(value, MaxButtonTextLength);
+        }
     }
 
     [JsonPropertyName("close")]

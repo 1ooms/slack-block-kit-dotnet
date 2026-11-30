@@ -7,7 +7,7 @@ namespace SlackBlockKit.Models.Elements;
 /// Represents a datetime picker element that allows users to select both a date and a time of day.
 /// </summary>
 /// <seealso href="https://docs.slack.dev/reference/block-kit/block-elements/datetime-picker-element">Slack Datetime Picker Element Documentation</seealso>
-public record DateTimePickerElement : ActionElement, IActionsElement, IInputElement
+public record DateTimePickerElement : ActionElement, IActionsElement, IInputElement, IFocusableElement
 {
     public DateTimePickerElement(
         string? actionId = null,
@@ -25,11 +25,6 @@ public record DateTimePickerElement : ActionElement, IActionsElement, IInputElem
 
     [JsonIgnore] public DateTimeOffset? InitialDateTime { get; init; }
 
-    public DateTimePickerElement WithInitialDateTime(DateTimeOffset? initialDateTime)
-    {
-        return this with { InitialDateTime = initialDateTime };
-    }
-
     [JsonPropertyName("initial_date_time")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonInclude]
@@ -43,11 +38,16 @@ public record DateTimePickerElement : ActionElement, IActionsElement, IInputElem
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public ConfirmationDialogObject? Confirm { get; init; }
 
-    public DateTimePickerElement WithConfirm(ConfirmationDialogObject? confirm) => this with { Confirm = confirm };
-
     [JsonPropertyName("focus_on_load")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public bool? FocusOnLoad { get; init; }
+
+    public DateTimePickerElement WithInitialDateTime(DateTimeOffset? initialDateTime)
+    {
+        return this with { InitialDateTime = initialDateTime };
+    }
+
+    public DateTimePickerElement WithConfirm(ConfirmationDialogObject? confirm) => this with { Confirm = confirm };
 
     public DateTimePickerElement WithFocusOnLoad(bool? focusOnLoad = true) => this with { FocusOnLoad = focusOnLoad };
 }

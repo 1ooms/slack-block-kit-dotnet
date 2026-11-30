@@ -7,7 +7,7 @@ namespace SlackBlockKit.Models.Elements;
 /// Represents a multi-select menu element that allows selecting multiple conversations (channels, DMs, MPIMs).
 /// </summary>
 /// <seealso href="https://docs.slack.dev/reference/block-kit/block-elements/multi-select-menu-element#conversation_multi_select">Slack Multi-Select Menu Conversations Documentation</seealso>
-public record MultiConversationsSelect : MultiSelectMenuBase
+public record MultiConversationsSelect : MultiSelectMenuBase, IFocusableElement
 {
     public MultiConversationsSelect(
         string? actionId = null,
@@ -41,6 +41,20 @@ public record MultiConversationsSelect : MultiSelectMenuBase
         }
     }
 
+    protected override int? InitialSelectionCount => InitialConversations?.Count;
+
+    [JsonPropertyName("default_to_current_conversation")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public bool? DefaultToCurrentConversation { get; init; }
+
+    [JsonPropertyName("filter")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public ConversationFilterObject? Filter { get; init; }
+
+    [JsonPropertyName("focus_on_load")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public bool? FocusOnLoad { get; init; }
+
     public MultiConversationsSelect WithInitialConversations(IEnumerable<string?>? initialConversations)
     {
         return this with { InitialConversations = initialConversations.WhereNotNull() };
@@ -51,26 +65,12 @@ public record MultiConversationsSelect : MultiSelectMenuBase
         return WithInitialConversations((IEnumerable<string?>?)initialConversations);
     }
 
-    protected override int? InitialSelectionCount => InitialConversations?.Count;
-
-    [JsonPropertyName("default_to_current_conversation")]
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public bool? DefaultToCurrentConversation { get; init; }
-
     public MultiConversationsSelect WithDefaultToCurrentConversation(bool? defaultToCurrentConversation = true)
     {
         return this with { DefaultToCurrentConversation = defaultToCurrentConversation };
     }
 
-    [JsonPropertyName("filter")]
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public ConversationFilterObject? Filter { get; init; }
-
     public MultiConversationsSelect WithFilter(ConversationFilterObject? filter) => this with { Filter = filter };
-
-    [JsonPropertyName("focus_on_load")]
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public bool? FocusOnLoad { get; init; }
 
     public MultiConversationsSelect WithFocusOnLoad(bool? focusOnLoad = true)
     {

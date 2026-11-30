@@ -44,6 +44,15 @@ public class SurfacesTests
     }
 
     [Fact]
+    public void Modal_WithSubmit_AllowsInputBlocks()
+    {
+        var modal = Modal("Feedback", "Send", Input("Comments", PlainTextInput("comments")), null);
+
+        Assert.Equal("Send", modal.Submit!.Text);
+        Assert.IsType<InputBlock>(Assert.Single(modal.Blocks));
+    }
+
+    [Fact]
     public void Home_CollectsBlocks()
     {
         var home = Home(Header("Welcome"), Alert("Maintenance tonight", AlertLevel.Warning));
@@ -54,7 +63,7 @@ public class SurfacesTests
     [Fact]
     public void PlanExample1_ChainedModal_SerializesLikeConstructors()
     {
-        var modal = Modal("Pizza Order",
+        var modal = Modal("Pizza Order", "Order",
                 Section("Choose your crust and toppings:"),
                 Input("Crust", StaticSelect("crust_select", "Select crust type",
                     PlainTextOption("Thin Crust", "thin"),
@@ -68,7 +77,6 @@ public class SurfacesTests
                 Actions(
                     Button("Submit Order", "submit_pizza").Primary().WithValue("order_now"),
                     Button("Cancel", "cancel_pizza").Danger()))
-            .WithSubmit("Order")
             .WithClose("Nevermind");
 
         var constructed = new ModalSurface("Pizza Order", [
@@ -113,7 +121,7 @@ public class SurfacesTests
                 Button("Approve", "approve_deploy").Primary().WithValue("deploy-123"),
                 Button("Roll back", "rollback_deploy").Danger().WithValue("deploy-123")),
             Context(
-                CompositionObjects.MarkdownText("Triggered by <@U012AB3CD>")));
+                MarkdownText("Triggered by <@U012AB3CD>")));
 
         Assert.Equal(blockCount, message.Blocks!.Count);
         var details = message.Blocks.OfType<SectionBlock>().Last();

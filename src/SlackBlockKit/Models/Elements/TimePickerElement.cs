@@ -8,7 +8,7 @@ namespace SlackBlockKit.Models.Elements;
 /// Represents a time picker element that allows users to select a time of day from an interactive UI.
 /// </summary>
 /// <seealso href="https://docs.slack.dev/reference/block-kit/block-elements/time-picker-element">Slack Time Picker Element Documentation</seealso>
-public record TimePickerElement : ActionElement, IActionsElement, IInputElement, ISectionElement
+public record TimePickerElement : ActionElement, IActionsElement, IInputElement, ISectionElement, IFocusableElement
 {
     private const int MaxPlaceholderLength = 150;
 
@@ -32,8 +32,6 @@ public record TimePickerElement : ActionElement, IActionsElement, IInputElement,
 
     [JsonIgnore] public TimeOnly? InitialTime { get; init; }
 
-    public TimePickerElement WithInitialTime(TimeOnly? initialTime) => this with { InitialTime = initialTime };
-
     [JsonPropertyName("initial_time")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonInclude]
@@ -44,8 +42,6 @@ public record TimePickerElement : ActionElement, IActionsElement, IInputElement,
     }
 
     [JsonIgnore] public TimeZoneInfo? Timezone { get; init; }
-
-    public TimePickerElement WithTimezone(TimeZoneInfo? timezone) => this with { Timezone = timezone };
 
     [JsonPropertyName("timezone")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
@@ -78,14 +74,6 @@ public record TimePickerElement : ActionElement, IActionsElement, IInputElement,
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public ConfirmationDialogObject? Confirm { get; init; }
 
-    public TimePickerElement WithConfirm(ConfirmationDialogObject? confirm) => this with { Confirm = confirm };
-
-    [JsonPropertyName("focus_on_load")]
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public bool? FocusOnLoad { get; init; }
-
-    public TimePickerElement WithFocusOnLoad(bool? focusOnLoad = true) => this with { FocusOnLoad = focusOnLoad };
-
     [JsonPropertyName("placeholder")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public PlainTextObject? Placeholder
@@ -93,6 +81,18 @@ public record TimePickerElement : ActionElement, IActionsElement, IInputElement,
         get;
         init => field = ThrowIfExceedsLength(value, MaxPlaceholderLength);
     }
+
+    [JsonPropertyName("focus_on_load")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public bool? FocusOnLoad { get; init; }
+
+    public TimePickerElement WithInitialTime(TimeOnly? initialTime) => this with { InitialTime = initialTime };
+
+    public TimePickerElement WithTimezone(TimeZoneInfo? timezone) => this with { Timezone = timezone };
+
+    public TimePickerElement WithConfirm(ConfirmationDialogObject? confirm) => this with { Confirm = confirm };
+
+    public TimePickerElement WithFocusOnLoad(bool? focusOnLoad = true) => this with { FocusOnLoad = focusOnLoad };
 
     public TimePickerElement WithPlaceholder(PlainTextObject? placeholder) => this with { Placeholder = placeholder };
 }

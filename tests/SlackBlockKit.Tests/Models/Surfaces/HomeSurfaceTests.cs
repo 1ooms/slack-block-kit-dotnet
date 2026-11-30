@@ -100,6 +100,49 @@ public class HomeSurfaceTests
     }
 
     [Fact]
+    public void Blocks_ThrowsWhenBlockIdsRepeat()
+    {
+        Assert.NotNull(new HomeSurface(new DividerBlock("a"), new DividerBlock("b")));
+        var exception = Assert.Throws<ArgumentException>(() =>
+            new HomeSurface(new DividerBlock("a"), new DividerBlock("a")));
+        Assert.Equal("Blocks", exception.ParamName);
+    }
+
+    [Fact]
+    public void Blocks_ThrowsWhenMoreThanOneElementFocusesOnLoad()
+    {
+        Assert.NotNull(new HomeSurface(Input("a", focus: true), Input("b")));
+        Assert.Throws<ArgumentException>(() => new HomeSurface(Input("a", focus: true), Input("b", focus: true)));
+    }
+
+    [Fact]
+    public void Blocks_CountsFocusOnLoadInsideContainers()
+    {
+        Assert.Throws<ArgumentException>(() =>
+            new HomeSurface(Input("a", focus: true), Container(Input("b", focus: true))));
+    }
+
+    [Fact]
+    public void Blocks_ThrowsWhenContainerHoldsBlockHomeTabsDontSupport()
+    {
+        Assert.NotNull(new HomeSurface(Container(new DividerBlock())));
+        Assert.Throws<ArgumentException>(() => new HomeSurface(Container(new FileBlock("ext_1", "remote"))));
+    }
+
+    [Fact]
+    public void Blocks_AllowsMoreThanTwoDataVisualizationBlocks()
+    {
+        var chart = new DataVisualizationBlock("Sales", new PieChart([new ChartSegment("A", 1)]));
+
+        Assert.Equal(3, new HomeSurface(chart, chart, chart).Blocks.Count);
+    }
+
+    private static InputBlock Input(string actionId, bool focus = false) =>
+        new("Label", new PlainTextInputElement(actionId).WithFocusOnLoad(focus ? true : null));
+
+    private static ContainerBlock Container(params Block[] children) => new(children, new PlainTextObject("Title"));
+
+    [Fact]
     public void WithMethods_SetEveryProperty()
     {
         var block = new DividerBlock();

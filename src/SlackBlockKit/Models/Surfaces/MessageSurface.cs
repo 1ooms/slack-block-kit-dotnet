@@ -1,5 +1,6 @@
 using System.Text.Json.Serialization;
 using SlackBlockKit.Models.Blocks;
+using static SlackBlockKit.Models.Surfaces.SurfaceValidation;
 
 namespace SlackBlockKit.Models.Surfaces;
 
@@ -12,6 +13,10 @@ namespace SlackBlockKit.Models.Surfaces;
 public record MessageSurface
 {
     private const int MaxBlocks = 50;
+    private const int MaxDataVisualizationBlocks = 2;
+    private const int MaxTableCharacters = 10000;
+    private const int MaxDataTableCharacters = 20000;
+    private const int MaxMarkdownCharacters = 12000;
 
     [JsonConstructor]
     public MessageSurface(
@@ -35,12 +40,61 @@ public record MessageSurface
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? Text { get; init; }
 
+    /// <remarks>
+    /// <list type="bullet">
+    /// <item>
+    /// At most 50 blocks. Only top-level blocks count. Source:
+    /// <see href="https://docs.slack.dev/reference/block-kit/blocks">Blocks</see>.
+    /// </item>
+    /// <item>
+    /// At most 2 data visualization blocks. Source:
+    /// <see href="https://docs.slack.dev/reference/block-kit/blocks/data-visualization-block">Data visualization block</see>.
+    /// </item>
+    /// <item>
+    /// At most 10,000 characters across the cells of all table blocks, including tables inside containers. Source:
+    /// <see href="https://docs.slack.dev/reference/block-kit/blocks/table-block">Table block</see>.
+    /// </item>
+    /// <item>
+    /// At most 20,000 characters across the cells of all data table blocks. The docs don't say whether tables and
+    /// data tables share one budget, so each is counted separately. Source:
+    /// <see href="https://docs.slack.dev/reference/block-kit/blocks/data-table-block">Data table block</see>.
+    /// </item>
+    /// <item>
+    /// At most 12,000 characters across all markdown blocks. Source:
+    /// <see href="https://docs.slack.dev/reference/block-kit/blocks/markdown-block">Markdown block</see>.
+    /// </item>
+    /// <item>
+    /// Top-level <c>block_id</c>s must be unique. Source: the <c>block_id</c> field on every block page, e.g.
+    /// <see href="https://docs.slack.dev/reference/block-kit/blocks/section-block">Section block</see>.
+    /// </item>
+    /// <item>
+    /// Blocks inside a container must also be allowed in messages. Source:
+    /// <see href="https://docs.slack.dev/reference/block-kit/blocks/layout-block">Layout block</see>.
+    /// </item>
+    /// </list>
+    /// </remarks>
     [JsonPropertyName("blocks")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public IReadOnlyList<IMessageBlock>? Blocks
     {
         get;
-        init => field = ThrowIfExceedsCount(Freeze(value), MaxBlocks);
+        init
+        {
+            value = ThrowIfExceedsCount(Freeze(value), MaxBlocks);
+            if (value != null)
+            {
+                var blocks = value.OfType<Block>().ToList();
+                ThrowIfDuplicateBlockIds(blocks, nameof(Blocks));
+                ThrowIfChildBlocksNotAllowed<IMessageBlock>(blocks, "messages", nameof(Blocks));
+                ThrowIfExceedsCountOf<DataVisualizationBlock>(blocks, MaxDataVisualizationBlocks, "data visualization",
+                    nameof(Blocks));
+                ThrowIfTableCellsExceedLength(blocks, MaxTableCharacters, nameof(Blocks));
+                ThrowIfDataTableCellsExceedLength(blocks, MaxDataTableCharacters, nameof(Blocks));
+                ThrowIfMarkdownExceedsLength(blocks, MaxMarkdownCharacters, nameof(Blocks));
+            }
+
+            field = value;
+        }
     }
 
     [JsonPropertyName("thread_ts")]

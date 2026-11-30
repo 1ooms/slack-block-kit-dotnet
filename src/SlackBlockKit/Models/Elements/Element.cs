@@ -192,3 +192,12 @@ public interface ISectionElement;
 [JsonDerivedType(typeof(PlainTextObject), "plain_text")]
 [JsonDerivedType(typeof(MarkdownTextObject), "mrkdwn")]
 public interface IContextElement;
+
+/// <summary>
+/// Marks an element that has a <c>focus_on_load</c> property. Slack allows only one such element per view to set it
+/// to <c>true</c>.
+/// </summary>
+internal interface IFocusableElement
+{
+    bool? FocusOnLoad { get; }
+}

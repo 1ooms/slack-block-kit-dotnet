@@ -7,7 +7,7 @@ namespace SlackBlockKit.Models.Elements;
 /// Represents a checkboxes element that allows users to choose multiple items from a list of options.
 /// </summary>
 /// <seealso href="https://docs.slack.dev/reference/block-kit/block-elements/checkboxes-element">Slack Checkboxes Element Documentation</seealso>
-public record CheckboxesElement : ActionElement, IActionsElement, IInputElement, ISectionElement
+public record CheckboxesElement : ActionElement, IActionsElement, IInputElement, ISectionElement, IFocusableElement
 {
     private const int MaxOptions = 10;
 
@@ -44,16 +44,6 @@ public record CheckboxesElement : ActionElement, IActionsElement, IInputElement,
         }
     }
 
-    public CheckboxesElement WithOptions(IEnumerable<TextOptionObject?> options)
-    {
-        return this with { Options = options.WhereNotNull() };
-    }
-
-    public CheckboxesElement WithOptions(params TextOptionObject?[] options)
-    {
-        return WithOptions((IEnumerable<TextOptionObject?>)options);
-    }
-
     [JsonPropertyName("initial_options")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public IReadOnlyList<TextOptionObject>? InitialOptions
@@ -65,6 +55,32 @@ public record CheckboxesElement : ActionElement, IActionsElement, IInputElement,
             ValidateInitialOptions(Options, value);
             field = value;
         }
+    }
+
+    [JsonPropertyName("confirm")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public ConfirmationDialogObject? Confirm { get; init; }
+
+    [JsonPropertyName("visible_to_user_ids")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public IReadOnlyList<string>? VisibleToUserIds
+    {
+        get;
+        init => field = Freeze(value);
+    }
+
+    [JsonPropertyName("focus_on_load")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public bool? FocusOnLoad { get; init; }
+
+    public CheckboxesElement WithOptions(IEnumerable<TextOptionObject?> options)
+    {
+        return this with { Options = options.WhereNotNull() };
+    }
+
+    public CheckboxesElement WithOptions(params TextOptionObject?[] options)
+    {
+        return WithOptions((IEnumerable<TextOptionObject?>)options);
     }
 
     public CheckboxesElement WithInitialOptions(IEnumerable<TextOptionObject?>? initialOptions)
@@ -82,10 +98,6 @@ public record CheckboxesElement : ActionElement, IActionsElement, IInputElement,
         return WithInitialOptions(OptionValidation.FindAll(Options, values));
     }
 
-    [JsonPropertyName("confirm")]
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public ConfirmationDialogObject? Confirm { get; init; }
-
     public CheckboxesElement WithConfirm(ConfirmationDialogObject? confirm) => this with { Confirm = confirm };
 
     public CheckboxesElement WithConfirm(string title, string text, string confirm = "Confirm", string deny = "Cancel",
@@ -94,19 +106,7 @@ public record CheckboxesElement : ActionElement, IActionsElement, IInputElement,
         return WithConfirm(new ConfirmationDialogObject(title, text, confirm, deny, style));
     }
 
-    [JsonPropertyName("focus_on_load")]
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public bool? FocusOnLoad { get; init; }
-
     public CheckboxesElement WithFocusOnLoad(bool? focusOnLoad = true) => this with { FocusOnLoad = focusOnLoad };
-
-    [JsonPropertyName("visible_to_user_ids")]
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public IReadOnlyList<string>? VisibleToUserIds
-    {
-        get;
-        init => field = Freeze(value);
-    }
 
     public CheckboxesElement WithVisibleToUserIds(IEnumerable<string?>? visibleToUserIds)
     {
