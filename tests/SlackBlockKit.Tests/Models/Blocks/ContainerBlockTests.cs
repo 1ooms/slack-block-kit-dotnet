@@ -2,7 +2,35 @@ namespace SlackBlockKit.Tests.Models.Blocks;
 
 public class ContainerBlockTests
 {
-    private static List<Block> Children() => [new SectionBlock("Child")];
+    /// <summary>
+    /// Which blocks a container accepts, following the supported child blocks on Slack's container block page.
+    /// </summary>
+    public static TheoryData<Type, bool> ChildAvailability => new()
+    {
+        { typeof(ActionsBlock), true },
+        { typeof(AlertBlock), false },
+        { typeof(CardBlock), false },
+        { typeof(CarouselBlock), false },
+        { typeof(ContainerBlock), false },
+        { typeof(ContextActionsBlock), false },
+        { typeof(ContextBlock), true },
+        { typeof(DataTableBlock), false },
+        { typeof(DataVisualizationBlock), false },
+        { typeof(DividerBlock), true },
+        { typeof(FileBlock), true },
+        { typeof(HeaderBlock), true },
+        { typeof(ImageBlock), true },
+        { typeof(InputBlock), true },
+        { typeof(MarkdownBlock), false },
+        { typeof(PlanBlock), false },
+        { typeof(RichTextBlock), true },
+        { typeof(SectionBlock), true },
+        { typeof(TableBlock), true },
+        { typeof(TaskCardBlock), false },
+        { typeof(VideoBlock), true }
+    };
+
+    private static List<IContainerChildBlock> Children() => [new SectionBlock("Child")];
 
     [Fact]
     public void Constructor_SetsAllProperties()
@@ -124,10 +152,51 @@ public class ContainerBlockTests
         Assert.Throws<ArgumentException>(() => new ContainerBlock([], title));
     }
 
+    [Theory]
+    [MemberData(nameof(ChildAvailability))]
+    public void Block_ImplementsContainerChildInterfaceOnlyWhenSupported(Type block, bool allowed)
+    {
+        Assert.Equal(allowed, typeof(IContainerChildBlock).IsAssignableFrom(block));
+    }
+
+    [Fact]
+    public void ChildAvailability_CoversEveryBlock()
+    {
+        var covered = ChildAvailability.Select(row => (Type)row[0]).ToHashSet();
+        var blocks = typeof(Block).Assembly.GetTypes()
+            .Where(type => type is { IsClass: true, IsAbstract: false } && type.IsSubclassOf(typeof(Block)));
+
+        Assert.All(blocks, block => Assert.Contains(block, covered));
+    }
+
+    [Fact]
+    public void Deserialize_ThrowsOnUnsupportedChildBlock()
+    {
+        var alert = SlackSerializer.Serialize(new AlertBlock("Alert"));
+        Assert.IsType<AlertBlock>(SlackSerializer.Deserialize<Block>(alert));
+
+        var json = $$"""{"type":"container","title":{"type":"plain_text","text":"T"},"child_blocks":[{{alert}}]}""";
+
+        var exception = Assert.Throws<JsonException>(() => SlackSerializer.Deserialize<ContainerBlock>(json));
+        Assert.Contains("IContainerChildBlock", exception.Message);
+    }
+
+    [Fact]
+    public void Deserialize_ReadsSupportedChildBlocks()
+    {
+        var json = SlackSerializer.Serialize(new ContainerBlock([new SectionBlock("A"), new DividerBlock()],
+            new PlainTextObject("T")));
+
+        var block = SlackSerializer.Deserialize<ContainerBlock>(json)!;
+
+        Assert.IsType<SectionBlock>(block.ChildBlocks[0]);
+        Assert.IsType<DividerBlock>(block.ChildBlocks[1]);
+    }
+
     [Fact]
     public void ChildBlocks_AllowsUpTo10()
     {
-        var children = Enumerable.Range(0, 10).Select(_ => (Block)new DividerBlock()).ToList();
+        var children = Enumerable.Range(0, 10).Select(_ => (IContainerChildBlock)new DividerBlock()).ToList();
 
         Assert.Equal(10, new ContainerBlock(children, new PlainTextObject("T")).ChildBlocks.Count);
 
@@ -194,7 +263,7 @@ public class ContainerBlockTests
         var child = new DividerBlock();
 
         var block = new ContainerBlock([new SectionBlock("Old")], new PlainTextObject("Title"))
-            .WithChildBlocks(new List<Block?> { child, null });
+            .WithChildBlocks(new List<IContainerChildBlock?> { child, null });
 
         Assert.Same(child, Assert.Single(block.ChildBlocks));
     }

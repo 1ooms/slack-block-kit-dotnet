@@ -7,7 +7,7 @@ namespace SlackBlockKit.Models.Blocks;
 /// Represents an image block (<c>type: "image"</c>) that displays a simple image, with an optional title and alt text.
 /// </summary>
 /// <seealso href="https://docs.slack.dev/reference/block-kit/blocks/image-block">Slack Image Block Documentation</seealso>
-public record ImageBlock : Block, IMessageBlock, IModalBlock, IHomeBlock
+public record ImageBlock : Block, IMessageBlock, IModalBlock, IHomeBlock, IContainerChildBlock
 {
     private const int MaxAltTextLength = 2000;
     private const int MaxImageUrlLength = 3000;
@@ -38,8 +38,6 @@ public record ImageBlock : Block, IMessageBlock, IModalBlock, IHomeBlock
         init => field = ThrowIfNullOrExceedsLength(value, MaxAltTextLength);
     }
 
-    public ImageBlock WithAltText(string altText) => this with { AltText = altText };
-
     /// <remarks>
     /// At least one of <see cref="ImageUrl"/> or <see cref="SlackFile"/> must be set.
     /// If both are set, <see cref="ImageUrl"/> takes precedence over <see cref="SlackFile"/>.
@@ -62,8 +60,6 @@ public record ImageBlock : Block, IMessageBlock, IModalBlock, IHomeBlock
         }
     }
 
-    public ImageBlock WithImageUrl(string? imageUrl) => this with { ImageUrl = imageUrl };
-
     /// <remarks>
     /// At least one of <see cref="ImageUrl"/> or <see cref="SlackFile"/> must be set.
     /// If both are set, <see cref="ImageUrl"/> takes precedence over <see cref="SlackFile"/>.
@@ -80,8 +76,6 @@ public record ImageBlock : Block, IMessageBlock, IModalBlock, IHomeBlock
         }
     }
 
-    public ImageBlock WithSlackFile(SlackFileObject? slackFile) => this with { SlackFile = slackFile };
-
     [JsonPropertyName("title")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public PlainTextObject? Title
@@ -89,6 +83,12 @@ public record ImageBlock : Block, IMessageBlock, IModalBlock, IHomeBlock
         get;
         init => field = ThrowIfExceedsLength(value, MaxTitleLength);
     }
+
+    public ImageBlock WithAltText(string altText) => this with { AltText = altText };
+
+    public ImageBlock WithImageUrl(string? imageUrl) => this with { ImageUrl = imageUrl };
+
+    public ImageBlock WithSlackFile(SlackFileObject? slackFile) => this with { SlackFile = slackFile };
 
     public ImageBlock WithTitle(PlainTextObject? title) => this with { Title = title };
 

@@ -8,7 +8,7 @@ namespace SlackBlockKit.Models.Blocks;
 /// Represents an input block (<c>type: "input"</c>) that collects user input with a label, hint, and an interactive input element.
 /// </summary>
 /// <seealso href="https://docs.slack.dev/reference/block-kit/blocks/input-block">Slack Input Block Documentation</seealso>
-public record InputBlock : Block, IMessageBlock, IModalBlock, IHomeBlock
+public record InputBlock : Block, IMessageBlock, IModalBlock, IHomeBlock, IContainerChildBlock
 {
     private const int MaxLabelLength = 2000;
     private const int MaxHintLength = 2000;

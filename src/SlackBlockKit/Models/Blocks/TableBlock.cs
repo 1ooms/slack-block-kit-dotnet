@@ -6,7 +6,7 @@ namespace SlackBlockKit.Models.Blocks;
 /// Represents a Slack Table block (<c>type: "table"</c>).
 /// </summary>
 /// <seealso href="https://docs.slack.dev/reference/block-kit/blocks/table-block">Slack Table Block Documentation</seealso>
-public record TableBlock : Block, IMessageBlock, IHomeBlock
+public record TableBlock : Block, IMessageBlock, IHomeBlock, IContainerChildBlock
 {
     private const int MaxRows = 100;
     private const int MaxColumns = 20;

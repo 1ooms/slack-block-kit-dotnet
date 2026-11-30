@@ -67,10 +67,6 @@ public record MessageSurface
     /// Top-level <c>block_id</c>s must be unique. Source: the <c>block_id</c> field on every block page, e.g.
     /// <see href="https://docs.slack.dev/reference/block-kit/blocks/section-block">Section block</see>.
     /// </item>
-    /// <item>
-    /// Blocks inside a container must also be allowed in messages. Source:
-    /// <see href="https://docs.slack.dev/reference/block-kit/blocks/layout-block">Layout block</see>.
-    /// </item>
     /// </list>
     /// </remarks>
     [JsonPropertyName("blocks")]
@@ -85,7 +81,6 @@ public record MessageSurface
             {
                 var blocks = value.OfType<Block>().ToList();
                 ThrowIfDuplicateBlockIds(blocks, nameof(Blocks));
-                ThrowIfChildBlocksNotAllowed<IMessageBlock>(blocks, "messages", nameof(Blocks));
                 ThrowIfExceedsCountOf<DataVisualizationBlock>(blocks, MaxDataVisualizationBlocks, "data visualization",
                     nameof(Blocks));
                 ThrowIfTableCellsExceedLength(blocks, MaxTableCharacters, nameof(Blocks));

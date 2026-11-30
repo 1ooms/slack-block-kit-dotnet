@@ -207,18 +207,12 @@ public class MessageSurfaceTests
             new MessageSurface(new MarkdownBlock(Chars(6000)), new MarkdownBlock(Chars(6001))));
     }
 
-    [Fact]
-    public void Blocks_ThrowsWhenContainerHoldsBlockMessagesDontSupport()
-    {
-        Assert.NotNull(new MessageSurface(Container(new FileBlock("ext_1", "remote"))));
-        Assert.Throws<ArgumentException>(() => new MessageSurface(Container(new AlertBlock("Alert"))));
-    }
-
     private static DataVisualizationBlock Chart() => new("Sales", new PieChart([new ChartSegment("A", 1)]));
 
     private static TableBlock Table(int characters) => new([[new RawTextCell(Chars(characters))]]);
 
     private static DataTableBlock DataTable(int characters) => new("Caption", [[new RawTextCell(Chars(characters))]]);
 
-    private static ContainerBlock Container(params Block[] children) => new(children, new PlainTextObject("Title"));
+    private static ContainerBlock Container(params IContainerChildBlock[] children) =>
+        new(children, new PlainTextObject("Title"));
 }

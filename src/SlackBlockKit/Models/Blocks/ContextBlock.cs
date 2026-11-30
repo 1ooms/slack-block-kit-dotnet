@@ -7,7 +7,7 @@ namespace SlackBlockKit.Models.Blocks;
 /// Represents a context block (<c>type: "context"</c>) that displays contextual information with small text and images.
 /// </summary>
 /// <seealso href="https://docs.slack.dev/reference/block-kit/blocks/context-block">Slack Context Block Documentation</seealso>
-public record ContextBlock : Block, IMessageBlock, IModalBlock, IHomeBlock
+public record ContextBlock : Block, IMessageBlock, IModalBlock, IHomeBlock, IContainerChildBlock
 {
     private const int MaxElements = 10;
 
@@ -44,6 +44,6 @@ public record ContextBlock : Block, IMessageBlock, IModalBlock, IHomeBlock
 
     public ContextBlock Add(params IContextElement?[] elements)
     {
-        return this with { Elements = [..Elements, ..elements.WhereNotNull()] };
+        return this with { Elements = [.. Elements, .. elements.WhereNotNull()] };
     }
 }

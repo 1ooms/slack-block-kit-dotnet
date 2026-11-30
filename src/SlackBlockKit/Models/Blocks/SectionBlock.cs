@@ -8,7 +8,7 @@ namespace SlackBlockKit.Models.Blocks;
 /// Represents a section block (<c>type: "section"</c>) that displays text, two-column fields, and an optional accessory element.
 /// </summary>
 /// <seealso href="https://docs.slack.dev/reference/block-kit/blocks/section-block">Slack Section Block Documentation</seealso>
-public record SectionBlock : Block, IMessageBlock, IModalBlock, IHomeBlock
+public record SectionBlock : Block, IMessageBlock, IModalBlock, IHomeBlock, IContainerChildBlock
 {
     private const int MaxTextLength = 3000;
     private const int MaxFields = 10;
@@ -54,12 +54,6 @@ public record SectionBlock : Block, IMessageBlock, IModalBlock, IHomeBlock
         }
     }
 
-    public SectionBlock WithText(TextObject? text) => this with { Text = text };
-
-    public SectionBlock WithText(string markdownText) => WithText(new MarkdownTextObject(markdownText));
-
-    public SectionBlock WithPlainText(string text, bool? emoji = null) => WithText(new PlainTextObject(text, emoji));
-
     /// <remarks>
     /// At least one of <see cref="Text"/> or <see cref="Fields"/> must be set; both may be set.
     /// </remarks>
@@ -86,6 +80,20 @@ public record SectionBlock : Block, IMessageBlock, IModalBlock, IHomeBlock
         }
     }
 
+    [JsonPropertyName("accessory")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public ISectionElement? Accessory { get; init; }
+
+    [JsonPropertyName("expand")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public bool? Expand { get; init; }
+
+    public SectionBlock WithText(TextObject? text) => this with { Text = text };
+
+    public SectionBlock WithText(string markdownText) => WithText(new MarkdownTextObject(markdownText));
+
+    public SectionBlock WithPlainText(string text, bool? emoji = null) => WithText(new PlainTextObject(text, emoji));
+
     public SectionBlock WithFields(IEnumerable<TextObject?>? fields) => this with { Fields = fields.WhereNotNull() };
 
     public SectionBlock WithFields(params TextObject?[]? fields)
@@ -98,15 +106,7 @@ public record SectionBlock : Block, IMessageBlock, IModalBlock, IHomeBlock
         return WithFields(markdownFields.Select(TextObject (field) => new MarkdownTextObject(field)));
     }
 
-    [JsonPropertyName("accessory")]
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public ISectionElement? Accessory { get; init; }
-
     public SectionBlock WithAccessory(ISectionElement? accessory) => this with { Accessory = accessory };
-
-    [JsonPropertyName("expand")]
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public bool? Expand { get; init; }
 
     public SectionBlock WithExpand(bool? expand = true) => this with { Expand = expand };
 

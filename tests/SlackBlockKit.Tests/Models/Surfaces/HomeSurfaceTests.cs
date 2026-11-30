@@ -140,7 +140,8 @@ public class HomeSurfaceTests
     private static InputBlock Input(string actionId, bool focus = false) =>
         new("Label", new PlainTextInputElement(actionId).WithFocusOnLoad(focus ? true : null));
 
-    private static ContainerBlock Container(params Block[] children) => new(children, new PlainTextObject("Title"));
+    private static ContainerBlock Container(params IContainerChildBlock[] children) =>
+        new(children, new PlainTextObject("Title"));
 
     [Fact]
     public void WithMethods_SetEveryProperty()

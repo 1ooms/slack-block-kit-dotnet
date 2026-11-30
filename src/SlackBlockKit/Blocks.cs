@@ -38,7 +38,7 @@ public static class Blocks
         return new CarouselBlock(cards.WhereNotNull());
     }
 
-    public static ContainerBlock Container(string title, params Block?[] childBlocks)
+    public static ContainerBlock Container(string title, params IContainerChildBlock?[] childBlocks)
     {
         return new ContainerBlock(childBlocks.WhereNotNull(), new PlainTextObject(title));
     }

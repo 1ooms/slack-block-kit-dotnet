@@ -7,7 +7,7 @@ namespace SlackBlockKit.Models.Blocks;
 /// Represents an actions block (<c>type: "actions"</c>) that holds interactive elements such as buttons, select menus, and date pickers.
 /// </summary>
 /// <seealso href="https://docs.slack.dev/reference/block-kit/blocks/actions-block">Slack Actions Block Documentation</seealso>
-public record ActionsBlock : Block, IMessageBlock, IModalBlock, IHomeBlock
+public record ActionsBlock : Block, IMessageBlock, IModalBlock, IHomeBlock, IContainerChildBlock
 {
     private const int MaxElements = 25;
 
@@ -48,6 +48,6 @@ public record ActionsBlock : Block, IMessageBlock, IModalBlock, IHomeBlock
     /// <summary>Returns a copy with <paramref name="elements"/> appended to <see cref="Elements"/>, skipping <c>null</c> items.</summary>
     public ActionsBlock Add(params IActionsElement?[] elements)
     {
-        return this with { Elements = [..Elements, ..elements.WhereNotNull()] };
+        return this with { Elements = [.. Elements, .. elements.WhereNotNull()] };
     }
 }

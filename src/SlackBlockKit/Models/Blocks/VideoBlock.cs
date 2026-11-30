@@ -7,7 +7,7 @@ namespace SlackBlockKit.Models.Blocks;
 /// Represents a video block (<c>type: "video"</c>) that displays an embedded video player.
 /// </summary>
 /// <seealso href="https://docs.slack.dev/reference/block-kit/blocks/video-block">Slack Video Block Documentation</seealso>
-public record VideoBlock : Block, IMessageBlock, IModalBlock, IHomeBlock
+public record VideoBlock : Block, IMessageBlock, IModalBlock, IHomeBlock, IContainerChildBlock
 {
     private const int MaxAuthorNameLength = 50;
     private const int MaxDescriptionLength = 200;
@@ -72,8 +72,6 @@ public record VideoBlock : Block, IMessageBlock, IModalBlock, IHomeBlock
         init => field = ThrowIfNull(value);
     }
 
-    public VideoBlock WithAltText(string altText) => this with { AltText = altText };
-
     [JsonPropertyName("author_name")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? AuthorName
@@ -81,8 +79,6 @@ public record VideoBlock : Block, IMessageBlock, IModalBlock, IHomeBlock
         get;
         init => field = ThrowIfExceedsLength(value, MaxAuthorNameLength);
     }
-
-    public VideoBlock WithAuthorName(string? authorName) => this with { AuthorName = authorName };
 
     [JsonPropertyName("description")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
@@ -92,8 +88,6 @@ public record VideoBlock : Block, IMessageBlock, IModalBlock, IHomeBlock
         init => field = ThrowIfExceedsLength(value, MaxDescriptionLength);
     }
 
-    public VideoBlock WithDescription(PlainTextObject? description) => this with { Description = description };
-
     /// <remarks>
     /// Deliberately not validated as a URL: the Slack API accepts an empty or whitespace-only value.
     /// </remarks>
@@ -101,13 +95,9 @@ public record VideoBlock : Block, IMessageBlock, IModalBlock, IHomeBlock
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? ProviderIconUrl { get; init; }
 
-    public VideoBlock WithProviderIconUrl(string? providerIconUrl) => this with { ProviderIconUrl = providerIconUrl };
-
     [JsonPropertyName("provider_name")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? ProviderName { get; init; }
-
-    public VideoBlock WithProviderName(string? providerName) => this with { ProviderName = providerName };
 
     [JsonPropertyName("title")]
     public PlainTextObject Title
@@ -115,8 +105,6 @@ public record VideoBlock : Block, IMessageBlock, IModalBlock, IHomeBlock
         get;
         init => field = ThrowIfNullOrExceedsLength(value, MaxTitleLength);
     }
-
-    public VideoBlock WithTitle(PlainTextObject title) => this with { Title = title };
 
     /// <remarks>
     /// Must be the non-embeddable page for the same video as VideoUrl.
@@ -131,8 +119,6 @@ public record VideoBlock : Block, IMessageBlock, IModalBlock, IHomeBlock
         init => field = ThrowIfNotValidHttpsUrl(value);
     }
 
-    public VideoBlock WithTitleUrl(string? titleUrl) => this with { TitleUrl = titleUrl };
-
     /// <remarks>
     /// Deliberately not validated as a URL. The Slack API accepts
     /// a whitespace-only value (but not an empty string).
@@ -143,8 +129,6 @@ public record VideoBlock : Block, IMessageBlock, IModalBlock, IHomeBlock
         get;
         init => field = ThrowIfNullOrEmpty(value);
     }
-
-    public VideoBlock WithThumbnailUrl(string thumbnailUrl) => this with { ThumbnailUrl = thumbnailUrl };
 
     /// <remarks>
     /// <para>
@@ -175,6 +159,22 @@ public record VideoBlock : Block, IMessageBlock, IModalBlock, IHomeBlock
             field = value;
         }
     }
+
+    public VideoBlock WithAltText(string altText) => this with { AltText = altText };
+
+    public VideoBlock WithAuthorName(string? authorName) => this with { AuthorName = authorName };
+
+    public VideoBlock WithDescription(PlainTextObject? description) => this with { Description = description };
+
+    public VideoBlock WithProviderIconUrl(string? providerIconUrl) => this with { ProviderIconUrl = providerIconUrl };
+
+    public VideoBlock WithProviderName(string? providerName) => this with { ProviderName = providerName };
+
+    public VideoBlock WithTitle(PlainTextObject title) => this with { Title = title };
+
+    public VideoBlock WithTitleUrl(string? titleUrl) => this with { TitleUrl = titleUrl };
+
+    public VideoBlock WithThumbnailUrl(string thumbnailUrl) => this with { ThumbnailUrl = thumbnailUrl };
 
     public VideoBlock WithVideoUrl(string videoUrl) => this with { VideoUrl = videoUrl };
 

@@ -7,7 +7,8 @@ namespace SlackBlockKit.Models.Blocks;
 /// Represents a rich text block (<c>type: "rich_text"</c>) used for formatted text, quotes, code blocks, and lists.
 /// </summary>
 /// <seealso href="https://docs.slack.dev/reference/block-kit/blocks/rich-text-block">Slack Rich Text Block Documentation</seealso>
-public record RichTextBlock : Block, IMessageBlock, IModalBlock, IHomeBlock, ITableCell, IDataTableCell
+public record RichTextBlock : Block, IMessageBlock, IModalBlock, IHomeBlock, ITableCell, IDataTableCell,
+    IContainerChildBlock
 {
     public RichTextBlock(IReadOnlyList<RichTextElement> elements, string? blockId = null)
     {
@@ -22,6 +23,8 @@ public record RichTextBlock : Block, IMessageBlock, IModalBlock, IHomeBlock, ITa
         init => field = ThrowIfNull(Freeze(value));
     }
 
+    public override string Type => "rich_text";
+
     public RichTextBlock WithElements(IEnumerable<RichTextElement?> elements)
     {
         return this with { Elements = elements.WhereNotNull() };
@@ -32,10 +35,8 @@ public record RichTextBlock : Block, IMessageBlock, IModalBlock, IHomeBlock, ITa
         return WithElements((IEnumerable<RichTextElement?>)elements);
     }
 
-    public override string Type => "rich_text";
-
     public RichTextBlock Add(params RichTextElement?[] elements)
     {
-        return this with { Elements = [..Elements, ..elements.WhereNotNull()] };
+        return this with { Elements = [.. Elements, .. elements.WhereNotNull()] };
     }
 }

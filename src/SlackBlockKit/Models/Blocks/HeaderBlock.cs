@@ -7,7 +7,7 @@ namespace SlackBlockKit.Models.Blocks;
 /// Represents a header block (<c>type: "header"</c>) that displays larger, bold plain-text heading for content.
 /// </summary>
 /// <seealso href="https://docs.slack.dev/reference/block-kit/blocks/header-block">Slack Header Block Documentation</seealso>
-public record HeaderBlock : Block, IMessageBlock, IModalBlock, IHomeBlock
+public record HeaderBlock : Block, IMessageBlock, IModalBlock, IHomeBlock, IContainerChildBlock
 {
     private const int MaxTextLength = 150;
     private const int MinLevel = 1;
@@ -35,8 +35,6 @@ public record HeaderBlock : Block, IMessageBlock, IModalBlock, IHomeBlock
         init => field = ThrowIfNullOrExceedsLength(value, MaxTextLength);
     }
 
-    public HeaderBlock WithText(PlainTextObject text) => this with { Text = text };
-
     [JsonPropertyName("level")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public int? Level
@@ -44,6 +42,8 @@ public record HeaderBlock : Block, IMessageBlock, IModalBlock, IHomeBlock
         get;
         init => field = ThrowIfNotBetween(value, MinLevel, MaxLevel);
     }
+
+    public HeaderBlock WithText(PlainTextObject text) => this with { Text = text };
 
     public HeaderBlock WithLevel(int? level) => this with { Level = level };
 }

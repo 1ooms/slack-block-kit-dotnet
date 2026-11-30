@@ -6,7 +6,7 @@ namespace SlackBlockKit.Models.Blocks;
 /// Represents a file block (<c>type: "file"</c>) that displays a remote file shared into Slack.
 /// </summary>
 /// <seealso href="https://docs.slack.dev/reference/block-kit/blocks/file-block">Slack File Block Documentation</seealso>
-public record FileBlock : Block, IMessageBlock
+public record FileBlock : Block, IMessageBlock, IContainerChildBlock
 {
     public FileBlock(string externalId, string source = "remote", string? blockId = null)
     {
@@ -24,14 +24,14 @@ public record FileBlock : Block, IMessageBlock
         init => field = ThrowIfNull(value);
     }
 
-    public FileBlock WithExternalId(string externalId) => this with { ExternalId = externalId };
-
     [JsonPropertyName("source")]
     public string Source
     {
         get;
         init => field = ThrowIfNull(value);
     }
+
+    public FileBlock WithExternalId(string externalId) => this with { ExternalId = externalId };
 
     public FileBlock WithSource(string source) => this with { Source = source };
 }

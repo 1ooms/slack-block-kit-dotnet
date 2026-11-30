@@ -130,7 +130,7 @@ internal static class SurfaceValidation
     private static IEnumerable<Block> ChildBlocks(Block block)
     {
         if (block is ContainerBlock container)
-            return container.ChildBlocks;
+            return container.ChildBlocks.Cast<Block>();
 
         return [];
     }
