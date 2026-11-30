@@ -1,3 +1,4 @@
+using System.Runtime.CompilerServices;
 using System.Text.Json.Serialization;
 using SlackBlockKit.Models.CompositionObjects;
 using SlackBlockKit.Models.Elements;
@@ -56,22 +57,35 @@ public record InputBlock : Block, IMessageBlock, IModalBlock, IHomeBlock, IConta
         init => field = ThrowIfNullOrExceedsLength(value, MaxLabelLength);
     }
 
-    public InputBlock WithLabel(PlainTextObject label) => this with { Label = label };
-
+    /// <remarks>
+    /// Can't be a <see cref="FileInputElement"/> while <see cref="DispatchAction"/> is <c>true</c>.
+    /// </remarks>
     [JsonPropertyName("element")]
     public IInputElement Element
     {
         get;
-        init => field = ThrowIfNull(value);
+        init
+        {
+            ThrowIfNull(value);
+            ValidateDispatchAction(DispatchAction, value);
+            field = value;
+        }
     }
 
-    public InputBlock WithElement(IInputElement element) => this with { Element = element };
-
+    /// <remarks>
+    /// Can't be <c>true</c> when <see cref="Element"/> is a <see cref="FileInputElement"/>
+    /// </remarks>
     [JsonPropertyName("dispatch_action")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public bool? DispatchAction { get; init; }
-
-    public InputBlock WithDispatchAction(bool? dispatchAction = true) => this with { DispatchAction = dispatchAction };
+    public bool? DispatchAction
+    {
+        get;
+        init
+        {
+            ValidateDispatchAction(value, Element);
+            field = value;
+        }
+    }
 
     [JsonPropertyName("hint")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
@@ -81,11 +95,27 @@ public record InputBlock : Block, IMessageBlock, IModalBlock, IHomeBlock, IConta
         init => field = ThrowIfExceedsLength(value, MaxHintLength);
     }
 
-    public InputBlock WithHint(PlainTextObject? hint) => this with { Hint = hint };
-
     [JsonPropertyName("optional")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public bool? Optional { get; init; }
 
+    public InputBlock WithLabel(PlainTextObject label) => this with { Label = label };
+
+    public InputBlock WithElement(IInputElement element) => this with { Element = element };
+
+    public InputBlock WithDispatchAction(bool? dispatchAction = true) => this with { DispatchAction = dispatchAction };
+
+    public InputBlock WithHint(PlainTextObject? hint) => this with { Hint = hint };
+
     public InputBlock WithOptional(bool? optional = true) => this with { Optional = optional };
+
+    private static void ValidateDispatchAction(
+        bool? dispatchAction,
+        IInputElement? element,
+        [CallerMemberName] string? propertyName = null)
+    {
+        if (dispatchAction == true && element is FileInputElement)
+            throw new ArgumentException("DispatchAction cannot be true when Element is a FileInputElement.",
+                propertyName);
+    }
 }

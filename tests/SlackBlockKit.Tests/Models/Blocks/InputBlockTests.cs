@@ -89,6 +89,34 @@ public class InputBlockTests
     }
 
     [Fact]
+    public void DispatchAction_ThrowsWithFileInput()
+    {
+        var exception = Assert.Throws<ArgumentException>(() =>
+            new InputBlock("Label", new FileInputElement(), dispatchAction: true));
+
+        Assert.Equal("DispatchAction", exception.ParamName);
+        Assert.Throws<ArgumentException>(() =>
+            new InputBlock("Label", new FileInputElement()).WithDispatchAction());
+    }
+
+    [Fact]
+    public void Element_ThrowsWhenFileInputReplacesElementOfDispatchingBlock()
+    {
+        var block = new InputBlock("Label", Input(), dispatchAction: true);
+
+        var exception = Assert.Throws<ArgumentException>(() => block.WithElement(new FileInputElement()));
+        Assert.Equal("Element", exception.ParamName);
+    }
+
+    [Fact]
+    public void DispatchAction_AllowsFileInputWhenFalseOrNull()
+    {
+        Assert.False(new InputBlock("Label", new FileInputElement(), dispatchAction: false).DispatchAction);
+        Assert.Null(new InputBlock("Label", new FileInputElement()).DispatchAction);
+        Assert.True(new InputBlock("Label", Input(), dispatchAction: true).DispatchAction);
+    }
+
+    [Fact]
     public void Hint_ThrowsWhenTooLong()
     {
         Assert.NotNull(new InputBlock("Label", Input(), hint: Chars(2000)));
